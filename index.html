@@ -208,9 +208,9 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .ransom span:nth-child(5){background:var(--c3);color:#fff;font:900 1em/1 var(--disp);transform:rotate(-4deg)}
 [data-skin=notte] .ransom span,[data-skin=notte] .kicker{box-shadow:5px 5px 0 var(--c5)}
 .star{position:relative;justify-self:center;width:min(420px,78vw)}
-.cutout{display:block;width:100%;height:auto;filter:drop-shadow(9px 9px 0 var(--k));animation:hop 1.8s steps(1,end) infinite}
-/* animazione a 3 scatti: sinistra, centro, destra */
-@keyframes hop{0%{transform:translateX(-12%) rotate(-5deg)}33.33%{transform:translateX(0) rotate(1deg)}66.66%{transform:translateX(12%) rotate(6deg)}100%{transform:translateX(-12%) rotate(-5deg)}}
+.cutout{display:block;width:100%;height:auto;filter:drop-shadow(9px 9px 0 var(--k));animation:hop .9s steps(1,end) infinite}
+/* animazione a 2 scatti stile GIF anni '90: su, giù */
+@keyframes hop{0%{transform:translateY(-5%) rotate(-2deg)}50%{transform:translateY(5%) rotate(2deg)}100%{transform:translateY(-5%) rotate(-2deg)}}
 .bubble{position:absolute;top:3%;right:-6%;background:#fff;color:#141414;border:3px solid #141414;border-radius:22px;padding:8px 16px;font:900 clamp(1rem,2.6vw,1.4rem) var(--disp);box-shadow:5px 5px 0 #141414;transform:rotate(9deg);animation:bob 2.6s ease-in-out infinite}
 .bubble::after{content:"";position:absolute;left:18px;bottom:-14px;width:22px;height:22px;background:#fff;border-right:3px solid #141414;border-bottom:3px solid #141414;transform:rotate(35deg) skewX(10deg)}
 .ball{position:absolute;width:clamp(50px,9vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid #141414;font:800 clamp(1rem,2.4vw,1.3rem) var(--disp);color:#141414;box-shadow:4px 4px 0 #141414;animation:bob 3s ease-in-out infinite}
@@ -220,6 +220,29 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .joinhead{display:flex;gap:14px;align-items:center}.joinhead .mini{width:78px}.joinhead .kicker{font-size:.8rem;margin-bottom:8px}
 .cele-face{display:block;width:min(30vmin,220px);margin:0 auto -4vmin;filter:drop-shadow(8px 8px 0 #141414);animation:zoom .5s cubic-bezier(.2,1.5,.4,1) both,wiggle .6s ease-in-out infinite .5s;position:relative;z-index:1}
 @media(max-width:760px){.ransom{justify-content:center;font-size:clamp(44px,14vw,96px)}.star{width:min(300px,70vw);order:-1}.bubble{right:-2%}}
+
+/* ===== semplificazioni, gufo, vergogna ===== */
+.btn.small{min-height:40px;padding:6px 12px;font-size:.88rem;margin-top:12px;box-shadow:3px 3px 0 var(--k)}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 6px}
+details.adv{margin-top:18px;border-top:2.5px solid var(--k);padding-top:10px}
+details.adv summary{cursor:pointer;font:800 1rem var(--disp);min-height:44px;display:flex;align-items:center}
+details.adv summary::before{content:'▸';margin-right:8px;transition:transform .2s}details.adv[open] summary::before{transform:rotate(90deg)}details.adv summary::-webkit-details-marker{display:none}
+.plist li.empty-note{display:block}
+.roomok{display:flex;align-items:center;gap:12px;font-weight:700;background:var(--c4);color:#141414;border:2.5px solid var(--k);border-radius:14px;padding:10px 14px;box-shadow:4px 4px 0 var(--k)}
+.roomok b{font-family:var(--disp);letter-spacing:.08em}.roomok .linky{margin:0 0 0 auto;color:#141414;min-height:0}
+.gufa{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:800;color:var(--on)}
+.gufa button{min-height:38px;padding:5px 12px;border-radius:12px;background:#8a5cff;color:#fff;border:2px solid var(--k);box-shadow:3px 3px 0 var(--k);font-weight:800}
+.gufa button:disabled{opacity:.4}
+.owl{font-size:.85rem}
+.owlpop{position:absolute;bottom:30px;display:flex;align-items:center;gap:10px;background:#8a5cff;color:#fff;border:3px solid #141414;border-radius:18px;padding:8px 18px 8px 10px;box-shadow:5px 5px 0 #141414;font:800 1.2rem var(--disp);animation:rise 3.6s ease-out forwards;white-space:nowrap}
+.owlpop span{font-size:3rem;line-height:1;animation:wiggle .4s ease-in-out infinite}
+.shamebox .k{font-size:min(9vmin,84px)!important;color:var(--c5)!important}
+.shlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;max-width:960px;margin:22px auto 0}
+.sh{display:grid;gap:2px;justify-items:center;background:var(--paper);color:var(--ink);border:3px solid var(--k);border-radius:18px;padding:14px;box-shadow:6px 6px 0 var(--k);animation:zoom .5s cubic-bezier(.2,1.5,.4,1) both}
+.sh:nth-child(2){animation-delay:.25s}.sh:nth-child(3){animation-delay:.5s}.sh:nth-child(4){animation-delay:.75s}
+.she{font-size:2.6rem;line-height:1.1}.sh b{font:800 1.05rem var(--disp)}.sh span{font-weight:800;font-size:1.2rem}.sh small{color:var(--mute)}
+.ladder.shame li{background:var(--paper2)}
+#pShuffle{display:block;margin:14px auto 0}
 </style>
 </head>
 <body data-skin="pop">
@@ -248,11 +271,8 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
   <div class="hbar">
     <img class="mini" src="svale.webp" alt=""><h2>La tombola di Svale · <span id="hCode">—</span></h2>
     <span class="net" id="hNet"><i></i><span>Solo questo schermo</span></span>
-    <button class="btn" id="hVerify">Verifica cartella</button>
-    <button class="btn" id="hSet">Impostazioni</button>
-    <button class="btn" id="hFull">Schermo intero</button>
     <button class="btn" id="hNew">Nuova partita</button>
-    <button class="btn" data-go="">Esci</button>
+    <button class="btn" id="hSet">⚙ Impostazioni</button>
   </div>
   <div class="hgrid">
     <div class="panel draw">
@@ -271,8 +291,8 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
       <div class="panel">
         <div class="qr"><div class="qrbox" id="hQr"></div><div><small class="empty-note">Codice stanza</small><div class="code" id="hCode2">—</div><small class="empty-note">Scansiona per giocare</small></div></div>
       </div>
-      <div class="panel"><h3>Premi</h3><ul class="ladder" id="hLadder"></ul><p class="empty-note" id="hPot" style="margin:8px 0 0"></p></div>
-      <div class="panel"><h3>Giocatori</h3><ul class="plist" id="hPlayers"></ul></div>
+      <div class="panel"><h3>Premi</h3><ul class="ladder" id="hLadder"></ul><p class="empty-note" id="hPot" style="margin:8px 0 0"></p><div id="hShame"></div></div>
+      <div class="panel"><h3>Giocatori</h3><ul class="plist" id="hPlayers"></ul><button class="btn small" id="hVerify">Verifica una cartella di carta</button></div>
       <div class="panel"><h3>Classifica della serata</h3><ul class="plist" id="hTally"></ul></div>
     </div>
   </div>
@@ -285,7 +305,8 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
     <label class="fld"><b>Il tuo nome</b><input class="inp" id="pName" maxlength="16" autocomplete="nickname" placeholder="Es. Zia Titina"></label>
     <div class="fld"><b>Scegli il tuo segno</b><div class="emos" id="pEmos"></div></div>
     <div class="fld"><b>Quante cartelle?</b><div class="seg" id="pK"></div></div>
-    <label class="fld"><b>Codice stanza<small>Lo trovi sul tabellone. Vuoto = gioco libero, senza collegamento.</small></b><input class="inp codeinp" id="pCode" maxlength="4" autocomplete="off" placeholder="PIZZ"></label>
+    <div class="roomok" id="pRoomOk" hidden><span>Stanza <b id="pRoomCode"></b> ✓</span><button type="button" class="linky" id="pRoomChange">cambia</button></div>
+    <label class="fld" id="pCodeFld"><b>Codice stanza<small>Lo trovi sul tabellone, sotto il QR.</small></b><input class="inp codeinp" id="pCode" maxlength="4" autocomplete="off" placeholder="ABCD"></label>
     <button class="bigbtn" type="submit">Prendi le cartelle</button>
     <button class="btn" type="button" data-go="">Indietro</button>
   </form>
@@ -295,9 +316,9 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
     <div class="near" id="pNear" hidden></div>
     <div class="cards" id="pCards"></div>
     <p class="pnote" id="pNote"></p>
-    <div class="row3" style="margin-top:6px"><button class="btn" id="pShuffle">Rimescola</button><button class="btn" id="pClear">Togli fagioli</button><button class="btn" data-go="">Esci</button></div>
+    <button class="btn small" id="pShuffle">🔀 Cambia cartelle</button>
   </div>
-  <div class="pbar" id="pBar" hidden><div class="in"><div class="reacts" id="pReacts"></div><button class="claim" id="pClaim" hidden>AMBO!</button></div></div>
+  <div class="pbar" id="pBar" hidden><div class="in"><div class="gufa" id="pGufa" hidden></div><div class="reacts" id="pReacts"></div><button class="claim" id="pClaim" hidden>AMBO!</button></div></div>
 </section>
 
 <div class="ov" id="ov"></div>
@@ -480,7 +501,9 @@ const SFX={
   tombola(){[523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,.3,{type:'sawtooth',v:.08,at:i*.14}));tone(1047,1.4,{type:'triangle',v:.18,at:1});tone(1319,1.4,{type:'triangle',v:.12,at:1})},
   buzz(){tone(150,.55,{type:'sawtooth',v:.18,to:80})},
   drum(){for(let i=0;i<16;i++)tone(80+Math.random()*40,.07,{type:'square',v:.04+i*.007,at:i*.07})},
-  pop(){tone(880,.08,{type:'sine',v:.08})}
+  pop(){tone(880,.08,{type:'sine',v:.08})},
+  hoot(){tone(420,.32,{type:'sine',v:.2,to:360});tone(400,.5,{type:'sine',v:.2,to:330,at:.42})},
+  sad(){[392,370,349,330].forEach((f,i)=>tone(f,i<3?.32:.9,{type:'triangle',v:.14,at:i*.34,to:i<3?undefined:300}))}
 };
 function speak(t,rate){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=rate||1;const v=s.getVoices().find(v=>/^it/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
 function vibrate(p){if(!S.vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
@@ -541,7 +564,7 @@ async function joinRoom(code,onPeers,onNet,name){
 
 /* ================= TABELLONE ================= */
 const DEF={mode:'auto',one:false,max:0,freeT:true,tombolino:false,tie:'split',pen:true,sec:8,voice:true,vsm:true,rate:1,quota:0,extra:0,pct:{ambo:10,terno:15,quaterna:20,cinquina:25,tombola:30,tombolino:0},link:ART_URL};
-const H={on:false,code:'',ep:1,drawn:[],won:{},pen:{},falses:[],rules:{...DEF,...LS.get('rules',{})},players:new Map(),lastClaim:{},lastReact:{},tally:LS.get('tally',{}),games:LS.get('games',0),room:null,auto:false,t:0,busy:false,pubT:0};
+const H={on:false,code:'',ep:1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,lastGufo:{},rules:{...DEF,...LS.get('rules',{})},players:new Map(),lastClaim:{},lastReact:{},tally:LS.get('tally',{}),games:LS.get('games',0),room:null,auto:false,t:0,busy:false,pubT:0};
 H.rules.pct={...DEF.pct,...(H.rules.pct||{})};if(!H.rules.link)H.rules.link=ART_URL;
 if(!window.claude&&/^https:/.test(location.href))H.rules.link=location.href.split('#')[0];
 const prizes=()=>['ambo','terno','quaterna','cinquina','tombola'].concat(H.rules.tombolino?['tombolino']:[]);
@@ -550,7 +573,7 @@ const totalCards=()=>[...H.players.values()].reduce((a,p)=>a+p.k,0)+(+H.rules.ex
 const pot=()=>(+H.rules.quota||0)*totalCards();
 const money=v=>v.toLocaleString('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:2});
 function prizeMoney(k){return pot()*(+H.rules.pct[k]||0)/100}
-function saveHost(){LS.set('hstate',{code:H.code,ep:H.ep,drawn:H.drawn,won:H.won,pen:H.pen})}
+function saveHost(){LS.set('hstate',{code:H.code,ep:H.ep,drawn:H.drawn,won:H.won,pen:H.pen,fc:H.fc,gc:H.gc,gv:H.gv,shame:H.shame})}
 function eligible(id,key){const R=H.rules;if((H.won[key]||[]).some(w=>w.id===id))return false;if(R.pen&&H.pen[id]===key)return false;
   const big=k=>k==='tombola'||k==='tombolino';if(big(key)&&R.freeT)return true;const lim=R.one?1:+R.max;if(!lim)return true;
   let n=0;for(const k in H.won)for(const w of H.won[k])if(w.id===id&&!(R.freeT&&big(k)))n++;return n<lim}
@@ -558,7 +581,7 @@ const exclFor=key=>key==='tombolino'?(H.won.tombola||[]).map(w=>w.card):[];
 
 function startHost(){
   const st=LS.get('hstate',null);
-  if(st&&st.code){Object.assign(H,{code:st.code,ep:st.ep||1,drawn:st.drawn||[],won:st.won||{},pen:st.pen||{}})}else H.code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+  if(st&&st.code){Object.assign(H,{code:st.code,ep:st.ep||1,drawn:st.drawn||[],won:st.won||{},pen:st.pen||{},fc:st.fc||{},gc:st.gc||{},gv:st.gv||{},shame:st.shame||null})}else H.code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
   H.on=true;show('host');
   $('#hCode').textContent=H.code;$('#hCode2').textContent=H.code;
   buildBoard();renderHost();renderQR();
@@ -583,28 +606,43 @@ function renderHost(){
     return `<li class="${k===op?'open':w.length?'done':''}"><b>${LBL[k]}</b><span class="eur">${m?money(m):''}</span><span class="who">${w.length?w.map(x=>esc(x.n)).join(', ')+(w.length>1&&m?' · '+money(m/w.length)+' a testa':''):k===op?'In palio adesso':'—'}</span></li>`}).join('');
   $('#hPot').textContent=pot()?`Montepremi ${money(pot())} · ${totalCards()} cartelle`:'';
   $('#hDraw').disabled=D.length>=90||!op;$('#hDraw').textContent=!op?'PARTITA FINITA':'ESTRAI';
-  renderPlayers();renderTally();renderSuspense();
+  renderPlayers();renderTally();renderSuspense();renderShame();
 }
+function renderShame(){const el=$('#hShame');if(!H.shame||!H.shame.length){el.innerHTML='';return}
+  el.innerHTML=`<h3 style="margin-top:16px">Premi della vergogna</h3><ul class="ladder shame">${H.shame.map(x=>`<li><b>${esc(x.t)}</b><span class="eur">${esc(x.e)}</span><span class="who">${esc(x.n)} · ${esc(x.why)}</span></li>`).join('')}</ul>`}
 function renderPlayers(){const D=new Set(H.drawn),ps=[...H.players.values()];
   $('#hPlayers').innerHTML=ps.length?ps.map(p=>{let best=0,tot=0;for(const c of p.cards){const s=stat(c.g,D);best=Math.max(best,s.best);tot=Math.max(tot,s.tot)}
     const wins=prizes().filter(k=>(H.won[k]||[]).some(w=>w.id===p.id)).map(k=>LBL[k]);
-    return `<li class="${p.online?'':'off'}"><span class="em">${esc(p.e)}</span><span>${esc(p.n)}<small>${p.k} cart. · riga ${best}/5 · ${tot}/15${H.pen[p.id]?' · penalità':''}</small></span><span>${esc(wins.join(', '))}</span></li>`}).join(''):'<li class="empty-note">Nessun telefono collegato. Si può giocare anche su carta: usa Verifica cartella.</li>'}
+    return `<li class="${p.online?'':'off'}"><span class="em">${esc(p.e)}</span><span>${esc(p.n)}${H.gv[p.id]?` <span class="owl">🦉×${H.gv[p.id]}</span>`:''}<small>${p.k} cart. · ${tot}/15${H.pen[p.id]?' · penalità':''}</small></span><span>${esc(wins.join(', '))}</span></li>`}).join(''):'<li class="empty-note">Fai scansionare il QR: i giocatori compaiono qui.</li>'}
 function liveTally(){const t=JSON.parse(JSON.stringify(H.tally));for(const k in H.won){const w=H.won[k],m=prizeMoney(k)/(w.length||1);for(const x of w){const e=t[x.n]||(t[x.n]={p:0,eur:0});e.p++;e.eur+=m}}return t}
 function renderTally(){const t=Object.entries(liveTally()).sort((a,b)=>b[1].p-a[1].p||b[1].eur-a[1].eur);
   $('#hTally').innerHTML=t.length?t.map(([n,v],i)=>`<li><span class="em">${i===0?'👑':i+1}</span><span>${esc(n)}<small>${v.p} premi${v.eur?' · '+money(v.eur):''}</small></span><span></span></li>`).join('')+`<li class="empty-note">${H.games} partite concluse</li>`:'<li class="empty-note">Ancora nessun premio stasera.</li>'}
 function suspense(){const op=openPrize();if(!op)return null;const D=new Set(H.drawn);let tomb=null,near=[];
   for(const p of H.players.values()){if(!p.online)continue;for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))tomb=tomb||p.n;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op)&&!near.includes(p.n))near.push(p.n)}}
   if(tomb)return{big:true,t:`${tomb} è a UN numero dalla tombola!`};if(near.length)return{t:near.length===1?`${near[0]} è a uno ${dal(op)}`:`${near.length} giocatori a uno ${dal(op)}`};return null}
+function nearList(){const op=openPrize();if(!op)return[];const D=new Set(H.drawn),out=[];
+  for(const p of H.players.values()){if(!p.online)continue;let near=false;for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))near=true;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op))near=true}
+    if(near)out.push([p.id,p.n])}return out.slice(0,6)}
 function renderSuspense(){const s=suspense(),el=$('#hSus');el.hidden=!s;if(s)el.textContent=(s.big?'⚠️ ':'')+s.t}
 
 function publish(){clearTimeout(H.pubT);H.pubT=setTimeout(()=>{saveHost();if(!H.room)return;const R=H.rules,w={};
   for(const k in H.won)w[k]=H.won[k].map(x=>[String(x.n).slice(0,16),x.id]);
-  H.room.presence({r:'h',ep:H.ep,d:H.drawn,w,pr:prizes(),ru:{m:R.mode,one:!!R.one,max:+R.max,freeT:!!R.freeT,pen:!!R.pen},pn:H.pen,f:H.falses.slice(-4),sk:S.skin,q:+R.quota||0,pot:pot()}).catch(()=>{})},120)}
+  H.room.presence({r:'h',ep:H.ep,d:H.drawn,w,pr:prizes(),ru:{m:R.mode,one:!!R.one,max:+R.max,freeT:!!R.freeT,pen:!!R.pen},pn:H.pen,f:H.falses.slice(-4),nr:nearList(),gf:H.gf,sh:H.shame?H.shame.map(x=>[x.t,x.n,x.why,x.e]):null,sk:S.skin,q:+R.quota||0,pot:pot()}).catch(()=>{})},120)}
 
-function award(key,list){if(!list.length)return;const dc=H.drawn.length;H.won[key]=(H.won[key]||[]).concat(list.map(x=>({...x,dc})));
+function award(key,list){if(!list.length)return;const dc=H.drawn.length;if(key==='tombola'&&!(H.won.tombola||[]).length)H.snap=snapTops();H.won[key]=(H.won[key]||[]).concat(list.map(x=>({...x,dc})));
   const m=prizeMoney(key);celebrate(key,list.map(x=>x.n),m?money(m/H.won[key].length)+(H.won[key].length>1?' a testa':''):'');
   speak(`${LBL[key]} per ${list.map(x=>x.n).join(' e ')}!`,H.rules.rate);renderHost();publish();
-  if(!openPrize()){stopAuto();setTimeout(()=>toast('Partita finita! Premi Nuova partita per ricominciare.'),LV[key]===15?6500:3600)}}
+  if(!openPrize()){stopAuto();shameAwards()}}
+function snapTops(){const D=new Set(H.drawn),o={};for(const p of H.players.values())o[p.id]=Math.max(...p.cards.map(c=>stat(c.g,D).tot));return o}
+function shameAwards(){const ps=[...H.players.values()];if(!ps.length){H.shame=null;return}
+  const snap=H.snap||snapTops(),top=p=>snap[p.id]??0,winT=new Set([...(H.won.tombola||[]),...(H.won.tombolino||[])].map(w=>w.id)),out=[],used=new Set();
+  const pick=list=>{const c=list.find(p=>!used.has(p.id))||list[0];if(c)used.add(c.id);return c};
+  const sf=pick(ps.slice().sort((a,b)=>top(a)-top(b)));out.push({t:'Sfigato della partita',e:'🪦',n:sf.n,why:`alla tombola aveva solo ${top(sf)} numeri`});
+  const cc=pick(ps.filter(p=>!winT.has(p.id)&&top(p)>=12).sort((a,b)=>top(b)-top(a)));if(cc)out.push({t:'Ci credeva',e:'😭',n:cc.n,why:`era a ${top(cc)}/15`});
+  const fcs=pick(ps.filter(p=>H.fc[p.id]).sort((a,b)=>H.fc[b.id]-H.fc[a.id]));if(fcs)out.push({t:'Chiamatore seriale',e:'📢',n:fcs.n,why:H.fc[fcs.id]===1?'1 chiamata a vuoto':`${H.fc[fcs.id]} chiamate a vuoto`});
+  const gg=pick(ps.filter(p=>H.gc[p.id]).sort((a,b)=>H.gc[b.id]-H.gc[a.id]));if(gg)out.push({t:'Gufo supremo',e:'🦉',n:gg.n,why:H.gc[gg.id]===1?'ha gufato 1 volta':`ha gufato ${H.gc[gg.id]} volte`});
+  H.shame=out;renderHost();publish();
+  overlay(`<div class="cele shamebox"><div class="k">Premi della vergogna</div><div class="shlist">${out.map(x=>`<div class="sh"><span class="she">${x.e}</span><b>${esc(x.t)}</b><span>${esc(x.n)}</span><small>${esc(x.why)}</small></div>`).join('')}</div></div>`,9000);SFX.sad()}
 function autoCheck(){if(H.rules.mode!=='auto')return;const D=new Set(H.drawn);
   for(let g=0;g<6;g++){const key=openPrize();if(!key)return;const ex=exclFor(key),list=[];
     for(const p of H.players.values()){if(!eligible(p.id,key))continue;const card=achieves(p.cards,key,D,ex);if(card)list.push({id:p.id,n:p.n,card})}
@@ -630,12 +668,12 @@ $('#hDraw').onclick=()=>{if(H.auto)stopAuto();draw()};
 $('#hAuto').onclick=()=>{if(H.auto)return stopAuto();H.auto=true;$('#hAuto').textContent='⏸ Pausa';autoLoop()};
 $('#hSay').onclick=()=>{const n=H.drawn[H.drawn.length-1];if(n)speak(`${n}. ${smf(n)[1]}`,H.rules.rate)};
 $('#hUndo').onclick=async()=>{if(!H.drawn.length)return;stopAuto();if(!await ask('Annullare l\'ultima estrazione?',`Il ${H.drawn[H.drawn.length-1]} torna nel panariello. Gli eventuali premi vinti con questo numero vengono tolti.`,'Annulla estrazione'))return;
-  H.drawn.pop();const dc=H.drawn.length;for(const k in H.won){H.won[k]=H.won[k].filter(w=>w.dc<=dc);if(!H.won[k].length)delete H.won[k]}renderHost();publish()};
+  H.drawn.pop();const dc=H.drawn.length;for(const k in H.won){H.won[k]=H.won[k].filter(w=>w.dc<=dc);if(!H.won[k].length)delete H.won[k]}if(openPrize())H.shame=null;if(!(H.won.tombola||[]).length)H.snap=null;renderHost();publish()};
 $('#hNew').onclick=async()=>{if(H.drawn.length&&!await ask('Nuova partita?','I premi di questa partita vanno nella classifica della serata e il tabellone si svuota.','Nuova partita'))return;
   stopAuto();if(H.drawn.length){H.tally=liveTally();H.games++;LS.set('tally',H.tally);LS.set('games',H.games)}
-  Object.assign(H,{ep:H.ep+1,drawn:[],won:{},pen:{},falses:[]});renderHost();publish();toast('Nuova partita: i giocatori possono rimescolare le cartelle.')};
-$('#hFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Schermo intero non disponibile qui'))}catch(e){toast('Schermo intero non disponibile qui')}};
-addEventListener('keydown',e=>{if(!H.on||$('#host').hidden||!$('#modal').hidden||e.target.matches('input,select,textarea'))return;if(e.code==='Space'){e.preventDefault();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();$('#hDraw').click()}});
+  Object.assign(H,{ep:H.ep+1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,snap:null});renderHost();publish();toast('Nuova partita: i giocatori possono rimescolare le cartelle.')};
+function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Schermo intero non disponibile qui'))}catch(e){toast('Schermo intero non disponibile qui')}}
+addEventListener('keydown',e=>{if(!H.on||$('#host').hidden||!$('#modal').hidden||e.target.matches('input,select,textarea'))return;if(e.key==='f'||e.key==='F')fullscreen();if(e.code==='Space'){e.preventDefault();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();$('#hDraw').click()}});
 addEventListener('keyup',e=>{if(e.code==='Space'&&H.on&&!$('#host').hidden&&$('#modal').hidden&&!e.target.matches('input,select,textarea'))e.preventDefault()});
 
 function hostPeers(ch){
@@ -646,17 +684,21 @@ function hostPeers(ch){
     let pl=H.players.get(id);const fresh=!pl;
     if(!pl||pl.seed!==seed||pl.k!==k){pl={...(pl||{}),id,seed,k,cards:cardsOf(seed,k)};H.players.set(id,pl)}
     pl.n=String(pr.n||'Giocatore').slice(0,16);pl.e=EMO.includes(pr.e)?pr.e:'🎲';pl.online=true;
-    const c=pr.c&&typeof pr.c==='object'?pr.c:null,x=pr.x&&typeof pr.x==='object'?pr.x:null;
-    if(fresh){H.lastClaim[id]=c?c.t:0;H.lastReact[id]=x?x.t:0;toast(`${pl.e} ${pl.n} è entrato in gioco`);SFX.pop()}
+    const c=pr.c&&typeof pr.c==='object'?pr.c:null,x=pr.x&&typeof pr.x==='object'?pr.x:null,g=pr.g&&typeof pr.g==='object'?pr.g:null;
+    if(fresh){H.lastClaim[id]=c?c.t:0;H.lastReact[id]=x?x.t:0;H.lastGufo[id]=g?g.t:0;toast(`${pl.e} ${pl.n} è entrato in gioco`);SFX.pop()}
     else{if(c&&c.t!==H.lastClaim[id]){H.lastClaim[id]=c.t;claim(pl,c.p)}
-      if(x&&x.t!==H.lastReact[id]){H.lastReact[id]=x.t;bubble(pl,x.e)}}
+      if(x&&x.t!==H.lastReact[id]){H.lastReact[id]=x.t;bubble(pl,x.e)}
+      if(g&&g.t!==H.lastGufo[id]){H.lastGufo[id]=g.t;gufo(pl,String(g.v))}}
   }
   for(const p of H.players.values())if(!seen.has(p.id))p.online=false;
   renderHost();publish();
 }
+function gufo(by,vid){const v=H.players.get(vid);if(!v||v.id===by.id||!openPrize())return;
+  H.gc[by.id]=(H.gc[by.id]||0)+1;H.gv[v.id]=(H.gv[v.id]||0)+1;H.gf=[v.id,by.n,Date.now()];SFX.hoot();
+  const o=document.createElement('div');o.className='owlpop';o.innerHTML=`<span>🦉</span><b></b>`;o.querySelector('b').textContent=`${by.n} gufa ${v.n}!`;o.style.left=(10+Math.random()*55)+'%';$('#bubbles').append(o);setTimeout(()=>o.remove(),3600);renderHost();publish()}
 function bubble(pl,e){if(!REACT.includes(e))return;const b=document.createElement('div');b.className='bub';b.textContent=`${pl.e} ${pl.n}: ${e}`;b.style.left=(8+Math.random()*70)+'%';$('#bubbles').append(b);setTimeout(()=>b.remove(),3300)}
 function falseCall(pl,key,why){H.falses.push([pl.id,Date.now(),why]);H.falses=H.falses.slice(-6);
-  if(why==='false'){if(H.rules.pen)H.pen[pl.id]=key;SFX.buzz();overlay(`<div class="cele bad"><div class="k">Chiamata falsa!</div><div class="who">${esc(pl.n)}</div><div class="sub">${H.rules.pen?'Salta '+il(key):'Niente '+LBL[key].toLowerCase()+' per ora'}</div></div>`,2800)}
+  if(why==='false'){H.fc[pl.id]=(H.fc[pl.id]||0)+1;if(H.rules.pen)H.pen[pl.id]=key;SFX.buzz();overlay(`<div class="cele bad"><div class="k">Chiamata falsa!</div><div class="who">${esc(pl.n)}</div><div class="sub">${H.rules.pen?'Salta '+il(key):'Niente '+LBL[key].toLowerCase()+' per ora'}</div></div>`,2800)}
   else toast(why==='late'?`${pl.n}: troppo tardi ${per(key)}`:`${pl.n} non può vincere ${il(key)} (regole della casa)`);
   renderHost();publish()}
 function claim(pl,key){if(!LV[key]||!prizes().includes(key))return;const op=openPrize(),D=new Set(H.drawn);
@@ -684,24 +726,25 @@ function verifyCard(){
 $('#hVerify').onclick=verifyCard;
 
 const SET=[
- ['Regole della casa',[
-  ['mode','seg','Come si assegnano i premi',[['auto','In automatico'],['chiamata','Su chiamata']],'Su chiamata: il giocatore deve premere il bottone sul telefono'],
-  ['one','tog','Un premio a testa','Chi vince un premio non può vincerne altri: chi fa ambo non fa terno'],
+ ['Gioco',[
+  ['mode','seg','Come si vincono i premi',[['auto','In automatico'],['chiamata','Premendo il bottone']]],
+  ['one','tog','Un premio a testa','Chi vince un premio non può vincerne altri (la tombola resta aperta a tutti)'],
+  ['tombolino','tog','Si gioca anche il tombolino']]],
+ ['Aspetto e suoni',[
+  ['skin','seg','Tema',[['pop','Pop'],['notte','Notte'],['natale','Natale']]],
+  ['sound','tog','Effetti sonori'],['voice','tog','Voce che dice i numeri']]]
+];
+const ADV=[
+ ['Regole',[
   ['max','sel','Massimo premi per giocatore',[[0,'Nessun limite'],[1,'1'],[2,'2'],[3,'3'],[4,'4']]],
   ['freeT','tog','La tombola è aperta a tutti','Il limite di premi non vale per tombola e tombolino'],
-  ['tombolino','tog','Si gioca anche il tombolino','Seconda tombola, su un\'altra cartella'],
   ['tie','seg','Pari merito',[['split','Si divide'],['spareggio','Spareggio a sorte']]],
   ['pen','tog','Penalità per chiamata falsa','Chi chiama a vuoto salta quel premio']]],
  ['Estrazione',[
-  ['sec','range','Estrazione automatica ogni',3,20,'s',1],
-  ['voice','tog','Voce che annuncia i numeri'],['vsm','tog','La voce dice anche la smorfia'],
-  ['rate','range','Velocità della voce',.7,1.4,'×',.1]]],
- ['Montepremi',[
-  ['quota','num','Quota per cartella (€)'],['extra','num','Cartelle di chi gioca su carta'],['pct','pct']]],
- ['Aspetto',[
-  ['skin','seg','Tema',[['pop','Pop'],['notte','Notte'],['natale','Natale']]],
-  ['hc','tog','Alto contrasto'],['z','seg','Dimensione testo',[[1,'Normale'],[1.15,'Grande'],[1.3,'Enorme']]],['sound','tog','Effetti sonori']]],
- ['Collegamento',[['link','text','Link della pagina (per il QR)','Il link con cui hai aperto questa tombola, condiviso con i tuoi amici']]]
+  ['sec','range','Estrazione automatica ogni',3,20,'s',1],['vsm','tog','La voce dice anche la smorfia'],['rate','range','Velocità della voce',.7,1.4,'×',.1]]],
+ ['Soldi',[['quota','num','Quota per cartella (€)'],['extra','num','Cartelle di chi gioca su carta'],['pct','pct']]],
+ ['Lettura',[['hc','tog','Alto contrasto'],['z','seg','Dimensione testo',[[1,'Normale'],[1.15,'Grande'],[1.3,'Enorme']]]]],
+ ['Collegamento',[['link','text','Link della pagina (per il QR)']]]
 ];
 const SKEYS=['skin','hc','z','sound','vib'];
 const getV=k=>SKEYS.includes(k)?S[k]:H.rules[k];
@@ -714,8 +757,8 @@ function field(f){const [k,type,label,a,b,c,d]=f,v=getV(k);
   case 'num':return `<label class="fld"><b>${label}</b><input type="number" data-k="${k}" min="0" step="0.5" inputmode="decimal" value="${esc(v)}"></label>`;
   case 'text':return `<label class="fld"><b>${label}</b><input type="text" data-k="${k}" value="${esc(v)}" placeholder="https://claude.ai/…">${a?`<small>${a}</small>`:''}</label>`;
   case 'pct':{const ps=prizes(),sum=ps.reduce((s,k)=>s+(+H.rules.pct[k]||0),0);return `<div class="fld"><b>Ripartizione (%)</b><div class="pct">${ps.map(p=>`<label>${LBL[p]}<input type="number" min="0" max="100" data-k="pct.${p}" value="${+H.rules.pct[p]||0}"></label>`).join('')}</div><small class="${sum===100?'ok':'ko'}">Totale ${sum}%${sum===100?'':' — dovrebbe fare 100'}</small></div>`}}}
-function settings(){openSheet(`<h3>Impostazioni</h3>${SET.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}<div class="acts"><button class="btn pri" id="sOk">Fatto</button></div>`,sh=>{
-  sh.querySelector('#sOk').onclick=closeSheet;
+function settings(){openSheet(`<h3>Impostazioni</h3><div class="quick"><button class="btn" id="sFull">⛶ Schermo intero</button><button class="btn" data-go="" id="sExit">Esci</button></div>${SET.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}<details class="adv"><summary>Altre impostazioni</summary>${ADV.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}</details><div class="acts"><button class="btn pri" id="sOk">Fatto</button></div>`,sh=>{
+  sh.querySelector('#sOk').onclick=closeSheet;sh.querySelector('#sFull').onclick=()=>{closeSheet();fullscreen()};sh.querySelector('#sExit').addEventListener('click',closeSheet);
   const setV=(k,v)=>{if(k.startsWith('pct.'))H.rules.pct[k.slice(4)]=v;else if(SKEYS.includes(k)){S[k]=v;LS.set(k,v);applySkin()}else H.rules[k]=v;LS.set('rules',H.rules);if(k==='link')renderQR();renderHost();publish()};
   sh.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;setV(b.dataset.k,v);b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
   sh.oninput=e=>{const t=e.target;if(!t.dataset.k)return;const v=t.type==='checkbox'?t.checked:t.type==='text'?t.value:+t.value||0;setV(t.dataset.k,v);
@@ -730,8 +773,10 @@ if(!P.id||!/^[A-Z2-9]{6}$/.test(P.id)){P.id=rid(6);LS.set('pid',P.id)}
 if(!P.seed||!/^[A-Z2-9]{5}$/.test(P.seed)){P.seed=rid(5);LS.set('pseed',P.seed)}
 function startPlayer(code){show('play');$('#pJoin').hidden=false;$('#pGame').hidden=true;$('#pBar').hidden=true;
   $('#pName').value=P.n;$('#pCode').value=(code||LS.get('pcode','')).toUpperCase();
+  const fromQR=!!code;$('#pRoomOk').hidden=!fromQR;$('#pCodeFld').hidden=fromQR;$('#pRoomCode').textContent=String(code).toUpperCase();
   $('#pEmos').innerHTML=EMO.map(e=>`<button type="button" data-e="${e}" class="${e===P.e?'on':''}" aria-label="${e}">${e}</button>`).join('');
   $('#pK').innerHTML=[1,2,3,4,5,6].map(k=>`<button type="button" data-k="${k}" class="${k===P.k?'on':''}">${k}</button>`).join('')}
+$('#pRoomChange').onclick=()=>{$('#pRoomOk').hidden=true;$('#pCodeFld').hidden=false;$('#pCode').focus()};
 $('#pEmos').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;P.e=b.dataset.e;$('#pEmos').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
 $('#pK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;P.k=+b.dataset.k;$('#pK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
 $('#pJoin').onsubmit=e=>{e.preventDefault();ac();P.n=$('#pName').value.trim().slice(0,16)||'Giocatore';P.code=$('#pCode').value.trim().toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
@@ -755,7 +800,8 @@ function playerPeers(ch){const hp=ch.peers.find(p=>p.presence&&p.presence.r==='h
 function applyHost(raw){
   const d=Array.isArray(raw.d)?raw.d.filter(n=>Number.isInteger(n)&&n>=1&&n<=90):[];
   const w={};if(raw.w&&typeof raw.w==='object')for(const k in raw.w)if(LV[k]&&Array.isArray(raw.w[k]))w[k]=raw.w[k].filter(x=>Array.isArray(x)).map(x=>[String(x[0]).slice(0,16),String(x[1])]);
-  const h={ep:+raw.ep||1,d,w,pr:Array.isArray(raw.pr)?raw.pr.filter(k=>LV[k]):['ambo','terno','quaterna','cinquina','tombola'],ru:raw.ru||{},pn:raw.pn||{},f:Array.isArray(raw.f)?raw.f:[]};
+  const h={ep:+raw.ep||1,d,w,pr:Array.isArray(raw.pr)?raw.pr.filter(k=>LV[k]):['ambo','terno','quaterna','cinquina','tombola'],ru:raw.ru||{},pn:raw.pn||{},f:Array.isArray(raw.f)?raw.f:[],
+    nr:Array.isArray(raw.nr)?raw.nr.filter(x=>Array.isArray(x)).map(x=>[String(x[0]),String(x[1]).slice(0,16)]):[],gf:Array.isArray(raw.gf)?raw.gf:null,sh:Array.isArray(raw.sh)?raw.sh.filter(x=>Array.isArray(x)).map(x=>x.map(y=>String(y).slice(0,40))):null};
   const first=!P.h,newEp=!P.h||P.h.ep!==h.ep;P.h=h;
   if(SKINS.includes(raw.sk))applySkin(raw.sk);
   if(newEp){loadMarks();P.dLen=first?d.length:0;P.seenW=first?JSON.stringify(w):'{}';P.lastF=first?Math.max(0,...h.f.map(x=>+x[1]||0)):P.lastF;if(!first)toast('Nuova partita!')}
@@ -765,6 +811,8 @@ function applyHost(raw){
     for(const k in w){const nw=w[k].filter(x=>!(old[k]||[]).some(o=>o[1]===x[1]));if(!nw.length)continue;
       if(nw.some(x=>x[1]===P.id)){vibrate([200,80,200,80,400]);celebrate(k,[P.n],'Sei tu!')}else toast(`${nw.map(x=>x[0]).join(' e ')}: ${LBL[k]}!`)}}
   for(const f of h.f){if(f[0]===P.id&&+f[1]>P.lastF){P.lastF=+f[1];if(f[2]==='false'){SFX.buzz();vibrate(500);overlay(`<div class="cele bad"><div class="k">Chiamata falsa!</div><div class="sub">Il conduttore ha controllato la tua cartella</div></div>`,2600)}else toast(f[2]==='late'?'Troppo tardi: quel premio è già stato assegnato':'Le regole della casa non ti fanno vincere questo premio')}}
+  if(h.gf&&h.gf[0]===P.id&&+h.gf[2]>(P.lastG||0)){P.lastG=+h.gf[2];if(!first){vibrate([80,60,80]);SFX.hoot();toast(`🦉 ${String(h.gf[1]).slice(0,16)} ti sta gufando!`)}}
+  const shs=JSON.stringify(h.sh);if(h.sh&&h.sh.length&&shs!==P.lastSh&&!first){overlay(`<div class="cele shamebox"><div class="k">Premi della vergogna</div><div class="shlist">${h.sh.map(x=>`<div class="sh"><span class="she">${esc(x[3])}</span><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('')}</div></div>`,8000)}P.lastSh=shs;
   setPNet('on');renderPlay()}
 function effSet(){const D=new Set(hostDrawn());if(!P.h||P.manual)return P.marks;return D}
 function renderPlay(){if(!P.on)return;
@@ -785,15 +833,18 @@ function renderPlay(){if(!P.on)return;
   const cl=$('#pClaim'),mode=h&&h.ru&&h.ru.m;cl.hidden=!(h&&mode==='chiamata'&&op);
   if(!cl.hidden){const el=pEligible(op);cl.disabled=!el;cl.textContent=el?LBL[op].toUpperCase()+'!':'Le regole della casa ti escludono '+dal(op)}
   $('#pReacts').innerHTML=h?REACT.map(r=>`<button data-x="${esc(r)}">${esc(r)}</button>`).join(''):'';
-  $('#pShuffle').disabled=!!(h&&d.length);
-  $('#pNote').textContent=h?(h.ru&&h.ru.m==='auto'?'I premi vengono assegnati in automatico dal tabellone.':'Quando fai un premio, premi il bottone prima che lo faccia qualcun altro!')+(P.manual?' Stai segnando a mano.':''):'';
+  const gv=h?h.nr.filter(x=>x[0]!==P.id):[],gb=$('#pGufa');gb.hidden=!gv.length;
+  if(gv.length)gb.innerHTML=`<span>🦉 Gufa:</span>`+gv.map(x=>`<button data-g="${esc(x[0])}" ${Date.now()-(P.gT||0)<5000?'disabled':''}>${esc(x[1])}</button>`).join('');
+  $('#pShuffle').hidden=!!(h&&d.length);
+  $('#pNote').textContent=h&&h.ru&&h.ru.m==='chiamata'?'Quando fai un premio, premi il bottone rosso prima degli altri!':'';
 }
 $('#pCards').onclick=e=>{const b=e.target.closest('.c[data-n]');if(!b)return;if(P.h&&!P.manual){toast('I numeri si segnano da soli. Per segnarli a mano vai in Opzioni.');return}
   const n=+b.dataset.n;if(P.marks.has(n))P.marks.delete(n);else{P.marks.add(n);SFX.mark();vibrate(20)}saveMarks();renderPlay()};
 $('#pClaim').onclick=()=>{const op=pOpen();if(!op)return;ac();pubMe({c:{p:op,t:Date.now()}});$('#pClaim').disabled=true;$('#pClaim').textContent='Verifica in corso…';setTimeout(renderPlay,2500)};
 $('#pReacts').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;pubMe({x:{e:b.dataset.x,t:Date.now()}});b.animate&&b.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],250)};
+$('#pGufa').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;P.gT=Date.now();pubMe({g:{v:b.dataset.g,t:Date.now()}});SFX.hoot();toast(`Hai gufato ${b.textContent} 🦉`);renderPlay();setTimeout(renderPlay,5100)};
 $('#pShuffle').onclick=()=>{P.seed=rid(5);LS.set('pseed',P.seed);loadMarks();pubMe();renderPlay();toast('Cartelle nuove!')};
-$('#pClear').onclick=async()=>{if(!P.marks.size)return;if(await ask('Togliere tutti i fagioli?','Le cartelle restano le stesse.','Togli')){P.marks.clear();saveMarks();renderPlay()}};
+function clearMarks(){P.marks.clear();saveMarks();renderPlay();toast('Fagioli tolti')}
 $('#pOpts').onclick=()=>openSheet(`<h3>Opzioni</h3>
   <label class="fld tog"><span><b>Segno a mano</b><small>Metti tu i fagioli toccando i numeri, come una volta</small></span><input type="checkbox" id="oMan" ${P.manual?'checked':''}></label>
   <label class="fld tog"><span><b>Aiutino</b><small>I numeri usciti che non hai segnato lampeggiano</small></span><input type="checkbox" id="oHelp" ${P.help?'checked':''}></label>
@@ -801,7 +852,9 @@ $('#pOpts').onclick=()=>openSheet(`<h3>Opzioni</h3>
   <label class="fld tog"><span><b>Vibrazione</b></span><input type="checkbox" id="oVib" ${S.vib?'checked':''}></label>
   <div class="fld"><b>Dimensione testo</b><div class="seg" id="oZ">${[[1,'Normale'],[1.15,'Grande'],[1.3,'Enorme']].map(([v,l])=>`<button type="button" data-v="${v}" class="${S.z===v?'on':''}">${l}</button>`).join('')}</div></div>
   <label class="fld tog"><span><b>Alto contrasto</b></span><input type="checkbox" id="oHc" ${S.hc?'checked':''}></label>
-  <div class="acts"><button class="btn" id="oHow">Come si gioca</button><button class="btn pri" id="oOk">Fatto</button></div>`,sh=>{
+  <div class="quick">${P.manual&&P.marks.size?'<button class="btn" id="oClear">Togli i fagioli</button>':''}<button class="btn" id="oHow">Come si gioca</button><button class="btn" data-go="" id="oExit">Esci dal gioco</button></div>
+  <div class="acts"><button class="btn pri" id="oOk">Fatto</button></div>`,sh=>{
+  const oc=sh.querySelector('#oClear');if(oc)oc.onclick=()=>{closeSheet();clearMarks()};sh.querySelector('#oExit').addEventListener('click',closeSheet);
   sh.onchange=e=>{const t=e.target;if(t.id==='oMan'){P.manual=t.checked;LS.set('pman',P.manual)}if(t.id==='oHelp'){P.help=t.checked;LS.set('phelp',P.help)}if(t.id==='oSnd'){S.sound=t.checked;LS.set('sound',S.sound)}if(t.id==='oVib'){S.vib=t.checked;LS.set('vib',S.vib)}if(t.id==='oHc'){S.hc=t.checked;LS.set('hc',S.hc);applySkin(document.body.dataset.skin)}renderPlay()};
   sh.querySelector('#oZ').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;S.z=+b.dataset.v;LS.set('z',S.z);applySkin(document.body.dataset.skin);sh.querySelectorAll('#oZ button').forEach(x=>x.classList.toggle('on',x===b))};
   sh.querySelector('#oOk').onclick=closeSheet;sh.querySelector('#oHow').onclick=howTo});
