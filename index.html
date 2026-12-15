@@ -273,6 +273,43 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 .autobar:not(.run){display:none}
 /* su telefono il QR sta nel flusso, sotto l'intestazione, e non copre i bottoni */
 @media(max-width:720px){.qrdock{position:static;transform:none;width:auto;max-width:none;margin:0 0 16px;justify-items:stretch}.qrcard.big .qrbox{width:130px;height:130px}}
+
+/* ===== disegni animati dei numeri ===== */
+.bigwrap{position:relative;display:inline-block}
+.bigwrap .ani{position:absolute;right:-14%;top:-12%;font-size:min(17vmin,150px);line-height:1;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.35))}
+.bigwrap.sw .ani{font-size:2.2rem;right:-18%;top:-22%}
+.a-grow{animation:aGrow .9s cubic-bezier(.2,1.6,.4,1) both}@keyframes aGrow{from{transform:scale(0) rotate(-30deg)}}
+.a-bounce{animation:aBounce .5s ease-in-out infinite alternate}@keyframes aBounce{to{transform:translateY(-22%) rotate(6deg)}}
+.a-walk{animation:aWalk .5s steps(2) infinite}@keyframes aWalk{50%{transform:translateX(10%) rotate(8deg)}}
+.a-rain{animation:aBounce .45s ease-in-out infinite alternate}
+.a-float{animation:aFloat 1.8s ease-in-out infinite}@keyframes aFloat{50%{transform:translateY(-18%) rotate(-6deg)}}
+.a-spin{animation:aSpin 1.1s linear infinite}@keyframes aSpin{to{transform:rotate(360deg)}}
+.a-shake{animation:tremble .11s linear infinite}
+.a-fly{animation:aFly 1.2s ease-in-out infinite}@keyframes aFly{25%{transform:translate(12%,-14%) rotate(-10deg)}75%{transform:translate(-10%,-6%) rotate(8deg)}}
+.a-fall{animation:aFall 1.1s cubic-bezier(.5,0,1,1) both}@keyframes aFall{0%{transform:translateY(-120%) rotate(0)}70%{transform:translateY(10%) rotate(80deg)}100%{transform:translateY(0) rotate(90deg)}}
+.a-flip{animation:aFlip .9s cubic-bezier(.2,1.6,.4,1) both}@keyframes aFlip{from{transform:rotate(0)}to{transform:rotate(180deg)}}
+#fxl{position:fixed;inset:0;pointer-events:none;z-index:58;overflow:hidden}
+.pt{position:absolute;font-size:var(--sz);line-height:1}
+.pt-rain{left:var(--x);top:-10%;animation:pRain var(--d) linear var(--w) both}@keyframes pRain{to{transform:translateY(120vh) rotate(260deg)}}
+.pt-walk{top:auto;bottom:6%;left:-12%;animation:pWalk calc(var(--d) + 1.5s) linear var(--w) both}@keyframes pWalk{0%{transform:translateX(0)}100%{transform:translateX(125vw)}}
+.pt-fly{left:-10%;top:var(--y);animation:pFly calc(var(--d) + 1s) ease-in-out var(--w) both}@keyframes pFly{0%{transform:translate(0,0)}50%{transform:translate(60vw,-15vh) rotate(-10deg)}100%{transform:translate(120vw,5vh)}}
+/* scherzi della smorfia */
+.blackout{position:fixed;inset:0;z-index:90;background:#000;display:grid;place-items:center;align-content:center;gap:10px;color:#cfe3ff;font:900 2rem var(--disp);animation:bo 3.2s both}
+.blackout span{font-size:6rem;animation:aFloat 1.4s ease-in-out infinite}
+@keyframes bo{0%{opacity:0}8%{opacity:1}85%{opacity:1}100%{opacity:0}}
+.quake{animation:tremble .08s linear 14}
+.cele.spook .k{font-size:min(30vmin,200px)!important;-webkit-text-stroke:0;text-shadow:none}
+/* slot */
+.ov.slot .bigtok{animation:none;background:var(--c5)}.ov.slot .bigtok.land{animation:pop .6s;background:var(--gold)}
+/* oggetti, turni */
+.itempop{background:var(--c4);color:#141414}
+.turn{width:100%;padding:10px 12px;border-radius:14px;background:var(--c3);color:#fff;border:2.5px solid var(--k);font-weight:800;animation:pulse 1.2s infinite}
+.turnbox,.itembox{display:grid;gap:6px;background:var(--paper);color:var(--ink);border:3px solid var(--k);border-radius:18px;padding:12px;box-shadow:5px 5px 0 var(--k);text-align:center}
+.turnbox b{font:900 1.2rem var(--disp)}.turnbox small,.itembox small{color:var(--mute)}
+.turnbox{background:var(--gold);animation:glowp 1s ease-in-out infinite}@keyframes glowp{50%{box-shadow:5px 5px 0 var(--k),0 0 0 8px color-mix(in srgb,var(--gold) 45%,transparent)}}.turnbox small{color:#3b3320}
+.itembox{grid-template-columns:auto 1fr auto;align-items:center;text-align:left}.itembox .ie{font-size:2.2rem}.itembox b{display:block;font:800 1rem var(--disp)}
+.turnother{text-align:center;font-weight:800;color:var(--on)}
+#pCards.picking .c:not(.e):not(.m){outline:3px dashed var(--c4);outline-offset:-3px}
 </style>
 </head>
 <body data-skin="pop">
@@ -314,6 +351,7 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
       <div class="tok cur empty" id="hCur">?</div>
       <div class="smf" id="hSmf"><b>Pronti?</b><small>Premi Estrai o la barra spaziatrice</small></div>
       <div id="hSus" class="sus" hidden></div>
+      <div id="hTurn" class="turn" hidden></div>
       <button class="bigbtn" id="hDraw">ESTRAI</button>
       <div class="autobar" id="hAutoBar"><i></i></div>
       <div class="row3"><button class="btn" id="hAuto">▶ Auto</button><button class="btn" id="hUndo">Annulla</button><button class="btn" id="hSay">Ripeti</button></div>
@@ -348,11 +386,12 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
     <p class="pnote" id="pNote"></p>
     <button class="btn small" id="pShuffle">🔀 Cambia cartelle</button>
   </div>
-  <div class="pbar" id="pBar" hidden><div class="in"><div class="gufa" id="pGufa" hidden></div><div class="reacts" id="pReacts"></div><button class="claim" id="pClaim" hidden>AMBO!</button></div></div>
+  <div class="pbar" id="pBar" hidden><div class="in"><div class="turnbox" id="pTurn" hidden><b>🧺 Tocca a te estrarre!</b><small>Agita il telefono come un panariello, oppure tocca il bottone</small><button class="claim" id="pTurnBtn">ESTRAI</button></div><div class="itembox" id="pItem" hidden></div><div class="turnother" id="pTurnOther" hidden></div><div class="gufa" id="pGufa" hidden></div><div class="reacts" id="pReacts"></div><button class="claim" id="pClaim" hidden>AMBO!</button></div></div>
 </section>
 
 <div class="ov" id="ov"></div>
 <canvas id="fx"></canvas>
+<div id="fxl" aria-hidden="true"></div>
 <div id="toasts" aria-live="polite"></div>
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
 
@@ -467,6 +506,18 @@ Ll'aneme 'o priatorio|Le anime del purgatorio
 'A paura|La paura`.split('\n').map(l=>l.split('|'));
 const smf=n=>SMORFIA[n-1]||['',''];
 const EGG={47:'spooky',48:'spooky',62:'spooky',90:'scary'};
+/* per ogni numero: emoji che lo disegna + tipo di animazione (grow, bounce, walk, rain, float, spin, shake, fly, fall, flip) */
+const ANI=`🇮🇹 grow|👧 bounce|🐈 walk|🐖 walk|✋ shake|🙈 shake|🏺 bounce|🙏 float|👶 rain|🫘 rain|🐭 walk|💂 walk|😇 float|🥴 shake|🧒 bounce|🍑 bounce|💥 shake|🩸 rain|😂 spin|🎉 rain|💃 bounce|🤪 spin|🤡 bounce|👮 walk|🎄 grow|👩 bounce|🚽 bounce|🍈 bounce|🍆 bounce|⚽ bounce|🏠 grow|🐍 walk|✝️ float|🗿 grow|🐦 fly|🎶 shake|🧘 float|🥊 shake|😵 shake|😴 float|🔪 spin|☕ grow|🪟 grow|⛓️ shake|🍷 shake|💸 rain|💀 float|👻 float|🥩 bounce|🍞 bounce|🌷 grow|🤱 grow|👴 walk|🎩 spin|🎵 rain|🤕 fall|🐪 walk|🎁 shake|🧔 grow|😩 shake|🏹 fly|⚰️ float|👰 float|🤵 walk|😭 rain|👵 walk|🦑 spin|🍲 grow|🙃 flip|🏢 grow|💩 bounce|🤩 spin|🏥 grow|🦇 fly|🎭 bounce|⛲ grow|🦵 bounce|😍 float|🦹 walk|👄 bounce|💐 rain|🍝 grow|⛈️ rain|⛪ grow|🔥 float|🏪 grow|🐜 rain|🧀 bounce|👵 walk|😱 shake`.split('|').map(x=>{const i=x.lastIndexOf(' ');return[x.slice(0,i),x.slice(i+1)]});
+const ani=n=>ANI[n-1]||['🎲','bounce'];
+const RAINY={25:'❄️',65:'💧',83:'💧',20:'🎊'};
+/* particelle che attraversano lo schermo (pioggia, camminata, volo) */
+function sprinkle(e,kind,count){if(RM)return;const L=$('#fxl');for(let i=0;i<count;i++){const s=document.createElement('span');s.className='pt pt-'+kind;s.textContent=e;
+  s.style.setProperty('--x',(Math.random()*96)+'%');s.style.setProperty('--y',(10+Math.random()*70)+'%');s.style.setProperty('--d',(1.6+Math.random()*1.8)+'s');s.style.setProperty('--w',(i*0.18)+'s');s.style.setProperty('--sz',(1.4+Math.random()*1.6)+'rem');
+  L.append(s);setTimeout(()=>s.remove(),4200+i*180)}}
+function numberFx(n,big){const [e,a]=ani(n),k=big?1:.5;
+  if(a==='rain')sprinkle(e,'rain',Math.round(22*k));if(a==='walk')sprinkle(e,'walk',Math.round(6*k));if(a==='fly')sprinkle(e,'fly',Math.round(7*k));
+  if(RAINY[n])sprinkle(RAINY[n],'rain',Math.round(40*k))}
+const MORTO=['Uuuh… chi ha fatto ambo? Non io…','Vi sto guardando tutti…','La tombola la fa chi meno se l\'aspetta…','Il prossimo numero… lo so io…','Smettetela di gufare…'];
 
 /* ---------- cartelle regolamentari (serie da 6, seed deterministico) ---------- */
 function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
@@ -532,6 +583,9 @@ const SFX={
   buzz(){tone(150,.55,{type:'sawtooth',v:.18,to:80})},
   drum(){for(let i=0;i<16;i++)tone(80+Math.random()*40,.07,{type:'square',v:.04+i*.007,at:i*.07})},
   pop(){tone(880,.08,{type:'sine',v:.08})},
+  scream(){tone(900,1.1,{type:'sawtooth',v:.12,to:260});tone(1200,1.1,{type:'square',v:.05,to:380,at:.05})},
+  tick(){tone(1400,.03,{type:'square',v:.04})},
+  item(){[660,880,1320].forEach((f,i)=>tone(f,.14,{type:'square',v:.07,at:i*.08}))},
   hoot(){tone(420,.32,{type:'sine',v:.2,to:360});tone(400,.5,{type:'sine',v:.2,to:330,at:.42})},
   sad(){[392,370,349,330].forEach((f,i)=>tone(f,i<3?.32:.9,{type:'triangle',v:.14,at:i*.34,to:i<3?undefined:300}))}
 };
@@ -598,8 +652,8 @@ async function joinRoom(code,onPeers,onNet,name){
 }
 
 /* ================= TABELLONE ================= */
-const DEF={mode:'auto',one:false,max:0,freeT:true,tombolino:false,tie:'split',pen:true,sec:8,voice:true,vsm:true,rate:1,quota:0,extra:0,pct:{ambo:10,terno:15,quaterna:20,cinquina:25,tombola:30,tombolino:0},link:ART_URL};
-const H={on:false,code:'',ep:1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,lastGufo:{},rules:{...DEF,...LS.get('rules',{})},players:new Map(),lastClaim:{},lastReact:{},tally:LS.get('tally',{}),games:LS.get('games',0),room:null,auto:false,t:0,busy:false,pubT:0};
+const DEF={fx:true,items:false,human:false,mode:'auto',one:false,max:0,freeT:true,tombolino:false,tie:'split',pen:true,sec:8,voice:true,vsm:true,rate:1,quota:0,extra:0,pct:{ambo:10,terno:15,quaterna:20,cinquina:25,tombola:30,tombolino:0},link:ART_URL};
+const H={on:false,code:'',ep:1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,lastGufo:{},cs:{},jl:{},items:{},mirror:{},turn:null,spin:0,mp:null,lastUse:{},lastShake:{},rules:{...DEF,...LS.get('rules',{})},players:new Map(),lastClaim:{},lastReact:{},tally:LS.get('tally',{}),games:LS.get('games',0),room:null,auto:false,t:0,busy:false,pubT:0};
 H.rules.pct={...DEF.pct,...(H.rules.pct||{})};if(!H.rules.link)H.rules.link=ART_URL;
 if(!window.claude&&/^https:/.test(location.href))H.rules.link=location.href.split('#')[0];
 const prizes=()=>['ambo','terno','quaterna','cinquina','tombola'].concat(H.rules.tombolino?['tombolino']:[]);
@@ -608,15 +662,19 @@ const totalCards=()=>[...H.players.values()].reduce((a,p)=>a+p.k,0)+(+H.rules.ex
 const pot=()=>(+H.rules.quota||0)*totalCards();
 const money=v=>v.toLocaleString('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:2});
 function prizeMoney(k){return pot()*(+H.rules.pct[k]||0)/100}
-function saveHost(){LS.set('hstate',{code:H.code,ep:H.ep,drawn:H.drawn,won:H.won,pen:H.pen,fc:H.fc,gc:H.gc,gv:H.gv,shame:H.shame})}
+function saveHost(){LS.set('hstate',{code:H.code,ep:H.ep,drawn:H.drawn,won:H.won,pen:H.pen,fc:H.fc,gc:H.gc,gv:H.gv,shame:H.shame,cs:H.cs,jl:H.jl,items:H.items,mirror:H.mirror})}
 function eligible(id,key){const R=H.rules;if((H.won[key]||[]).some(w=>w.id===id))return false;if(R.pen&&H.pen[id]===key)return false;
   const big=k=>k==='tombola'||k==='tombolino';if(big(key)&&R.freeT)return true;const lim=R.one?1:+R.max;if(!lim)return true;
   let n=0;for(const k in H.won)for(const w of H.won[k])if(w.id===id&&!(R.freeT&&big(k)))n++;return n<lim}
+/* numeri validi per un giocatore: estratti + eventuali jolly */
+const pD=id=>new Set([...H.drawn,...(H.jl[id]||[])]);
+function codesOf(p){return H.cs[p.id]||cardsOf(p.seed,p.k).map(c=>c.code)}
+function setCards(p){p.cards=codesOf(p).map(cardFromCode).filter(Boolean)}
 const exclFor=key=>key==='tombolino'?(H.won.tombola||[]).map(w=>w.card):[];
 
 function startHost(){
   const st=LS.get('hstate',null);
-  if(st&&st.code){Object.assign(H,{code:st.code,ep:st.ep||1,drawn:st.drawn||[],won:st.won||{},pen:st.pen||{},fc:st.fc||{},gc:st.gc||{},gv:st.gv||{},shame:st.shame||null})}else H.code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+  if(st&&st.code){Object.assign(H,{code:st.code,ep:st.ep||1,drawn:st.drawn||[],won:st.won||{},pen:st.pen||{},fc:st.fc||{},gc:st.gc||{},gv:st.gv||{},shame:st.shame||null,cs:st.cs||{},jl:st.jl||{},items:st.items||{},mirror:st.mirror||{}})}else H.code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
   H.on=true;show('host');
   $('#hCode').textContent=H.code;$('#hCode2').textContent=H.code;
   buildBoard();renderHost();renderQR();
@@ -647,30 +705,31 @@ function renderHost(){
 function renderDock(){const lobby=!H.drawn.length;$('#qrCard').hidden=!(lobby||H.qrOpen);$('#qrCard').classList.toggle('big',lobby);$('#qrBtn').hidden=lobby||H.qrOpen;$('#qrClose').hidden=lobby}
 function renderShame(){const el=$('#hShame');if(!H.shame||!H.shame.length){el.innerHTML='';return}
   el.innerHTML=`<h3 style="margin-top:16px">Premi della vergogna</h3><ul class="ladder shame">${H.shame.map(x=>`<li><b>${esc(x.t)}</b><span class="eur">${esc(x.e)}</span><span class="who">${esc(x.n)} · ${esc(x.why)}</span></li>`).join('')}</ul>`}
-function renderPlayers(){const D=new Set(H.drawn),ps=[...H.players.values()];
-  $('#hPlayers').innerHTML=ps.length?ps.map(p=>{let best=0,tot=0;for(const c of p.cards){const s=stat(c.g,D);best=Math.max(best,s.best);tot=Math.max(tot,s.tot)}
+function renderPlayers(){const ps=[...H.players.values()];
+  $('#hPlayers').innerHTML=ps.length?ps.map(p=>{const D=pD(p.id);let best=0,tot=0;for(const c of p.cards){const s=stat(c.g,D);best=Math.max(best,s.best);tot=Math.max(tot,s.tot)}
     const wins=prizes().filter(k=>(H.won[k]||[]).some(w=>w.id===p.id)).map(k=>LBL[k]);
-    return `<li class="${p.online?'':'off'}"><span class="em">${esc(p.e)}</span><span>${esc(p.n)}${H.gv[p.id]?` <span class="owl">🦉×${H.gv[p.id]}</span>`:''}<small>${p.k} cart. · ${tot}/15${H.pen[p.id]?' · penalità':''}</small></span><span>${esc(wins.join(', '))}</span></li>`}).join(''):'<li class="empty-note">Fai scansionare il QR: i giocatori compaiono qui.</li>'}
+    return `<li class="${p.online?'':'off'}"><span class="em">${esc(p.e)}</span><span>${esc(p.n)}${H.gv[p.id]?` <span class="owl">🦉×${H.gv[p.id]}</span>`:''}<small>${p.k} cart. · ${tot}/15${H.pen[p.id]?' · penalità':''}${H.items[p.id]?' · ha '+ITEM[H.items[p.id]].e:''}${H.mirror[p.id]?' · 🪞':''}${H.turn===p.id?' · 🧺 estrae':''}</small></span><span>${esc(wins.join(', '))}</span></li>`}).join(''):'<li class="empty-note">Fai scansionare il QR: i giocatori compaiono qui.</li>'}
 function liveTally(){const t=JSON.parse(JSON.stringify(H.tally));for(const k in H.won){const w=H.won[k],m=prizeMoney(k)/(w.length||1);for(const x of w){const e=t[x.n]||(t[x.n]={p:0,eur:0});e.p++;e.eur+=m}}return t}
 function renderTally(){const t=Object.entries(liveTally()).sort((a,b)=>b[1].p-a[1].p||b[1].eur-a[1].eur);
   $('#hTally').innerHTML=t.length?t.map(([n,v],i)=>`<li><span class="em">${i===0?'👑':i+1}</span><span>${esc(n)}<small>${v.p} premi${v.eur?' · '+money(v.eur):''}</small></span><span></span></li>`).join('')+`<li class="empty-note">${H.games} partite concluse</li>`:'<li class="empty-note">Ancora nessun premio stasera.</li>'}
-function suspense(){const op=openPrize();if(!op)return null;const D=new Set(H.drawn);let tomb=null,near=[];
-  for(const p of H.players.values()){if(!p.online)continue;for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))tomb=tomb||p.n;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op)&&!near.includes(p.n))near.push(p.n)}}
+function suspense(){const op=openPrize();if(!op)return null;let tomb=null,near=[];
+  for(const p of H.players.values()){if(!p.online)continue;const D=pD(p.id);for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))tomb=tomb||p.n;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op)&&!near.includes(p.n))near.push(p.n)}}
   if(tomb)return{big:true,t:`${tomb} è a UN numero dalla tombola!`};if(near.length)return{t:near.length===1?`${near[0]} è a uno ${dal(op)}`:`${near.length} giocatori a uno ${dal(op)}`};return null}
-function nearList(){const op=openPrize();if(!op)return[];const D=new Set(H.drawn),out=[];
-  for(const p of H.players.values()){if(!p.online)continue;let near=false;for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))near=true;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op))near=true}
+function nearList(){const op=openPrize();if(!op)return[];const out=[];
+  for(const p of H.players.values()){if(!p.online)continue;const D=pD(p.id);let near=false;for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))near=true;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op))near=true}
     if(near)out.push([p.id,p.n])}return out.slice(0,6)}
-function renderSuspense(){const s=suspense(),el=$('#hSus');el.hidden=!s;if(s)el.textContent=(s.big?'⚠️ ':'')+s.t}
+function renderSuspense(){const s=suspense(),el=$('#hSus');el.hidden=!s;if(s)el.textContent=(s.big?'⚠️ ':'')+s.t;
+  if(H.rules.human&&!H.turn&&openPrize())nextTurn();const tp=H.rules.human&&H.turn&&H.players.get(H.turn),te=$('#hTurn');te.hidden=!tp;if(tp)te.textContent=`🧺 Tocca a ${tp.n}: agita il telefono!`}
 
 function publish(){clearTimeout(H.pubT);H.pubT=setTimeout(()=>{saveHost();if(!H.room)return;const R=H.rules,w={};
   for(const k in H.won)w[k]=H.won[k].map(x=>[String(x.n).slice(0,16),x.id]);
-  H.room.presence({r:'h',ep:H.ep,d:H.drawn,w,pr:prizes(),ru:{m:R.mode,one:!!R.one,max:+R.max,freeT:!!R.freeT,pen:!!R.pen},pn:H.pen,f:H.falses.slice(-4),nr:nearList(),gf:H.gf,sh:H.shame?H.shame.map(x=>[x.t,x.n,x.why,x.e]):null,sk:S.skin,q:+R.quota||0,pot:pot()}).catch(()=>{})},120)}
+  H.room.presence({r:'h',ep:H.ep,d:H.drawn,w,pr:prizes(),ru:{m:R.mode,one:!!R.one,max:+R.max,freeT:!!R.freeT,pen:!!R.pen},pn:H.pen,f:H.falses.slice(-4),nr:nearList(),gf:H.gf,sh:H.shame?H.shame.map(x=>[x.t,x.n,x.why,x.e]):null,sk:S.skin,q:+R.quota||0,pot:pot(),cs:H.cs,jl:H.jl,it:H.items,mi:Object.keys(H.mirror),tu:H.turn&&H.players.get(H.turn)?[H.turn,H.players.get(H.turn).n]:null,sp:H.spin,mp:H.mp,fx:R.fx!==false,hu:!!R.human}).catch(()=>{})},120)}
 
 function award(key,list){if(!list.length)return;const dc=H.drawn.length;if(key==='tombola'&&!(H.won.tombola||[]).length)H.snap=snapTops();H.won[key]=(H.won[key]||[]).concat(list.map(x=>({...x,dc})));
   const m=prizeMoney(key);celebrate(key,list.map(x=>x.n),m?money(m/H.won[key].length)+(H.won[key].length>1?' a testa':''):'');
   speak(`${LBL[key]} per ${list.map(x=>x.n).join(' e ')}!`,H.rules.rate);renderHost();publish();
   if(!openPrize()){stopAuto();shameAwards()}}
-function snapTops(){const D=new Set(H.drawn),o={};for(const p of H.players.values())o[p.id]=Math.max(...p.cards.map(c=>stat(c.g,D).tot));return o}
+function snapTops(){const o={};for(const p of H.players.values()){const D=pD(p.id);o[p.id]=Math.max(0,...p.cards.map(c=>stat(c.g,D).tot))}return o}
 function shameAwards(){const ps=[...H.players.values()];if(!ps.length){H.shame=null;return}
   const snap=H.snap||snapTops(),top=p=>snap[p.id]??0,winT=new Set([...(H.won.tombola||[]),...(H.won.tombolino||[])].map(w=>w.id)),out=[],used=new Set();
   const pick=list=>{const c=list.find(p=>!used.has(p.id))||list[0];if(c)used.add(c.id);return c};
@@ -680,9 +739,9 @@ function shameAwards(){const ps=[...H.players.values()];if(!ps.length){H.shame=n
   const gg=pick(ps.filter(p=>H.gc[p.id]).sort((a,b)=>H.gc[b.id]-H.gc[a.id]));if(gg)out.push({t:'Gufo supremo',e:'🦉',n:gg.n,why:H.gc[gg.id]===1?'ha gufato 1 volta':`ha gufato ${H.gc[gg.id]} volte`});
   H.shame=out;renderHost();publish();
   overlay(`<div class="cele shamebox"><div class="k">Premi della vergogna</div><div class="shlist">${out.map(x=>`<div class="sh"><span class="she">${x.e}</span><b>${esc(x.t)}</b><span>${esc(x.n)}</span><small>${esc(x.why)}</small></div>`).join('')}</div></div>`,9000);SFX.sad()}
-function autoCheck(){if(H.rules.mode!=='auto')return;const D=new Set(H.drawn);
+function autoCheck(){if(H.rules.mode!=='auto')return;
   for(let g=0;g<6;g++){const key=openPrize();if(!key)return;const ex=exclFor(key),list=[];
-    for(const p of H.players.values()){if(!eligible(p.id,key))continue;const card=achieves(p.cards,key,D,ex);if(card)list.push({id:p.id,n:p.n,card})}
+    for(const p of H.players.values()){if(!eligible(p.id,key))continue;const card=achieves(p.cards,key,pD(p.id),ex);if(card)list.push({id:p.id,n:p.n,card})}
     if(!list.length)return;award(key,list)}}
 function resolveTies(){if(H.rules.tie!=='spareggio')return;for(const k in H.won){const w=H.won[k];if(w.length>1&&w[0].dc===H.drawn.length){const pick=w[Math.floor(Math.random()*w.length)];H.won[k]=[pick];
   overlay(`<div class="cele"><div class="k">Spareggio</div><div class="who">${LBL[k]} a ${esc(pick.n)}</div><div class="sub">tra ${w.map(x=>esc(x.n)).join(', ')}</div></div>`,3500,'gold');SFX.win()}}}
@@ -691,13 +750,42 @@ async function draw(){
   if(H.busy||!openPrize())return;const left=[];for(let n=1;n<=90;n++)if(!H.drawn.includes(n))left.push(n);if(!left.length)return;
   H.busy=true;ac();resolveTies();const s=suspense();
   const b=$('#hBasket');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
-  if(s&&s.big){SFX.drum();await wait(1300)}else{SFX.shake();await wait(RM?0:550)}
-  const n=left[Math.floor(Math.random()*left.length)];H.drawn.push(n);H.qrOpen=false;SFX.draw();renderHost();publish();
-  const [dl,it]=smf(n);
+  const n=left[Math.floor(Math.random()*left.length)];
+  if(s&&s.big){H.spin=Date.now();publish();SFX.drum();await slotSpin(n,left)}else{SFX.shake();await wait(RM?0:550)}
+  H.drawn.push(n);H.qrOpen=false;SFX.draw();
+  if(n===48){const on=[...H.players.values()].filter(p=>p.online);const pk=on[Math.floor(Math.random()*on.length)];H.mp=pk?[pk.id,Date.now(),Math.floor(Math.random()*MORTO.length),pk.n]:null}
+  if(n===90&&H.rules.fx!==false)SFX.scream();
+  renderHost();publish();
+  const [dl,it]=smf(n),[em,an]=ani(n);
   if(H.rules.voice)speak(`${n}. ${H.rules.vsm?it:''}`,H.rules.rate);
-  overlay(`<div><div class="tok bigtok">${n}</div><div class="cap"><b>${esc(dl)}</b><small>${esc(it)}</small></div></div>`,2600,EGG[n]||'');
-  autoCheck();H.busy=false;
+  overlay(`<div><div class="bigwrap"><div class="tok bigtok">${n}</div><span class="ani a-${an}">${em}</span></div><div class="cap"><b>${esc(dl)}</b><small>${esc(it)}</small></div></div>`,2800,EGG[n]||'');
+  if(H.rules.fx!==false)numberFx(n,true);
+  autoCheck();giveItem();if(H.rules.human)nextTurn();H.busy=false;
 }
+/* estrazione al rallentatore quando qualcuno è a un numero dalla tombola */
+function slotSpin(n,left){ovQ=ovQ.then(()=>new Promise(res=>{const o=$('#ov');o.className='ov show slot';o.innerHTML='<div><div class="tok bigtok" id="slotN">?</div><div class="cap"><b>🎰 Estrazione decisiva…</b><small>qualcuno è a un numero dalla tombola</small></div></div>';
+  const el=$('#slotN');let t=0,dl=45;const step=()=>{if(t>3000||RM){el.textContent=n;el.classList.add('land');setTimeout(()=>{o.className='ov';o.innerHTML='';res()},700);return}
+    el.textContent=left[Math.floor(Math.random()*left.length)];SFX.tick();t+=dl;dl*=1.1;setTimeout(step,dl)};step()}));return ovQ}
+/* imprevisti alla Mario Kart: ogni 7 numeri un oggetto a chi è più indietro */
+const ITEM={swap:{e:'🔄',n:'Scambio',d:'scambia una tua cartella con quella di un altro, a scatola chiusa'},mirror:{e:'🪞',n:'Specchio',d:'la prossima gufata torna a chi te l\'ha fatta'},jolly:{e:'🃏',n:'Jolly',d:'segna un numero a tua scelta su una tua cartella'}};
+function giveItem(){if(!H.rules.items||!openPrize()||H.drawn.length<7||H.drawn.length%7)return;
+  const ps=[...H.players.values()].filter(p=>p.online&&!H.items[p.id]);if(!ps.length)return;
+  const top=p=>{const D=pD(p.id);return Math.max(0,...p.cards.map(c=>stat(c.g,D).tot))};
+  const pl=ps.sort((a,b)=>top(a)-top(b))[0],keys=Object.keys(ITEM),k=keys[Math.floor(Math.random()*keys.length)];
+  H.items[pl.id]=k;SFX.item();itemPop(`🍄 ${pl.n} riceve ${ITEM[k].e} ${ITEM[k].n}!`);renderHost();publish()}
+function itemPop(t){const o=document.createElement('div');o.className='owlpop itempop';o.innerHTML='<b></b>';o.querySelector('b').textContent=t;o.style.left=(10+Math.random()*50)+'%';$('#bubbles').append(o);setTimeout(()=>o.remove(),3800)}
+function useItem(pl,u){const k=H.items[pl.id];if(!k||u.i!==k||!openPrize())return;
+  if(k==='swap'){const others=[...H.players.values()].filter(p=>p.online&&p.id!==pl.id&&p.cards.length);if(!others.length){toast('Nessuno con cui scambiare');return}
+    const b=others[Math.floor(Math.random()*others.length)],ca=codesOf(pl),cb=codesOf(b),i=Math.floor(Math.random()*ca.length),j=Math.floor(Math.random()*cb.length);
+    [ca[i],cb[j]]=[cb[j],ca[i]];H.cs[pl.id]=ca;H.cs[b.id]=cb;setCards(pl);setCards(b);
+    overlay(`<div class="cele"><div class="k">🔄 Scambio!</div><div class="who">${esc(pl.n)} ⇄ ${esc(b.n)}</div><div class="sub">una cartella ha cambiato padrone</div></div>`,3000)}
+  if(k==='mirror'){H.mirror[pl.id]=1;itemPop(`🪞 ${pl.n} ha lo specchio: occhio a gufarlo!`)}
+  if(k==='jolly'){const n=+u.n,mine=pl.cards.some(c=>c.g.flat().includes(n));if(!mine||H.drawn.includes(n))return;
+    (H.jl[pl.id]=H.jl[pl.id]||[]).push(n);overlay(`<div class="cele"><div class="k">🃏 Jolly!</div><div class="who">${esc(pl.n)} si segna il ${n}</div></div>`,2800)}
+  delete H.items[pl.id];SFX.item();autoCheck();renderHost();publish()}
+/* panariello umano: a turno un giocatore estrae agitando il telefono */
+function nextTurn(){const on=[...H.players.values()].filter(p=>p.online);if(!on.length||!openPrize()){H.turn=null;return}
+  const i=on.findIndex(p=>p.id===H.turn);H.turn=on[(i+1)%on.length].id;renderHost();publish()}
 function stopAuto(){H.auto=false;clearTimeout(H.t);$('#hAuto').textContent='▶ Auto';$('#hAutoBar').classList.remove('run')}
 async function autoLoop(){if(!H.auto)return;await draw();await ovQ;if(!H.auto||!openPrize())return stopAuto();
   const bar=$('#hAutoBar');bar.style.setProperty('--d',H.rules.sec+'s');bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');H.t=setTimeout(autoLoop,H.rules.sec*1000)}
@@ -708,7 +796,7 @@ $('#hUndo').onclick=async()=>{if(!H.drawn.length)return;stopAuto();if(!await ask
   H.drawn.pop();const dc=H.drawn.length;for(const k in H.won){H.won[k]=H.won[k].filter(w=>w.dc<=dc);if(!H.won[k].length)delete H.won[k]}if(openPrize())H.shame=null;if(!(H.won.tombola||[]).length)H.snap=null;renderHost();publish()};
 $('#hNew').onclick=async()=>{if(H.drawn.length&&!await ask('Nuova partita?','I premi di questa partita vanno nella classifica della serata e il tabellone si svuota.','Nuova partita'))return;
   stopAuto();if(H.drawn.length){H.tally=liveTally();H.games++;LS.set('tally',H.tally);LS.set('games',H.games)}
-  Object.assign(H,{ep:H.ep+1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,snap:null});renderHost();publish();toast('Nuova partita: i giocatori possono rimescolare le cartelle.')};
+  Object.assign(H,{ep:H.ep+1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,snap:null,cs:{},jl:{},items:{},mirror:{},turn:null,spin:0,mp:null});for(const p of H.players.values())setCards(p);renderHost();publish();toast('Nuova partita: i giocatori possono rimescolare le cartelle.')};
 function fullscreen(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Schermo intero non disponibile qui'))}catch(e){toast('Schermo intero non disponibile qui')}}
 addEventListener('keydown',e=>{if(!H.on||$('#host').hidden||!$('#modal').hidden||e.target.matches('input,select,textarea'))return;if(e.key==='f'||e.key==='F')fullscreen();if(e.code==='Space'){e.preventDefault();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();$('#hDraw').click()}});
 addEventListener('keyup',e=>{if(e.code==='Space'&&H.on&&!$('#host').hidden&&$('#modal').hidden&&!e.target.matches('input,select,textarea'))e.preventDefault()});
@@ -719,18 +807,21 @@ function hostPeers(ch){
     const id=/^[A-Z2-9]{6}$/.test(pr.id)?pr.id:null,seed=pr.s,k=Math.max(1,Math.min(6,parseInt(pr.k)||1));
     if(!id||!/^[A-Z2-9]{5}$/.test(seed))continue;seen.add(id);
     let pl=H.players.get(id);const fresh=!pl;
-    if(!pl||pl.seed!==seed||pl.k!==k){pl={...(pl||{}),id,seed,k,cards:cardsOf(seed,k)};H.players.set(id,pl)}
+    if(!pl||pl.seed!==seed||pl.k!==k){if(pl&&pl.seed!==seed)delete H.cs[id];pl={...(pl||{}),id,seed,k};setCards(pl);H.players.set(id,pl)}
     pl.n=String(pr.n||'Giocatore').slice(0,16);pl.e=EMO.includes(pr.e)?pr.e:'🎲';pl.online=true;
-    const c=pr.c&&typeof pr.c==='object'?pr.c:null,x=pr.x&&typeof pr.x==='object'?pr.x:null,g=pr.g&&typeof pr.g==='object'?pr.g:null;
-    if(fresh){H.lastClaim[id]=c?c.t:0;H.lastReact[id]=x?x.t:0;H.lastGufo[id]=g?g.t:0;toast(`${pl.e} ${pl.n} è entrato in gioco`);SFX.pop()}
+    const c=pr.c&&typeof pr.c==='object'?pr.c:null,x=pr.x&&typeof pr.x==='object'?pr.x:null,g=pr.g&&typeof pr.g==='object'?pr.g:null,u=pr.u&&typeof pr.u==='object'?pr.u:null,sh=+pr.sh||0;
+    if(fresh){H.lastClaim[id]=c?c.t:0;H.lastReact[id]=x?x.t:0;H.lastGufo[id]=g?g.t:0;H.lastUse[id]=u?u.t:0;H.lastShake[id]=sh;toast(`${pl.e} ${pl.n} è entrato in gioco`);SFX.pop()}
     else{if(c&&c.t!==H.lastClaim[id]){H.lastClaim[id]=c.t;claim(pl,c.p)}
       if(x&&x.t!==H.lastReact[id]){H.lastReact[id]=x.t;bubble(pl,x.e)}
-      if(g&&g.t!==H.lastGufo[id]){H.lastGufo[id]=g.t;gufo(pl,String(g.v))}}
+      if(g&&g.t!==H.lastGufo[id]){H.lastGufo[id]=g.t;gufo(pl,String(g.v))}
+      if(u&&u.t!==H.lastUse[id]){H.lastUse[id]=u.t;useItem(pl,u)}
+      if(sh&&sh!==H.lastShake[id]){H.lastShake[id]=sh;if(H.rules.human&&H.turn===id&&!H.busy){if(H.auto)stopAuto();draw()}}}
   }
   for(const p of H.players.values())if(!seen.has(p.id))p.online=false;
   renderHost();publish();
 }
-function gufo(by,vid){const v=H.players.get(vid);if(!v||v.id===by.id||!openPrize())return;
+function gufo(by,vid){let v=H.players.get(vid);if(!v||v.id===by.id||!openPrize())return;
+  if(H.mirror[v.id]){delete H.mirror[v.id];itemPop(`🪞 Specchio! La gufata torna a ${by.n}`);const t=by;by=v;v=t}
   H.gc[by.id]=(H.gc[by.id]||0)+1;H.gv[v.id]=(H.gv[v.id]||0)+1;H.gf=[v.id,by.n,Date.now()];SFX.hoot();
   const o=document.createElement('div');o.className='owlpop';o.innerHTML=`<span>🦉</span><b></b>`;o.querySelector('b').textContent=`${by.n} gufa ${v.n}!`;o.style.left=(10+Math.random()*55)+'%';$('#bubbles').append(o);setTimeout(()=>o.remove(),3600);renderHost();publish()}
 function bubble(pl,e){if(!REACT.includes(e))return;const b=document.createElement('div');b.className='bub';b.textContent=`${pl.e} ${pl.n}: ${e}`;b.style.left=(8+Math.random()*70)+'%';$('#bubbles').append(b);setTimeout(()=>b.remove(),3300)}
@@ -738,7 +829,7 @@ function falseCall(pl,key,why){H.falses.push([pl.id,Date.now(),why]);H.falses=H.
   if(why==='false'){H.fc[pl.id]=(H.fc[pl.id]||0)+1;if(H.rules.pen)H.pen[pl.id]=key;SFX.buzz();overlay(`<div class="cele bad"><div class="k">Chiamata falsa!</div><div class="who">${esc(pl.n)}</div><div class="sub">${H.rules.pen?'Salta '+il(key):'Niente '+LBL[key].toLowerCase()+' per ora'}</div></div>`,2800)}
   else toast(why==='late'?`${pl.n}: troppo tardi ${per(key)}`:`${pl.n} non può vincere ${il(key)} (regole della casa)`);
   renderHost();publish()}
-function claim(pl,key){if(!LV[key]||!prizes().includes(key))return;const op=openPrize(),D=new Set(H.drawn);
+function claim(pl,key){if(!LV[key]||!prizes().includes(key))return;const op=openPrize(),D=pD(pl.id);
   const tieOpen=H.won[key]&&H.won[key].length&&H.won[key][0].dc===H.drawn.length;
   if(key!==op&&!tieOpen)return falseCall(pl,key,H.won[key]&&H.won[key].length?'late':'false');
   if((H.won[key]||[]).some(w=>w.id===pl.id))return;
@@ -767,10 +858,12 @@ const SET=[
  ['Gioco',[
   ['mode','seg','Come si vincono i premi',[['auto','In automatico'],['chiamata','Premendo il bottone']]],
   ['one','tog','Un premio a testa','Chi vince un premio non può vincerne altri (la tombola resta aperta a tutti)'],
-  ['tombolino','tog','Si gioca anche il tombolino']]],
+  ['tombolino','tog','Si gioca anche il tombolino'],
+  ['items','tog','Imprevisti alla Mario Kart','Chi è indietro riceve ogni tanto un oggetto: 🔄 scambio, 🪞 specchio, 🃏 jolly'],
+  ['human','tog','Panariello umano','A turno un giocatore estrae agitando il telefono']]],
  ['Aspetto e suoni',[
   ['skin','seg','Tema',[['pop','Pop'],['notte','Notte'],['natale','Natale']]],
-  ['sound','tog','Effetti sonori'],['voice','tog','Voce che dice i numeri'],['vname','voice']]]
+  ['sound','tog','Effetti sonori'],['fx','tog','Scherzi della smorfia sui telefoni','47 schermi neri, 90 tutti vibrano, 25 nevica…'],['voice','tog','Voce che dice i numeri'],['vname','voice']]]
 ];
 const ADV=[
  ['Regole',[
@@ -820,12 +913,13 @@ $('#pEmos').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;P.e=b.
 $('#pK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;P.k=+b.dataset.k;$('#pK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
 $('#pJoin').onsubmit=e=>{e.preventDefault();ac();P.n=$('#pName').value.trim().slice(0,16)||'Giocatore';P.code=$('#pCode').value.trim().toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
   LS.set('pname',P.n);LS.set('pemo',P.e);LS.set('pk',P.k);LS.set('pcode',P.code);
-  P.on=true;$('#pJoin').hidden=true;$('#pGame').hidden=false;$('#pBar').hidden=false;loadMarks();renderPlay();
+  enableMotion();P.on=true;$('#pJoin').hidden=true;$('#pGame').hidden=false;$('#pBar').hidden=false;loadMarks();renderPlay();
   if(P.code.length===4){setPNet('wait');if(P.room)P.room.leave().catch(()=>{});P.room=null;P.h=null;
     joinRoom(P.code,playerPeers,setPNet,'p'+P.id.toLowerCase()).then(r=>{P.room=r;if(r)pubMe();else setPNet('off')})}else setPNet('free')};
 function setPNet(s){const el=$('#pNet');el.textContent=s==='on'?(P.h?'Collegato · '+P.code:'In attesa del tabellone…'):s==='wait'?'Collegamento…':s==='free'?'Gioco libero':'Gioco libero (senza collegamento)'}
 function pubMe(extra){if(!P.room)return;P.room.presence({r:'p',id:P.id,n:P.n,e:P.e,s:P.seed,k:P.k,...(extra||{})}).catch(()=>{})}
-const myCards=()=>cardsOf(P.seed,P.k);
+const myCards=()=>{const cs=P.h&&P.h.cs&&P.h.cs[P.id];return Array.isArray(cs)?cs.map(cardFromCode).filter(Boolean):cardsOf(P.seed,P.k)};
+const myJolly=()=>(P.h&&P.h.jl&&Array.isArray(P.h.jl[P.id])?P.h.jl[P.id].map(Number):[]);
 const marksKey=()=>'marks.'+P.seed+'.'+(P.h?P.h.ep:'free');
 function loadMarks(){P.marks=new Set(LS.get(marksKey(),[]))}
 function saveMarks(){LS.set(marksKey(),[...P.marks])}
@@ -840,11 +934,19 @@ function applyHost(raw){
   const d=Array.isArray(raw.d)?raw.d.filter(n=>Number.isInteger(n)&&n>=1&&n<=90):[];
   const w={};if(raw.w&&typeof raw.w==='object')for(const k in raw.w)if(LV[k]&&Array.isArray(raw.w[k]))w[k]=raw.w[k].filter(x=>Array.isArray(x)).map(x=>[String(x[0]).slice(0,16),String(x[1])]);
   const h={ep:+raw.ep||1,d,w,pr:Array.isArray(raw.pr)?raw.pr.filter(k=>LV[k]):['ambo','terno','quaterna','cinquina','tombola'],ru:raw.ru||{},pn:raw.pn||{},f:Array.isArray(raw.f)?raw.f:[],
+    cs:raw.cs&&typeof raw.cs==='object'?raw.cs:{},jl:raw.jl&&typeof raw.jl==='object'?raw.jl:{},it:raw.it&&typeof raw.it==='object'?raw.it:{},mi:Array.isArray(raw.mi)?raw.mi:[],tu:Array.isArray(raw.tu)?[String(raw.tu[0]),String(raw.tu[1]).slice(0,16)]:null,sp:+raw.sp||0,mp:Array.isArray(raw.mp)?raw.mp:null,fx:raw.fx!==false,hu:!!raw.hu,
     nr:Array.isArray(raw.nr)?raw.nr.filter(x=>Array.isArray(x)).map(x=>[String(x[0]),String(x[1]).slice(0,16)]):[],gf:Array.isArray(raw.gf)?raw.gf:null,sh:Array.isArray(raw.sh)?raw.sh.filter(x=>Array.isArray(x)).map(x=>x.map(y=>String(y).slice(0,40))):null};
   const first=!P.h,newEp=!P.h||P.h.ep!==h.ep;P.h=h;
   if(SKINS.includes(raw.sk))applySkin(raw.sk);
   if(newEp){loadMarks();P.dLen=first?d.length:0;P.seenW=first?JSON.stringify(w):'{}';P.lastF=first?Math.max(0,...h.f.map(x=>+x[1]||0)):P.lastF;if(!first)toast('Nuova partita!')}
-  if(d.length>P.dLen){const n=d[d.length-1];P.just=n;if(myCards().some(c=>c.g.flat().includes(n))){vibrate([60,40,60]);SFX.mark()}}
+  if(d.length>P.dLen){const n=d[d.length-1];P.just=n;closeSpin();if(myCards().some(c=>c.g.flat().includes(n))){vibrate([60,40,60]);SFX.mark()}
+    if(!first&&h.fx){numberFx(n,false);
+      if(n===47){const b=document.createElement('div');b.className='blackout';b.innerHTML='<span>👻</span><b>Il morto…</b>';document.body.append(b);vibrate([300]);setTimeout(()=>b.remove(),3200)}
+      if(n===90){vibrate([400,100,400,100,600]);SFX.scream();document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),1300)}}}
+  if(h.mp&&+h.mp[1]>(P.lastMp||0)){P.lastMp=+h.mp[1];if(!first&&h.fx){const me=h.mp[0]===P.id,line=MORTO[+h.mp[2]||0]||MORTO[0];
+    if(me){vibrate([100,50,100,50,300]);speak(line,.85);overlay(`<div class="cele spook"><div class="k">👻</div><div class="who">Il morto parla da te…</div><div class="sub">«${esc(line)}»</div></div>`,4200,'spooky')}
+    else toast(`👻 Il morto parla dal telefono di ${String(h.mp[3]||'qualcuno').slice(0,16)}!`)}}
+  if(h.sp>(P.lastSp||0)){P.lastSp=h.sp;if(!first)openSpin()}
   P.dLen=d.length;
   const sw=JSON.stringify(w);if(sw!==P.seenW){const old=JSON.parse(P.seenW||'{}');P.seenW=sw;
     for(const k in w){const nw=w[k].filter(x=>!(old[k]||[]).some(o=>o[1]===x[1]));if(!nw.length)continue;
@@ -853,14 +955,24 @@ function applyHost(raw){
   if(h.gf&&h.gf[0]===P.id&&+h.gf[2]>(P.lastG||0)){P.lastG=+h.gf[2];if(!first){vibrate([80,60,80]);SFX.hoot();toast(`🦉 ${String(h.gf[1]).slice(0,16)} ti sta gufando!`)}}
   const shs=JSON.stringify(h.sh);if(h.sh&&h.sh.length&&shs!==P.lastSh&&!first){overlay(`<div class="cele shamebox"><div class="k">Premi della vergogna</div><div class="shlist">${h.sh.map(x=>`<div class="sh"><span class="she">${esc(x[3])}</span><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('')}</div></div>`,8000)}P.lastSh=shs;
   setPNet('on');renderPlay()}
-function effSet(){const D=new Set(hostDrawn());if(!P.h||P.manual)return P.marks;return D}
+function effSet(){const J=myJolly(),D=new Set([...hostDrawn(),...J]);if(!P.h||P.manual)return new Set([...P.marks,...J]);return D}
+/* slot sul telefono mentre il tabellone fa l'estrazione decisiva */
+let spinT=0;function openSpin(){closeSpin();const d=document.createElement('div');d.className='ov show slot';d.id='pSpin';d.innerHTML='<div><div class="tok bigtok" id="pSpinN">?</div><div class="cap"><b>🎰 Estrazione decisiva…</b></div></div>';document.body.append(d);
+  const el=d.querySelector('#pSpinN');let dl=50;const st=()=>{if(!document.getElementById('pSpin'))return;el.textContent=1+Math.floor(Math.random()*90);dl*=1.08;spinT=setTimeout(st,dl)};st();setTimeout(closeSpin,6000)}
+function closeSpin(){clearTimeout(spinT);const d=document.getElementById('pSpin');if(d)d.remove()}
+/* sensore di movimento per il panariello umano */
+let motionOn=false,shakeN=0,shakeT=0,lastShakeSent=0;
+function enableMotion(){if(motionOn)return;const add=()=>{motionOn=true;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);
+    const now=Date.now();if(m>22){if(now-shakeT>900)shakeN=0;shakeN++;shakeT=now;if(shakeN>=3)doShake()}})};
+  try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')add()}).catch(()=>{});else add()}catch(e){}}
+function doShake(){const h=P.h;if(!h||!h.tu||h.tu[0]!==P.id)return;const now=Date.now();if(now-lastShakeSent<3000)return;lastShakeSent=now;shakeN=0;vibrate([80,40,80]);SFX.shake();pubMe({sh:now});toast('🧺 Estrazione!')}
 function renderPlay(){if(!P.on)return;
   const h=P.h,D=new Set(hostDrawn()),E=effSet(),op=pOpen(),cards=myCards();
   $('#pWho').textContent=`${P.e} ${P.n}`;
   const pc=$('#pPrize');pc.hidden=!op;if(op)pc.textContent='In palio: '+LBL[op];
   const d=hostDrawn(),last=d[d.length-1];
   if(h){const [dl,it]=last?smf(last):['In attesa…','Il conduttore sta per estrarre'];
-    $('#pStrip').innerHTML=`<div class="tok ${P.just===last?'flash':''}">${last||'?'}</div><div><b class="sm">${esc(dl)}</b><br><small>${esc(it)}</small><div class="last5 mini5">${d.length>1?railHTML(d.slice(0,-1),5,32):''}</div></div>`;P.just=0}
+    $('#pStrip').innerHTML=`<div class="bigwrap sw"><div class="tok ${P.just===last?'flash':''}">${last||'?'}</div>${last?`<span class="ani a-${ani(last)[1]}">${ani(last)[0]}</span>`:''}</div><div><b class="sm">${esc(dl)}</b><br><small>${esc(it)}</small><div class="last5 mini5">${d.length>1?railHTML(d.slice(0,-1),5,32):''}</div></div>`;P.just=0}
   else $('#pStrip').innerHTML=`<div class="tok">🫘</div><div><b>Gioco libero</b><br><small>Tocca i numeri per mettere i fagioli. Chiama i premi a voce: il conduttore verifica il codice della cartella.</small></div>`;
   let nearMsg='';
   $('#pCards').innerHTML=cards.map(c=>{const s=stat(c.g,E);const n14=op&&LV[op]===15&&s.tot===14&&pEligible(op);if(n14)nearMsg=`Ti manca 1 ${per(op)}!`;
@@ -868,7 +980,14 @@ function renderPlay(){if(!P.on)return;
       return `<div class="crow ${near?'near':''}">${r.map(n=>{if(!n)return '<div class="c e"></div>';const m=E.has(n),hint=P.manual&&P.help&&D.has(n)&&!P.marks.has(n);
         return `<button class="c ${m?'m':''} ${hint?'hint':''} ${n===last&&D.has(n)?'just':''}" data-n="${n}" style="--r:${(n*37)%60-30}deg" aria-label="${n}${m?' segnato':''}">${n}</button>`}).join('')}</div>`}).join('')}</div>`}).join('');
   if(op&&pEligible(op)&&achieves(cards,op,E,[])){nearMsg=h&&h.ru&&h.ru.m==='chiamata'?`Hai fatto ${LBL[op].toUpperCase()}! Premi il bottone!`:`Hai fatto ${LBL[op].toUpperCase()}!`}
+  if(op&&LV[op]===15&&pEligible(op))for(const c of cards){const s=stat(c.g,E);if(s.tot===14){const m=c.g.flat().find(n=>n&&!E.has(n));nearMsg=`Ti manca il ${m} per la ${LBL[op].toLowerCase()}!`}}
+  if(op&&pEligible(op)&&achieves(cards,op,E,[])){nearMsg=h&&h.ru&&h.ru.m==='chiamata'?`Hai fatto ${LBL[op].toUpperCase()}! Premi il bottone!`:`Hai fatto ${LBL[op].toUpperCase()}!`}
   const nr=$('#pNear');nr.hidden=!nearMsg;nr.textContent=nearMsg;
+  const myIt=h&&h.it&&h.it[P.id],ib=$('#pItem');ib.hidden=!(myIt&&ITEM[myIt]);if(!ib.hidden){ib.innerHTML=`<span class="ie">${ITEM[myIt].e}</span><span><b>Hai un ${esc(ITEM[myIt].n)}!</b><small>${esc(ITEM[myIt].d)}</small></span><button class="btn pri" id="pUse">${P.jollyMode?'Annulla':'Usa'}</button>`}
+  if(P.jollyMode&&myIt!=='jolly')P.jollyMode=false;$('#pCards').classList.toggle('picking',!!P.jollyMode);
+  const myTurn=!!(h&&h.hu&&h.tu&&h.tu[0]===P.id&&op),tb=$('#pTurn');tb.hidden=!myTurn;
+  if(myTurn&&!P.turnShown){P.turnShown=true;vibrate([200,100,200]);SFX.item()}if(!myTurn)P.turnShown=false;
+  const others=h&&h.hu&&h.tu&&h.tu[0]!==P.id&&op;$('#pTurnOther').hidden=!others;if(others)$('#pTurnOther').textContent=`🧺 Estrae ${h.tu[1]}: scuoti… di nervi`;
   const cl=$('#pClaim'),mode=h&&h.ru&&h.ru.m;cl.hidden=!(h&&mode==='chiamata'&&op);
   if(!cl.hidden){const el=pEligible(op);cl.disabled=!el;cl.textContent=el?LBL[op].toUpperCase()+'!':'Le regole della casa ti escludono '+dal(op)}
   $('#pReacts').innerHTML=h?REACT.map(r=>`<button data-x="${esc(r)}">${esc(r)}</button>`).join(''):'';
@@ -877,11 +996,17 @@ function renderPlay(){if(!P.on)return;
   $('#pShuffle').hidden=!!(h&&d.length);
   $('#pNote').textContent=h&&h.ru&&h.ru.m==='chiamata'?'Quando fai un premio, premi il bottone rosso prima degli altri!':'';
 }
-$('#pCards').onclick=e=>{const b=e.target.closest('.c[data-n]');if(!b)return;if(P.h&&!P.manual){toast('I numeri si segnano da soli. Per segnarli a mano vai in Opzioni.');return}
+$('#pCards').onclick=e=>{const b=e.target.closest('.c[data-n]');if(!b)return;
+  if(P.jollyMode){const n=+b.dataset.n;if(hostDrawn().includes(n)||myJolly().includes(n)){toast('Scegli un numero non ancora uscito');return}P.jollyMode=false;pubMe({u:{i:'jolly',n,t:Date.now()}});toast(`🃏 Jolly sul ${n}!`);renderPlay();return}
+  if(P.h&&!P.manual){toast('I numeri si segnano da soli. Per segnarli a mano vai in Opzioni.');return}
   const n=+b.dataset.n;if(P.marks.has(n))P.marks.delete(n);else{P.marks.add(n);SFX.mark();vibrate(20)}saveMarks();renderPlay()};
 $('#pClaim').onclick=()=>{const op=pOpen();if(!op)return;ac();pubMe({c:{p:op,t:Date.now()}});$('#pClaim').disabled=true;$('#pClaim').textContent='Verifica in corso…';setTimeout(renderPlay,2500)};
 $('#pReacts').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;pubMe({x:{e:b.dataset.x,t:Date.now()}});b.animate&&b.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],250)};
 $('#pGufa').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;P.gT=Date.now();pubMe({g:{v:b.dataset.g,t:Date.now()}});SFX.hoot();toast(`Hai gufato ${b.textContent} 🦉`);renderPlay();setTimeout(renderPlay,5100)};
+$('#pItem').onclick=e=>{if(!e.target.closest('#pUse'))return;const it=P.h&&P.h.it&&P.h.it[P.id];if(!it)return;
+  if(it==='jolly'){P.jollyMode=!P.jollyMode;if(P.jollyMode)toast('🃏 Tocca un numero non ancora uscito su una tua cartella');renderPlay();return}
+  pubMe({u:{i:it,t:Date.now()}});SFX.item();toast(`${ITEM[it].e} ${ITEM[it].n} usato!`)};
+$('#pTurnBtn').onclick=()=>{ac();enableMotion();const h=P.h;if(!h||!h.tu||h.tu[0]!==P.id)return;lastShakeSent=0;doShake()};
 $('#pShuffle').onclick=()=>{P.seed=rid(5);LS.set('pseed',P.seed);loadMarks();pubMe();renderPlay();toast('Cartelle nuove!')};
 function clearMarks(){P.marks.clear();saveMarks();renderPlay();toast('Fagioli tolti')}
 $('#pOpts').onclick=()=>openSheet(`<h3>Opzioni</h3>
