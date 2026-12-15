@@ -321,8 +321,8 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 
 .updbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:95;min-height:46px;padding:10px 18px;border-radius:14px;background:var(--c3);color:#fff;font-weight:800;border:3px solid #141414;box-shadow:5px 5px 0 #141414;animation:tin .35s cubic-bezier(.2,1.5,.4,1)}
 .roomno{display:grid;gap:4px;background:var(--paper);color:var(--ink);border:2.5px dashed var(--k);border-radius:14px;padding:12px 14px}.roomno small{color:var(--mute)}
-.emos .emocust{font-size:1.5rem;font-weight:800;border-style:dashed}.emos .emocust.on{border-style:solid}
-.emoin{text-align:center;font-size:1.6rem;margin-top:8px}
+.emoin{text-align:center;font-size:2.2rem;min-height:66px;max-width:120px;padding:4px;caret-color:transparent}.emoin.on{background:var(--gold)}.emoin::placeholder{opacity:.35}
+.emoor{color:var(--mute);margin-top:4px}
 </style>
 </head>
 <body data-skin="pop">
@@ -384,7 +384,7 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
   <form class="pjoin" id="pJoin">
     <div class="joinhead"><img class="mini" src="svale.webp" alt=""><div><div class="kicker">La tombola di Svale</div><h2>Entra in gioco</h2></div></div>
     <label class="fld"><b>Il tuo nome</b><input class="inp" id="pName" maxlength="16" autocomplete="nickname" placeholder="Es. Zia Titina"></label>
-    <div class="fld"><b>Scegli il tuo segno<small>oppure tocca ＋ e scegli un'emoji qualsiasi dalla tastiera</small></b><div class="emos" id="pEmos"></div><input class="inp emoin" id="pEmoIn" hidden placeholder="Scrivi qui la tua emoji" autocomplete="off" inputmode="text"></div>
+    <div class="fld"><b>Il tuo segno<small>Tocca il riquadro e scegli un'emoji qualsiasi dalla tastiera</small></b><input class="inp emoin" id="pEmoIn" placeholder="😎" autocomplete="off" inputmode="text" aria-label="La tua emoji"><small class="emoor">oppure una di queste:</small><div class="emos" id="pEmos"></div></div>
     <div class="fld"><b>Quante cartelle?</b><div class="seg" id="pK"></div></div>
     <div class="roomok" id="pRoomOk" hidden><span>🔒 Stanza trovata ✓</span></div>
     <div class="roomno" id="pRoomNo" hidden><b>Per entrare nella partita inquadra il QR sul tabellone.</b><small>Senza QR puoi giocare in libertà, segnando i numeri a mano.</small></div>
@@ -413,7 +413,7 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-const VERSION = "2026.12.15.2110";
+const VERSION = "2026.12.15.2115";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -427,7 +427,7 @@ const ART={ambo:"l'",terno:'il ',quaterna:'la ',cinquina:'la ',tombola:'la ',tom
 const il=k=>ART[k]+LBL[k].toLowerCase(),dal=k=>({"l'":"dall'",'il ':'dal ','la ':'dalla '})[ART[k]]+LBL[k].toLowerCase(),per=k=>'per '+il(k);
 const LV={ambo:2,terno:3,quaterna:4,cinquina:5,tombola:15,tombolino:15};
 /* segni dei giocatori: emoji */
-const EMO=['🐶','🐱','🦊','🐻','🐼','🐨','🐯','🦁','🐸','🐵','🐷','🐰','🦄','🐧','🎅','🤶','🧙','🧛','🥷','👸','👵','👴','🤠','🧑‍🎄'];
+const EMO=['🐶','🦊','🐼','🎅🏻','🧙🏻','👸🏻'];
 const AVK=EMO;
 /* emoji libera: un solo simbolo grafico, scelto dalla tastiera del telefono */
 const one=t=>{try{return [...new Intl.Segmenter('it',{granularity:'grapheme'}).segment(t)].map(x=>x.segment)}catch(e){return Array.from(t)}};
@@ -950,10 +950,10 @@ if(!P.seed||!/^[A-Z2-9]{5}$/.test(P.seed)){P.seed=rid(5);LS.set('pseed',P.seed)}
 function startPlayer(code){show('play');$('#pJoin').hidden=false;$('#pGame').hidden=true;$('#pBar').hidden=true;
   $('#pName').value=P.n;P.code=code||'';
   const fromQR=!!code;$('#pRoomOk').hidden=!fromQR;$('#pRoomNo').hidden=fromQR;$('#pJoinBtn').textContent=fromQR?'Prendi le cartelle':'Gioca in libertà';
-  const cu=!EMO.includes(P.e);$('#pEmos').innerHTML=AVK.map(e=>`<button type="button" data-e="${e}" class="${e===P.e?'on':''}" aria-label="${e}">${e}</button>`).join('')+`<button type="button" class="emocust ${cu?'on':''}" id="pEmoCust" aria-label="Scegli un'emoji dalla tastiera">${cu?esc(P.e):'＋'}</button>`;$('#pEmoIn').value='';$('#pEmoIn').hidden=true;
+  const cu=!EMO.includes(P.e);$('#pEmos').innerHTML=AVK.map(e=>`<button type="button" data-e="${e}" class="${e===P.e?'on':''}" aria-label="${e}">${e}</button>`).join('');$('#pEmoIn').value=cu?P.e:'';$('#pEmoIn').classList.toggle('on',cu);
   $('#pK').innerHTML=[1,2,3,4,5,6].map(k=>`<button type="button" data-k="${k}" class="${k===P.k?'on':''}">${k}</button>`).join('')}
-$('#pEmos').onclick=e=>{if(e.target.closest('#pEmoCust')){const i=$('#pEmoIn');i.hidden=false;i.focus();return}const b=e.target.closest('[data-e]');if(!b)return;P.e=b.dataset.e;$('#pEmos').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-$('#pEmoIn').oninput=e=>{const g=one(e.target.value.trim()).find(isEmoji);if(!g)return;P.e=g;const c=$('#pEmoCust');c.textContent=g;$('#pEmos').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===c));e.target.value='';e.target.blur();e.target.hidden=true};
+$('#pEmos').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;$('#pEmoIn').value='';$('#pEmoIn').classList.remove('on');P.e=b.dataset.e;$('#pEmos').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+$('#pEmoIn').oninput=e=>{const g=one(e.target.value.trim()).filter(isEmoji).pop();if(!g){e.target.value=EMO.includes(P.e)?'':P.e;return}P.e=g;e.target.value=g;e.target.classList.add('on');$('#pEmos').querySelectorAll('button').forEach(x=>x.classList.remove('on'));e.target.blur()};
 $('#pK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;P.k=+b.dataset.k;$('#pK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
 $('#pJoin').onsubmit=e=>{e.preventDefault();ac();P.n=$('#pName').value.trim().slice(0,16)||'Giocatore';
   LS.set('pname',P.n);LS.set('pemo',P.e);LS.set('pk',P.k);
