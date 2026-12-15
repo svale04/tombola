@@ -312,13 +312,12 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 #pCards.picking .c:not(.e):not(.m){outline:3px dashed var(--c4);outline-offset:-3px}
 
 /* avatar */
-.av{display:inline-grid;place-items:center;width:1.9em;height:1.9em;vertical-align:middle;flex:none}
+.av{display:inline-grid;place-items:center;vertical-align:middle;flex:none;line-height:1}.av.emo{font-size:1.3em}
 .av svg{width:100%;height:100%;overflow:visible}
-.emos button{display:grid;place-items:center;padding:3px}.emos .av{width:40px;height:40px;font-size:inherit}
-.plist .em .av{width:30px;height:30px}
-.ptop .who{display:flex;align-items:center;gap:8px}.ptop .who .av{width:34px;height:34px}
-.bub{display:flex;align-items:center;gap:8px}.bub .av{width:30px;height:30px}
-.whoav{display:inline-flex!important;align-items:center;gap:12px}.whoav .av{width:1.6em;height:1.6em}
+.plist .em .av{font-size:1.3rem}
+.ptop .who{display:flex;align-items:center;gap:8px}.ptop .who .av{font-size:1.5rem}
+.bub{display:flex;align-items:center;gap:8px}.bub .av{font-size:1.3rem}
+.whoav{display:inline-flex!important;align-items:center;gap:12px}.whoav .av{font-size:1.1em}
 </style>
 </head>
 <body data-skin="pop">
@@ -380,7 +379,7 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
   <form class="pjoin" id="pJoin">
     <div class="joinhead"><img class="mini" src="svale.webp" alt=""><div><div class="kicker">La tombola di Svale</div><h2>Entra in gioco</h2></div></div>
     <label class="fld"><b>Il tuo nome</b><input class="inp" id="pName" maxlength="16" autocomplete="nickname" placeholder="Es. Zia Titina"></label>
-    <div class="fld"><b>Scegli il tuo personaggio</b><div class="emos" id="pEmos"></div></div>
+    <div class="fld"><b>Scegli il tuo segno</b><div class="emos" id="pEmos"></div></div>
     <div class="fld"><b>Quante cartelle?</b><div class="seg" id="pK"></div></div>
     <div class="roomok" id="pRoomOk" hidden><span>Stanza <b id="pRoomCode"></b> ✓</span><button type="button" class="linky" id="pRoomChange">cambia</button></div>
     <label class="fld" id="pCodeFld"><b>Codice stanza<small>Lo trovi sul tabellone, sotto il QR.</small></b><input class="inp codeinp" id="pCode" maxlength="4" autocomplete="off" placeholder="ABCD"></label>
@@ -420,27 +419,11 @@ const LBL={ambo:'Ambo',terno:'Terno',quaterna:'Quaterna',cinquina:'Cinquina',tom
 const ART={ambo:"l'",terno:'il ',quaterna:'la ',cinquina:'la ',tombola:'la ',tombolino:'il '};
 const il=k=>ART[k]+LBL[k].toLowerCase(),dal=k=>({"l'":"dall'",'il ':'dal ','la ':'dalla '})[ART[k]]+LBL[k].toLowerCase(),per=k=>'per '+il(k);
 const LV={ambo:2,terno:3,quaterna:4,cinquina:5,tombola:15,tombolino:15};
-/* avatar dei giocatori: personaggini disegnati a mano in SVG, stile adesivo */
-const K='stroke="#141414" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
-const face=(x,y,c='#141414')=>`<circle cx="${x-6}" cy="${y}" r="2.8" fill="${c}"/><circle cx="${x+6}" cy="${y}" r="2.8" fill="${c}"/><path d="M${x-5} ${y+6}q5 5 10 0" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${x-11}" cy="${y+5}" r="2.6" fill="#ff8fb1" opacity=".8"/><circle cx="${x+11}" cy="${y+5}" r="2.6" fill="#ff8fb1" opacity=".8"/>`;
-const AV={
- pallina:['Pallina',`<circle cx="32" cy="33" r="24" fill="#ffd23f" ${K}/><path d="M18 22q6-8 14-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${face(32,35)}`],
- corno:['Cornetto',`<path d="M20 58Q10 30 44 6Q34 30 42 58Z" fill="#ff4d2e" ${K}/><rect x="17" y="52" width="27" height="8" rx="3" fill="#ffd23f" ${K}/>${face(30,38)}`],
- moka:['Moka',`<path d="M18 30h28l-4 28H22Z" fill="#c9ccd6" ${K}/><path d="M20 30l4-18h16l4 18Z" fill="#e4e6ec" ${K}/><path d="M46 36q10 2 6 14" fill="none" ${K}/><rect x="29" y="6" width="6" height="6" rx="2" fill="#141414"/>${face(32,44)}`],
- pizza:['Pizza',`<path d="M8 14L56 14L32 60Z" fill="#ffcf6e" ${K}/><path d="M8 14L56 14L53 22L11 22Z" fill="#d98b3a" ${K}/><circle cx="22" cy="30" r="4" fill="#ff4d2e"/><circle cx="42" cy="29" r="4" fill="#ff4d2e"/><circle cx="33" cy="49" r="3" fill="#ff4d2e"/>${face(32,36)}`],
- pulcinella:['Pulcinella',`<path d="M22 22L32 2L42 22Z" fill="#fff" ${K}/><circle cx="32" cy="38" r="20" fill="#fff" ${K}/><path d="M13 32q19-12 38 0v6q-19-6-38 0Z" fill="#141414"/><circle cx="26" cy="35" r="2.6" fill="#fff"/><circle cx="38" cy="35" r="2.6" fill="#fff"/><path d="M27 46q5 5 10 0" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>`],
- baba:['Babà',`<ellipse cx="32" cy="56" rx="24" ry="5" fill="#fff" ${K}/><path d="M16 54Q12 16 32 12Q52 16 48 54Z" fill="#e3a248" ${K}/><path d="M20 22q12-8 24 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${face(32,38)}`],
- panettone:['Panettone',`<path d="M12 30Q12 8 32 8Q52 8 52 30Z" fill="#c9792f" ${K}/><rect x="12" y="28" width="40" height="30" rx="4" fill="#ffe08a" ${K}/><circle cx="20" cy="52" r="2" fill="#7a3b12"/><circle cx="45" cy="50" r="2" fill="#7a3b12"/><circle cx="24" cy="18" r="2" fill="#7a3b12"/><circle cx="40" cy="16" r="2" fill="#7a3b12"/>${face(32,40)}`],
- fagiolo:['Fagiolo',`<path d="M14 36C10 18 30 10 40 16C48 20 44 28 50 34C58 44 46 58 32 56C20 54 16 46 14 36Z" fill="#a0522d" ${K}/><rect x="18" y="28" width="12" height="7" rx="2" fill="#141414"/><rect x="34" y="28" width="12" height="7" rx="2" fill="#141414"/><path d="M30 31h4" stroke="#141414" stroke-width="3"/><path d="M27 44q5 5 10 0" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>`],
- gufo:['Gufo',`<path d="M14 18l6 8M50 18l-6 8" ${K}/><ellipse cx="32" cy="38" rx="20" ry="22" fill="#8a5cff" ${K}/><circle cx="24" cy="32" r="8" fill="#fff" ${K}/><circle cx="40" cy="32" r="8" fill="#fff" ${K}/><circle cx="24" cy="32" r="3" fill="#141414"/><circle cx="40" cy="32" r="3" fill="#141414"/><path d="M29 40l3 5 3-5Z" fill="#ffd23f" ${K}/><path d="M24 50q8 4 16 0" fill="none" stroke="#c9b4ff" stroke-width="3" stroke-linecap="round"/>`],
- fantasma:['Fantasma',`<path d="M12 58V30Q12 8 32 8Q52 8 52 30V58l-7-6-6 6-7-6-7 6-6-6Z" fill="#fff" ${K}/>${face(32,30)}`],
- peperoncino:['Peperoncino',`<path d="M38 12q8-4 12 2" fill="none" stroke="#22a05a" stroke-width="5" stroke-linecap="round"/><path d="M40 14C54 22 50 44 34 54C26 59 14 60 10 56C24 52 28 40 30 28C31 18 34 13 40 14Z" fill="#ff3b2f" ${K}/>${face(36,30)}`],
- limone:['Limone',`<path d="M40 10q12-6 16 4q-10 4-16-4Z" fill="#22d391" ${K}/><ellipse cx="32" cy="36" rx="24" ry="19" fill="#ffe14d" ${K}/><path d="M8 36l-4 1M56 36l4-1" ${K}/>${face(32,36)}`]
-};
-const AVK=Object.keys(AV);
-const avOf=k=>AVK.includes(k)?k:'pallina';
-const av=(k,cls='')=>`<span class="av ${cls}" title="${AV[avOf(k)][0]}"><svg viewBox="0 0 64 64" aria-hidden="true">${AV[avOf(k)][1]}</svg></span>`;
-const EMO=AVK;
+/* segni dei giocatori: emoji */
+const EMO=['🎅','🦌','⛄','🍊','🍷','🎄','⭐','🐱','🐷','🍀','🎲','👑'];
+const AVK=EMO;
+const avOf=k=>EMO.includes(k)?k:EMO[0];
+const av=(k,cls='')=>`<span class="av emo ${cls}">${avOf(k)}</span>`;
 const REACT=['😱','🔥','😂','🙏','🍀','Dai che esce!'];
 
 const SMORFIA=`L'Italia|L'Italia
@@ -937,13 +920,13 @@ function settings(){openSheet(`<h3>Impostazioni</h3><div class="quick"><button c
 $('#hSet').onclick=settings;
 
 /* ================= GIOCATORE ================= */
-const P={on:false,id:LS.get('pid',null),n:LS.get('pname',''),e:avOf(LS.get('pemo','pallina')),k:LS.get('pk',2),seed:LS.get('pseed',null),code:'',room:null,h:null,dLen:0,ep:-1,marks:new Set(),manual:LS.get('pman',false),help:LS.get('phelp',true),seenW:null,lastF:0,just:0};
+const P={on:false,id:LS.get('pid',null),n:LS.get('pname',''),e:avOf(LS.get('pemo',EMO[0])),k:LS.get('pk',2),seed:LS.get('pseed',null),code:'',room:null,h:null,dLen:0,ep:-1,marks:new Set(),manual:LS.get('pman',false),help:LS.get('phelp',true),seenW:null,lastF:0,just:0};
 if(!P.id||!/^[A-Z2-9]{6}$/.test(P.id)){P.id=rid(6);LS.set('pid',P.id)}
 if(!P.seed||!/^[A-Z2-9]{5}$/.test(P.seed)){P.seed=rid(5);LS.set('pseed',P.seed)}
 function startPlayer(code){show('play');$('#pJoin').hidden=false;$('#pGame').hidden=true;$('#pBar').hidden=true;
   $('#pName').value=P.n;$('#pCode').value=(code||LS.get('pcode','')).toUpperCase();
   const fromQR=!!code;$('#pRoomOk').hidden=!fromQR;$('#pCodeFld').hidden=fromQR;$('#pRoomCode').textContent=String(code).toUpperCase();
-  $('#pEmos').innerHTML=AVK.map(e=>`<button type="button" data-e="${e}" class="${e===P.e?'on':''}" aria-label="${AV[e][0]}">${av(e)}</button>`).join('');
+  $('#pEmos').innerHTML=AVK.map(e=>`<button type="button" data-e="${e}" class="${e===P.e?'on':''}" aria-label="${e}">${e}</button>`).join('');
   $('#pK').innerHTML=[1,2,3,4,5,6].map(k=>`<button type="button" data-k="${k}" class="${k===P.k?'on':''}">${k}</button>`).join('')}
 $('#pRoomChange').onclick=()=>{$('#pRoomOk').hidden=true;$('#pCodeFld').hidden=false;$('#pCode').focus()};
 $('#pEmos').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;P.e=b.dataset.e;$('#pEmos').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
