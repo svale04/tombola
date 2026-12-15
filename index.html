@@ -219,8 +219,8 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 [data-skin=notte] .ransom span,[data-skin=notte] .kicker{box-shadow:5px 5px 0 var(--c5)}
 .star{position:relative;justify-self:center;width:min(420px,78vw)}
 .cutout{display:block;width:100%;height:auto;filter:drop-shadow(9px 9px 0 var(--k));animation:hop .9s steps(1,end) infinite}
-/* animazione a 2 scatti stile GIF anni '90: su, giù */
-@keyframes hop{0%{transform:translateY(-5%) rotate(-2deg)}50%{transform:translateY(5%) rotate(2deg)}100%{transform:translateY(-5%) rotate(-2deg)}}
+/* animazione a 2 scatti stile GIF anni '90: destra, sinistra */
+@keyframes hop{0%{transform:translateX(6%) rotate(2deg)}50%{transform:translateX(-6%) rotate(-2deg)}100%{transform:translateX(6%) rotate(2deg)}}
 .bubble{position:absolute;top:3%;right:-6%;background:#fff;color:#141414;border:3px solid #141414;border-radius:22px;padding:8px 16px;font:900 clamp(1rem,2.6vw,1.4rem) var(--disp);box-shadow:5px 5px 0 #141414;transform:rotate(9deg);animation:bob 2.6s ease-in-out infinite}
 .bubble::after{content:"";position:absolute;left:18px;bottom:-14px;width:22px;height:22px;background:#fff;border-right:3px solid #141414;border-bottom:3px solid #141414;transform:rotate(35deg) skewX(10deg)}
 .ball{position:absolute;width:clamp(50px,9vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid #141414;font:800 clamp(1rem,2.4vw,1.3rem) var(--disp);color:#141414;box-shadow:4px 4px 0 #141414;animation:bob 3s ease-in-out infinite}
