@@ -265,6 +265,9 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 .qrcard.big .qrtxt b{font-size:1.4rem}.qrcard.big .code{font-size:clamp(2rem,3.4vw,3rem)}
 .qrbtn{background:var(--gold);color:#141414}
 @media(max-width:720px){.qrcard.big .qrbox{width:150px;height:150px}}
+
+/* tema Natale: dentro i riquadri bianchi il testo secondario torna scuro */
+[data-skin=natale] :is(.panel,.sheet,.card,.strip,.qrcard,.choice,.toast,.sh,.count,.roomok){--mute:#5d564a}
 </style>
 </head>
 <body data-skin="pop">
@@ -305,7 +308,7 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
       <button class="bigbtn" id="hDraw">ESTRAI</button>
       <div class="autobar" id="hAutoBar"><i></i></div>
       <div class="row3"><button class="btn" id="hAuto">▶ Auto</button><button class="btn" id="hUndo">Annulla</button><button class="btn" id="hSay">Ripeti</button></div>
-      <div class="rail"><span class="rl">Usciti prima</span><div class="last5" id="hLast"></div></div>
+      <div class="rail" id="hRail"><span class="rl">Usciti prima</span><div class="last5" id="hLast"></div></div>
       <div class="count" id="hCount"></div>
     </div>
     <div class="board" id="hBoard"></div>
@@ -629,7 +632,7 @@ function renderHost(){
   const cur=$('#hCur');cur.textContent=last||'?';cur.classList.toggle('empty',!last);
   const [dl,it]=last?smf(last):['Pronti?','Premi Estrai o la barra spaziatrice'];
   $('#hSmf').innerHTML=`<b>${esc(dl)}</b><small>${esc(it)}</small>`;
-  $('#hLast').innerHTML=railHTML(D.slice(0,-1),6,44);
+  $('#hLast').innerHTML=railHTML(D.slice(0,-1),6,44);$('#hRail').hidden=D.length<2;
   $('#hCount').innerHTML=`<div class="cnum"><b>${D.length}</b><span>/90</span></div><div class="cside"><div class="cbar"><i style="width:${(D.length/90*100).toFixed(1)}%"></i></div><small>${D.length===1?'numero estratto':'numeri estratti'} · ne restano ${90-D.length}</small></div>`;
   const op=openPrize();
   $('#hLadder').innerHTML=prizes().map(k=>{const w=H.won[k]||[],m=prizeMoney(k);
