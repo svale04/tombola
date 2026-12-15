@@ -1,6 +1,6 @@
 {
-  "name": "Tombola",
-  "short_name": "Tombola",
+  "name": "La tombola di Svale",
+  "short_name": "Tombola Svale",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fff4e0",

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tombola</title>
-<meta name="claude:search" content="Tombola napoletana da giocare tra amici: un tabellone da mostrare sulla TV che estrae i numeri con voce e smorfia, e cartelle sul telefono di ogni giocatore, che entra scansionando un QR. Regole della casa configurabili, premi verificati in automatico, montepremi, celebrazioni con coriandoli. Tema natalizio con panno verde, cartelle color carta e fagioli per segnare; anche temi neon e minimal. Simile al bingo o lotto da salotto.">
+<title>La tombola di Svale</title>
+<meta name="claude:search" content="La tombola di Svale: tombola napoletana da giocare tra amici: un tabellone da mostrare sulla TV che estrae i numeri con voce e smorfia, e cartelle sul telefono di ogni giocatore, che entra scansionando un QR. Regole della casa configurabili, premi verificati in automatico, montepremi, celebrazioni con coriandoli. Tema natalizio con panno verde, cartelle color carta e fagioli per segnare; anche temi neon e minimal. Simile al bingo o lotto da salotto.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fff4e0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
@@ -196,6 +196,29 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .ok{color:#0a9d63;font-weight:800}.ko{color:var(--red);font-weight:800}
 [data-skin=natale] .ok{color:#0f8a4f}
 [data-skin=natale] .ko,[data-skin=natale] .cele.bad .k{color:#ff4d2e}
+
+/* ===== La tombola di Svale: ritaglio di giornale ===== */
+.kicker{display:inline-block;font:800 clamp(.85rem,2.2vw,1.15rem) var(--disp);text-transform:uppercase;letter-spacing:.04em;background:#141414;color:#fff;padding:5px 12px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--c5)}
+.ransom{display:flex;flex-wrap:nowrap;gap:.07em;font-size:clamp(50px,7.2vw,112px);line-height:1;margin:14px 0 0;letter-spacing:0}
+.ransom span{display:inline-block;padding:.02em .13em .06em;border:3px solid #141414;box-shadow:5px 5px 0 #141414;color:#141414}
+.ransom span:nth-child(1){background:var(--c2);font:900 1em/1 Georgia,"Times New Roman",serif;transform:rotate(-6deg)}
+.ransom span:nth-child(2){background:#141414;color:#fff;font:900 .92em/1 var(--disp);transform:rotate(4deg) translateY(.04em)}
+.ransom span:nth-child(3){background:var(--c5);font:italic 700 1.05em/1 "Times New Roman",Georgia,serif;transform:rotate(-3deg)}
+.ransom span:nth-child(4){background:#f4ecda repeating-linear-gradient(0deg,transparent 0 6px,rgba(0,0,0,.06) 6px 7px);font:700 .88em/1 var(--sans);transform:rotate(6deg) translateY(.08em)}
+.ransom span:nth-child(5){background:var(--c3);color:#fff;font:900 1em/1 var(--disp);transform:rotate(-4deg)}
+[data-skin=notte] .ransom span,[data-skin=notte] .kicker{box-shadow:5px 5px 0 var(--c5)}
+.star{position:relative;justify-self:center;width:min(420px,78vw)}
+.cutout{display:block;width:100%;height:auto;transform:rotate(3deg);filter:drop-shadow(9px 9px 0 var(--k));animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-1.5deg) translateY(-6px)}}
+.bubble{position:absolute;top:3%;right:-6%;background:#fff;color:#141414;border:3px solid #141414;border-radius:22px;padding:8px 16px;font:900 clamp(1rem,2.6vw,1.4rem) var(--disp);box-shadow:5px 5px 0 #141414;transform:rotate(9deg);animation:bob 2.6s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-14px;width:22px;height:22px;background:#fff;border-right:3px solid #141414;border-bottom:3px solid #141414;transform:rotate(35deg) skewX(10deg)}
+.ball{position:absolute;width:clamp(50px,9vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid #141414;font:800 clamp(1rem,2.4vw,1.3rem) var(--disp);color:#141414;box-shadow:4px 4px 0 #141414;animation:bob 3s ease-in-out infinite}
+.b1{left:-8%;top:30%;background:var(--c3);color:#fff}.b2{right:-4%;bottom:16%;background:var(--c2);animation-delay:-1s}.b3{left:2%;bottom:4%;background:var(--c4);animation-delay:-2s}
+.mini{width:54px;height:auto;filter:drop-shadow(3px 3px 0 var(--k));transform:rotate(-6deg)}
+.hbar .mini{width:46px}
+.joinhead{display:flex;gap:14px;align-items:center}.joinhead .mini{width:78px}.joinhead .kicker{font-size:.8rem;margin-bottom:8px}
+.cele-face{display:block;width:min(30vmin,220px);margin:0 auto -4vmin;filter:drop-shadow(8px 8px 0 #141414);animation:zoom .5s cubic-bezier(.2,1.5,.4,1) both,wiggle .6s ease-in-out infinite .5s;position:relative;z-index:1}
+@media(max-width:760px){.ransom{justify-content:center;font-size:clamp(44px,14vw,96px)}.star{width:min(300px,70vw);order:-1}.bubble{right:-2%}}
 </style>
 </head>
 <body data-skin="pop">
@@ -204,7 +227,8 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 <section id="home">
   <div class="hero">
     <div>
-      <h1>TOMBO<br>LA<em>!</em></h1>
+      <div class="kicker">La tombola di</div>
+      <h1 class="ransom" aria-label="Svale"><span>S</span><span>V</span><span>A</span><span>L</span><span>E</span></h1>
       <p>Il tabellone va sulla TV, le cartelle sui telefoni. Si entra scansionando il QR.</p>
       <div class="choices">
         <button class="choice" data-go="tabellone"><span class="ic">90</span><span><b>Conduco io</b><small>Tabellone, estrazione e premi</small></span></button>
@@ -212,13 +236,17 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
       </div>
       <button class="linky" id="howBtn">Come si gioca?</button>
     </div>
-    <svg class="basket" aria-label="Macchinetta con le palline dei numeri" viewBox="0 0 240 250"><g class="float"><rect x="62" y="176" width="116" height="58" rx="14" style="fill:var(--red);stroke:#141414" stroke-width="5"/><rect x="96" y="214" width="48" height="12" rx="6" style="fill:#141414"/><circle cx="120" cy="196" r="12" style="fill:var(--gold);stroke:#141414" stroke-width="4"/><path d="M120 196l7-6" stroke="#141414" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="100" r="88" style="fill:var(--paper)"/><circle cx="78" cy="128" r="24" style="fill:var(--c3);stroke:#141414" stroke-width="4"/><text x="78" y="134" text-anchor="middle">47</text><circle cx="122" cy="142" r="24" style="fill:var(--c5);stroke:#141414" stroke-width="4"/><text x="122" y="148" text-anchor="middle">90</text><circle cx="165" cy="124" r="23" style="fill:var(--c4);stroke:#141414" stroke-width="4"/><text x="165" y="130" text-anchor="middle">33</text><circle cx="98" cy="88" r="22" style="fill:var(--c2);stroke:#141414" stroke-width="4"/><text x="98" y="94" text-anchor="middle">8</text><circle cx="148" cy="84" r="22" style="fill:var(--c1);stroke:#141414" stroke-width="4"/><text x="148" y="90" text-anchor="middle">25</text><circle cx="120" cy="50" r="19" style="fill:var(--c3);stroke:#141414" stroke-width="4"/><text x="120" y="56" text-anchor="middle">77</text><circle cx="70" cy="82" r="17" style="fill:var(--c5);stroke:#141414" stroke-width="4"/><text x="70" y="88" text-anchor="middle">13</text><circle cx="120" cy="100" r="88" fill="none" stroke="#141414" stroke-width="5"/><path d="M58 64Q74 34 108 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/></g></svg>
+    <div class="star">
+      <img class="cutout" src="svale.webp" alt="Svale, il padrone di casa" width="564" height="734">
+      <div class="bubble">Tombolaaa!</div>
+      <span class="ball b1">47</span><span class="ball b2">90</span><span class="ball b3">33</span>
+    </div>
   </div>
 </section>
 
 <section id="host" hidden>
   <div class="hbar">
-    <h2>Tombola · stanza <span id="hCode">—</span></h2>
+    <img class="mini" src="svale.webp" alt=""><h2>La tombola di Svale · <span id="hCode">—</span></h2>
     <span class="net" id="hNet"><i></i><span>Solo questo schermo</span></span>
     <button class="btn" id="hVerify">Verifica cartella</button>
     <button class="btn" id="hSet">Impostazioni</button>
@@ -253,7 +281,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 
 <section id="play" hidden>
   <form class="pjoin" id="pJoin">
-    <h2>Entra in gioco</h2>
+    <div class="joinhead"><img class="mini" src="svale.webp" alt=""><div><div class="kicker">La tombola di Svale</div><h2>Entra in gioco</h2></div></div>
     <label class="fld"><b>Il tuo nome</b><input class="inp" id="pName" maxlength="16" autocomplete="nickname" placeholder="Es. Zia Titina"></label>
     <div class="fld"><b>Scegli il tuo segno</b><div class="emos" id="pEmos"></div></div>
     <div class="fld"><b>Quante cartelle?</b><div class="seg" id="pK"></div></div>
@@ -467,7 +495,7 @@ function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l--
 let ovQ=Promise.resolve();
 function overlay(html,ms,cls=''){ovQ=ovQ.then(()=>new Promise(res=>{const o=$('#ov');let d=false;o.className='ov show '+cls;o.innerHTML=html;const done=()=>{if(d)return;d=true;o.className='ov';o.innerHTML='';o.onclick=null;res()};o.onclick=done;setTimeout(done,ms)}));return ovQ}
 function celebrate(key,names,sub){const ep=LV[key]===15;(ep?SFX.tombola:SFX.win)();confetti(ep?420:170);if(ep)setTimeout(()=>confetti(300),1300);
-  overlay(`<div class="cele ${ep?'epic':''}"><div class="k">${LBL[key]}!</div><div class="who">${names.map(esc).join(' · ')}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}</div>`,ep?6500:3600,'gold')}
+  overlay(`<div class="cele ${ep?'epic':''}">${ep?'<img class="cele-face" src="svale.webp" alt="">':''}<div class="k">${LBL[key]}!</div><div class="who">${names.map(esc).join(' · ')}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}</div>`,ep?6500:3600,'gold')}
 
 /* ---------- modali ---------- */
 function openSheet(html,bind){$('#sheet').innerHTML=html;$('#modal').hidden=false;bind&&bind($('#sheet'));const f=$('#sheet').querySelector('input,button');f&&f.focus()}
