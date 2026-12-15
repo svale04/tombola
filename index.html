@@ -67,7 +67,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .panel{background:var(--paper);color:var(--ink);border:3px solid var(--k);border-radius:24px;padding:16px;box-shadow:6px 6px 0 var(--k)}
 .panel h3{font-size:1.15rem;margin-bottom:12px}
 .draw{display:grid;gap:12px;justify-items:center;text-align:center}
-.draw .basket{max-width:200px}
+.draw .basket{max-width:140px}
 .tok{border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:800;color:#141414;background:var(--gold);border:3px solid var(--k);box-shadow:4px 4px 0 var(--k)}
 .cur{width:min(180px,46vw);aspect-ratio:1;font-size:min(84px,22vw);line-height:1;background:var(--gold);box-shadow:7px 7px 0 var(--k)}
 .cur.empty{background:var(--paper2);color:var(--mute)}
@@ -85,11 +85,14 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .rail .rl{font:800 .72rem var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left}
 .last5{position:relative;display:flex;align-items:center;gap:0;min-height:52px;padding:0 4px}
 .last5::before{content:"";position:absolute;left:10px;right:10px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--k);opacity:.18}
-.last5 .tok{position:relative;flex:none;width:var(--s);height:var(--s);font-size:calc(var(--s)*.4);background:var(--cc,var(--paper));border-width:2.5px;box-shadow:3px 3px 0 var(--k);margin-right:6px;opacity:var(--o);z-index:var(--z)}
+.last5 .tok{position:relative;flex:none;width:var(--s);height:var(--s);font-size:calc(var(--s)*.4);background:var(--paper);color:var(--ink);border-width:2.5px;box-shadow:3px 3px 0 var(--k);margin-right:6px;opacity:var(--o);z-index:var(--z)}
 .last5 .tok:first-child{animation:railin .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes railin{from{transform:translateX(-30px) scale(.4);opacity:0}}
 .last5 .none{font-size:.85rem;color:var(--mute);position:relative;background:var(--paper);padding:0 8px}
-.count{color:var(--mute);font-size:.95rem}.count b{color:var(--ink);font:800 1.2rem var(--disp)}
+.count{width:100%;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;background:var(--paper2);border:2.5px solid var(--k);border-radius:16px;padding:8px 14px;text-align:left}
+.cnum{display:flex;align-items:baseline;gap:2px;font-family:var(--disp)}.cnum b{font-weight:900;font-size:2rem;line-height:1;color:var(--ink)}.cnum span{font-weight:800;font-size:1rem;color:var(--mute)}
+.cside{display:grid;gap:5px}.cside small{color:var(--mute);font-weight:700;font-size:.8rem}
+.cbar{height:12px;border:2px solid var(--k);border-radius:9px;background:var(--paper);overflow:hidden}.cbar i{display:block;height:100%;width:0;background:var(--red);transition:width .5s cubic-bezier(.2,1.4,.4,1)}
 .sus{width:100%;padding:10px 12px;border-radius:14px;background:var(--c5);color:#141414;border:2.5px solid var(--k);font-weight:800;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.04) rotate(-1deg)}}
 .board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
@@ -303,7 +306,7 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
       <div class="autobar" id="hAutoBar"><i></i></div>
       <div class="row3"><button class="btn" id="hAuto">▶ Auto</button><button class="btn" id="hUndo">Annulla</button><button class="btn" id="hSay">Ripeti</button></div>
       <div class="rail"><span class="rl">Usciti prima</span><div class="last5" id="hLast"></div></div>
-      <div class="count" id="hCount"><b>0</b>/90 estratti</div>
+      <div class="count" id="hCount"></div>
     </div>
     <div class="board" id="hBoard"></div>
     <div class="hside side-gap">
@@ -619,7 +622,7 @@ function renderQR(){const box=$('#hQr');box.innerHTML='';const link=(H.rules.lin
   box.className='qrbox';try{new QRCode(box,{text:link.split('#')[0]+'#gioca-'+H.code.toLowerCase(),width:220,height:220,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){box.className='qrbox no';box.textContent='QR non disponibile'}}
 function buildBoard(){let h='';for(let b=0;b<6;b++){const rb=Math.floor(b/2),cb=b%2;h+='<div class="blk">';for(let r=0;r<3;r++)for(let c=0;c<5;c++){const n=(rb*3+r)*10+cb*5+c+1;h+=`<div class="cell" id="n${n}" style="--cc:var(--c${n%5+1})">${n}</div>`}h+='</div>'}$('#hBoard').innerHTML=h}
 function railHTML(list,max,size){const r=list.slice(-max).reverse();if(!r.length)return '<span class="none">ancora nessuno</span>';
-  return r.map((n,i)=>`<span class="tok" style="--cc:var(--c${n%5+1});--s:${Math.round(size*Math.pow(.92,i))}px;--o:${(1-i*.1).toFixed(2)};--z:${max-i}">${n}</span>`).join('')}
+  return r.map((n,i)=>`<span class="tok" style="--s:${Math.round(size*Math.pow(.92,i))}px;--o:${(1-i*.1).toFixed(2)};--z:${max-i}">${n}</span>`).join('')}
 function renderHost(){
   const D=H.drawn,last=D[D.length-1];
   for(let n=1;n<=90;n++){const el=$('#n'+n);el.classList.toggle('on',D.includes(n));el.classList.toggle('last',n===last)}
@@ -627,7 +630,7 @@ function renderHost(){
   const [dl,it]=last?smf(last):['Pronti?','Premi Estrai o la barra spaziatrice'];
   $('#hSmf').innerHTML=`<b>${esc(dl)}</b><small>${esc(it)}</small>`;
   $('#hLast').innerHTML=railHTML(D.slice(0,-1),6,44);
-  $('#hCount').innerHTML=`<b>${D.length}</b>/90 estratti`;
+  $('#hCount').innerHTML=`<div class="cnum"><b>${D.length}</b><span>/90</span></div><div class="cside"><div class="cbar"><i style="width:${(D.length/90*100).toFixed(1)}%"></i></div><small>${D.length===1?'numero estratto':'numeri estratti'} · ne restano ${90-D.length}</small></div>`;
   const op=openPrize();
   $('#hLadder').innerHTML=prizes().map(k=>{const w=H.won[k]||[],m=prizeMoney(k);
     return `<li class="${k===op?'open':w.length?'done':''}"><b>${LBL[k]}</b><span class="eur">${m?money(m):''}</span><span class="who">${w.length?w.map(x=>esc(x.n)).join(', ')+(w.length>1&&m?' · '+money(m/w.length)+' a testa':''):k===op?'In palio adesso':'—'}</span></li>`}).join('');
