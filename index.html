@@ -243,6 +243,7 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 .she{font-size:2.6rem;line-height:1.1}.sh b{font:800 1.05rem var(--disp)}.sh span{font-weight:800;font-size:1.2rem}.sh small{color:var(--mute)}
 .ladder.shame li{background:var(--paper2)}
 #pShuffle{display:block;margin:14px auto 0}
+.vrow{display:flex;gap:8px;flex-wrap:wrap}.vrow select{flex:1;min-width:0}
 </style>
 </head>
 <body data-skin="pop">
@@ -505,7 +506,12 @@ const SFX={
   hoot(){tone(420,.32,{type:'sine',v:.2,to:360});tone(400,.5,{type:'sine',v:.2,to:330,at:.42})},
   sad(){[392,370,349,330].forEach((f,i)=>tone(f,i<3?.32:.9,{type:'triangle',v:.14,at:i*.34,to:i<3?undefined:300}))}
 };
-function speak(t,rate){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=rate||1;const v=s.getVoices().find(v=>/^it/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+/* voce: sceglie la voce italiana migliore del dispositivo (Natural/Enhanced/Premium/Google), o quella scelta in Impostazioni */
+function itVoices(){try{return (speechSynthesis.getVoices()||[]).filter(v=>/^it/i.test(v.lang))}catch(e){return[]}}
+function voiceScore(v){let n=0;if(/natural|neural|online/i.test(v.name))n+=6;if(/premium|enhanced|migliorat/i.test(v.name))n+=5;if(/google/i.test(v.name))n+=3;if(/federica|alice|elsa|isabella|diego|giorgio|paola|luca|emma/i.test(v.name))n+=1;if(/compact|eloquence|grandma|grandpa|rocko|shelley|flo|reed|sandy/i.test(v.name))n-=4;return n}
+function pickVoice(){const vs=itVoices(),want=(typeof H!=='undefined'&&H.rules&&H.rules.vname)||'';return vs.find(v=>v.name===want)||vs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]||null}
+try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+function speak(t,rate){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=(rate||1)*.95;u.pitch=1;const v=pickVoice();if(v)u.voice=v;s.speak(u)}catch(e){}}
 function vibrate(p){if(!S.vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3800)}
 
@@ -732,7 +738,7 @@ const SET=[
   ['tombolino','tog','Si gioca anche il tombolino']]],
  ['Aspetto e suoni',[
   ['skin','seg','Tema',[['pop','Pop'],['notte','Notte'],['natale','Natale']]],
-  ['sound','tog','Effetti sonori'],['voice','tog','Voce che dice i numeri']]]
+  ['sound','tog','Effetti sonori'],['voice','tog','Voce che dice i numeri'],['vname','voice']]]
 ];
 const ADV=[
  ['Regole',[
@@ -756,12 +762,13 @@ function field(f){const [k,type,label,a,b,c,d]=f,v=getV(k);
   case 'range':return `<label class="fld"><b>${label}: <output>${v}${c}</output></b><input type="range" data-k="${k}" min="${a}" max="${b}" step="${d}" value="${v}"></label>`;
   case 'num':return `<label class="fld"><b>${label}</b><input type="number" data-k="${k}" min="0" step="0.5" inputmode="decimal" value="${esc(v)}"></label>`;
   case 'text':return `<label class="fld"><b>${label}</b><input type="text" data-k="${k}" value="${esc(v)}" placeholder="https://claude.ai/…">${a?`<small>${a}</small>`:''}</label>`;
+  case 'voice':{const vs=itVoices().sort((a,b)=>voiceScore(b)-voiceScore(a)),cur=pickVoice();return `<div class="fld"><b>Quale voce</b>${vs.length?`<div class="vrow"><select data-k="vname">${vs.map(v=>`<option value="${esc(v.name)}" ${cur&&cur.name===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button type="button" class="btn" id="vTest">▶ Prova</button></div><small>Le voci dipendono dal dispositivo: le più naturali di solito hanno «Natural», «Enhanced» o «Premium» nel nome.</small>`:'<small>Nessuna voce italiana su questo dispositivo.</small>'}</div>`}
   case 'pct':{const ps=prizes(),sum=ps.reduce((s,k)=>s+(+H.rules.pct[k]||0),0);return `<div class="fld"><b>Ripartizione (%)</b><div class="pct">${ps.map(p=>`<label>${LBL[p]}<input type="number" min="0" max="100" data-k="pct.${p}" value="${+H.rules.pct[p]||0}"></label>`).join('')}</div><small class="${sum===100?'ok':'ko'}">Totale ${sum}%${sum===100?'':' — dovrebbe fare 100'}</small></div>`}}}
 function settings(){openSheet(`<h3>Impostazioni</h3><div class="quick"><button class="btn" id="sFull">⛶ Schermo intero</button><button class="btn" data-go="" id="sExit">Esci</button></div>${SET.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}<details class="adv"><summary>Altre impostazioni</summary>${ADV.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}</details><div class="acts"><button class="btn pri" id="sOk">Fatto</button></div>`,sh=>{
-  sh.querySelector('#sOk').onclick=closeSheet;sh.querySelector('#sFull').onclick=()=>{closeSheet();fullscreen()};sh.querySelector('#sExit').addEventListener('click',closeSheet);
+  sh.querySelector('#sOk').onclick=closeSheet;const vt=sh.querySelector('#vTest');if(vt)vt.onclick=()=>speak('Quarantasette. Il morto.',H.rules.rate);sh.querySelector('#sFull').onclick=()=>{closeSheet();fullscreen()};sh.querySelector('#sExit').addEventListener('click',closeSheet);
   const setV=(k,v)=>{if(k.startsWith('pct.'))H.rules.pct[k.slice(4)]=v;else if(SKEYS.includes(k)){S[k]=v;LS.set(k,v);applySkin()}else H.rules[k]=v;LS.set('rules',H.rules);if(k==='link')renderQR();renderHost();publish()};
   sh.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;setV(b.dataset.k,v);b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-  sh.oninput=e=>{const t=e.target;if(!t.dataset.k)return;const v=t.type==='checkbox'?t.checked:t.type==='text'?t.value:+t.value||0;setV(t.dataset.k,v);
+  sh.oninput=e=>{const t=e.target;if(!t.dataset.k)return;const v=t.type==='checkbox'?t.checked:(t.type==='text'||t.dataset.k==='vname')?t.value:+t.value||0;setV(t.dataset.k,v);
     if(t.type==='range')t.previousElementSibling.querySelector('output').textContent=v+(t.dataset.k==='sec'?'s':'×');
     if(t.dataset.k.startsWith('pct.')){const sum=prizes().reduce((s,k)=>s+(+H.rules.pct[k]||0),0),sm=t.closest('.fld').querySelector('small');sm.textContent='Totale '+sum+'%'+(sum===100?'':' — dovrebbe fare 100');sm.className=sum===100?'ok':'ko'}};
   sh.onchange=e=>{if(e.target.dataset.k==='tombolino'||e.target.dataset.k==='one'){/* ok */}}})}
