@@ -32,7 +32,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 
 /* ===== Home ===== */
 #home{min-height:100vh;display:grid;place-items:center;padding:32px 18px calc(32px + env(safe-area-inset-bottom))}
-.hero{max-width:1040px;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+.hero{max-width:1120px;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,96px);align-items:center}
 .hero h1{font-size:clamp(58px,12vw,138px);font-weight:900;line-height:.88;color:var(--on)}
 .hero h1 em{font-style:normal;color:var(--red);display:inline-block;transform:rotate(8deg)}
 [data-skin=natale] .hero h1 em{color:var(--gold)}
@@ -52,7 +52,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .float{animation:bob 3.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
 .shake{animation:shake .6s}
 @keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p,.choices{margin-inline:auto}.basket{max-width:250px;order:-1}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center}.hero p,.choices{margin-inline:auto}.basket{max-width:250px;order:-1}}
 
 /* ===== Tabellone ===== */
 #host{min-height:100vh;padding:14px clamp(12px,2vw,26px) 26px}
@@ -209,27 +209,27 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 
 /* ===== La tombola di Svale: ritaglio di giornale ===== */
 .kicker{display:inline-block;font:800 clamp(.85rem,2.2vw,1.15rem) var(--disp);text-transform:uppercase;letter-spacing:.04em;background:#141414;color:#fff;padding:5px 12px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--c5)}
-.ransom{display:flex;flex-wrap:nowrap;gap:.07em;font-size:clamp(50px,7.2vw,112px);line-height:1;margin:14px 0 0;letter-spacing:0}
-.ransom span{display:inline-block;padding:.02em .13em .06em;border:3px solid #141414;box-shadow:5px 5px 0 #141414;color:#141414}
+.ransom{display:flex;flex-wrap:nowrap;gap:.07em;font-size:clamp(44px,5.4vw,92px);line-height:1;margin:14px 0 0;letter-spacing:0}
+.ransom span{display:inline-block;flex:none;padding:.02em .13em .06em;border:3px solid #141414;box-shadow:5px 5px 0 #141414;color:#141414}
 .ransom span:nth-child(1){background:var(--c2);font:900 1em/1 Georgia,"Times New Roman",serif;transform:rotate(-6deg)}
 .ransom span:nth-child(2){background:#141414;color:#fff;font:900 .92em/1 var(--disp);transform:rotate(4deg) translateY(.04em)}
 .ransom span:nth-child(3){background:var(--c5);font:italic 700 1.05em/1 "Times New Roman",Georgia,serif;transform:rotate(-3deg)}
 .ransom span:nth-child(4){background:#f4ecda repeating-linear-gradient(0deg,transparent 0 6px,rgba(0,0,0,.06) 6px 7px);font:700 .88em/1 var(--sans);transform:rotate(6deg) translateY(.08em)}
 .ransom span:nth-child(5){background:var(--c3);color:#fff;font:900 1em/1 var(--disp);transform:rotate(-4deg)}
 [data-skin=notte] .ransom span,[data-skin=notte] .kicker{box-shadow:5px 5px 0 var(--c5)}
-.star{position:relative;justify-self:center;width:min(420px,78vw)}
+.star{position:relative;justify-self:end;width:min(380px,78vw);margin-right:4%}
 .cutout{display:block;width:100%;height:auto;filter:drop-shadow(9px 9px 0 var(--k));animation:hop .9s steps(1,end) infinite}
 /* animazione a 2 scatti stile GIF anni '90: destra, sinistra */
 @keyframes hop{0%{transform:translateX(6%) rotate(2deg)}50%{transform:translateX(-6%) rotate(-2deg)}100%{transform:translateX(6%) rotate(2deg)}}
 .bubble{position:absolute;top:3%;right:-6%;background:#fff;color:#141414;border:3px solid #141414;border-radius:22px;padding:8px 16px;font:900 clamp(1rem,2.6vw,1.4rem) var(--disp);box-shadow:5px 5px 0 #141414;transform:rotate(9deg);animation:bob 2.6s ease-in-out infinite}
 .bubble::after{content:"";position:absolute;left:18px;bottom:-14px;width:22px;height:22px;background:#fff;border-right:3px solid #141414;border-bottom:3px solid #141414;transform:rotate(35deg) skewX(10deg)}
 .ball{position:absolute;width:clamp(50px,9vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid #141414;font:800 clamp(1rem,2.4vw,1.3rem) var(--disp);color:#141414;box-shadow:4px 4px 0 #141414;animation:bob 3s ease-in-out infinite}
-.b1{left:-8%;top:30%;background:var(--c3);color:#fff}.b2{right:-4%;bottom:16%;background:var(--c2);animation-delay:-1s}.b3{left:2%;bottom:4%;background:var(--c4);animation-delay:-2s}
+.b1{left:2%;top:34%;background:var(--c3);color:#fff}.b2{right:-4%;bottom:16%;background:var(--c2);animation-delay:-1s}.b3{left:2%;bottom:4%;background:var(--c4);animation-delay:-2s}
 .mini{width:54px;height:auto;filter:drop-shadow(3px 3px 0 var(--k));transform:rotate(-6deg)}
 .hbar .mini{width:46px}
 .joinhead{display:flex;gap:14px;align-items:center}.joinhead .mini{width:78px}.joinhead .kicker{font-size:.8rem;margin-bottom:8px}
 .cele-face{display:block;width:min(30vmin,220px);margin:0 auto -4vmin;filter:drop-shadow(8px 8px 0 #141414);animation:zoom .5s cubic-bezier(.2,1.5,.4,1) both,wiggle .6s ease-in-out infinite .5s;position:relative;z-index:1}
-@media(max-width:760px){.ransom{justify-content:center;font-size:clamp(44px,14vw,96px)}.star{width:min(300px,70vw);order:-1}.bubble{right:-2%}}
+@media(max-width:900px){.ransom{justify-content:center;font-size:clamp(44px,13vw,92px)}.star{width:min(300px,70vw);order:-1;justify-self:center;margin-right:0}}
 
 /* ===== semplificazioni, gufo, vergogna ===== */
 .btn.small{min-height:40px;padding:6px 12px;font-size:.88rem;margin-top:12px;box-shadow:3px 3px 0 var(--k)}
@@ -318,6 +318,9 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 .ptop .who{display:flex;align-items:center;gap:8px}.ptop .who .av{font-size:1.5rem}
 .bub{display:flex;align-items:center;gap:8px}.bub .av{font-size:1.3rem}
 .whoav{display:inline-flex!important;align-items:center;gap:12px}.whoav .av{font-size:1.1em}
+
+.updbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:95;min-height:46px;padding:10px 18px;border-radius:14px;background:var(--c3);color:#fff;font-weight:800;border:3px solid #141414;box-shadow:5px 5px 0 #141414;animation:tin .35s cubic-bezier(.2,1.5,.4,1)}
+.roomno{display:grid;gap:4px;background:var(--paper);color:var(--ink);border:2.5px dashed var(--k);border-radius:14px;padding:12px 14px}.roomno small{color:var(--mute)}
 </style>
 </head>
 <body data-skin="pop">
@@ -344,13 +347,13 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 
 <section id="host" hidden>
   <div class="hbar">
-    <img class="mini" src="svale.webp" alt=""><h2>La tombola di Svale · <span id="hCode">—</span></h2>
+    <img class="mini" src="svale.webp" alt=""><h2>La tombola di Svale</h2>
     <span class="net" id="hNet"><i></i><span>Solo questo schermo</span></span>
     <button class="btn" id="hNew">Nuova partita</button>
     <button class="btn" id="hSet">⚙ Impostazioni</button>
   </div>
   <div class="qrdock" id="qrDock">
-    <div class="qrcard" id="qrCard"><div class="qrbox" id="hQr"></div><div class="qrtxt"><b>Inquadra per giocare</b><small>oppure codice stanza</small><div class="code" id="hCode2">—</div><button class="btn small" id="qrClose" hidden>Nascondi</button></div></div>
+    <div class="qrcard" id="qrCard"><div class="qrbox" id="hQr"></div><div class="qrtxt"><b>Inquadra per giocare</b><small>si entra solo da qui 🔒</small><button class="btn small" id="qrClose" hidden>Nascondi</button></div></div>
     <button class="btn qrbtn" id="qrBtn" hidden>📱 Fai entrare qualcuno</button>
   </div>
   <div class="hgrid">
@@ -381,9 +384,9 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
     <label class="fld"><b>Il tuo nome</b><input class="inp" id="pName" maxlength="16" autocomplete="nickname" placeholder="Es. Zia Titina"></label>
     <div class="fld"><b>Scegli il tuo segno</b><div class="emos" id="pEmos"></div></div>
     <div class="fld"><b>Quante cartelle?</b><div class="seg" id="pK"></div></div>
-    <div class="roomok" id="pRoomOk" hidden><span>Stanza <b id="pRoomCode"></b> ✓</span><button type="button" class="linky" id="pRoomChange">cambia</button></div>
-    <label class="fld" id="pCodeFld"><b>Codice stanza<small>Lo trovi sul tabellone, sotto il QR.</small></b><input class="inp codeinp" id="pCode" maxlength="4" autocomplete="off" placeholder="ABCD"></label>
-    <button class="bigbtn" type="submit">Prendi le cartelle</button>
+    <div class="roomok" id="pRoomOk" hidden><span>🔒 Stanza trovata ✓</span></div>
+    <div class="roomno" id="pRoomNo" hidden><b>Per entrare nella partita inquadra il QR sul tabellone.</b><small>Senza QR puoi giocare in libertà, segnando i numeri a mano.</small></div>
+    <button class="bigbtn" type="submit" id="pJoinBtn">Prendi le cartelle</button>
     <button class="btn" type="button" data-go="">Indietro</button>
   </form>
   <div id="pGame" hidden>
@@ -401,12 +404,14 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 <canvas id="fx"></canvas>
 <div id="fxl" aria-hidden="true"></div>
 <div id="toasts" aria-live="polite"></div>
+<button class="updbar" id="updBar" hidden>✨ Aggiornamento disponibile: tocca per ricaricare</button>
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
 
 <script src="mqtt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
+const VERSION = "2026.12.15.2100";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -641,20 +646,33 @@ applySkin();
 /* ---------- stanza condivisa ---------- */
 /* Fuori da Claude (es. GitHub Pages): sincronizzazione via broker MQTT pubblico.
    Ogni partecipante pubblica il proprio stato "retained" su <base>/<nome>; tutti ascoltano <base>/+ */
-const BROKER='wss://broker.hivemq.com:8884/mqtt';
-function joinMqtt(code,name,onPeers,onNet){
-  const base='tombola-napoletana-v1/'+code.toLowerCase()+'/',myTopic=base+name,peers=new Map();let mine={};
-  const c=window.mqtt.connect(BROKER,{clientId:'tmb_'+rid(10),clean:true,keepalive:30,reconnectPeriod:2000,connectTimeout:10000,
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+function mqttLink(url,base,myTopic,name,getMine,onMsg,onState){
+  const c=window.mqtt.connect(url,{clientId:'tmb_'+rid(10),clean:true,keepalive:30,reconnectPeriod:3000,connectTimeout:8000,
     will:name==='h'?undefined:{topic:myTopic,payload:'',retain:true,qos:1}});
-  const send=()=>{if(c.connected&&Object.keys(mine).length)c.publish(myTopic,JSON.stringify(mine),{retain:true,qos:1})};
-  const emit=()=>onPeers({peers:[...peers.values()].map(pr=>({presence:pr,sameTab:false}))});
-  c.on('connect',()=>{onNet('on');c.subscribe(base+'+',{qos:1});send()});
-  c.on('reconnect',()=>onNet('wait'));c.on('offline',()=>onNet('wait'));c.on('error',()=>onNet('wait'));
-  c.on('message',(t,buf)=>{if(t===myTopic)return;const txt=buf.toString();if(!txt||txt.length>8000)peers.delete(t);else{try{const o=JSON.parse(txt);if(o&&typeof o==='object'&&!Array.isArray(o))peers.set(t,Object.freeze(o))}catch(e){}}emit()});
-  const keep=setInterval(send,20000);
-  return Promise.resolve({presence(patch){for(const k in patch){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}send();return Promise.resolve()},
-    connected:()=>c.connected,
-    leave(){clearInterval(keep);try{if(name!=='h'&&c.connected)c.publish(myTopic,'',{retain:true,qos:1});c.end()}catch(e){}return Promise.resolve()}});
+  const send=()=>{const m=getMine();if(c.connected&&Object.keys(m).length)c.publish(myTopic,JSON.stringify(m),{retain:true,qos:1})};
+  c.on('connect',()=>{c.subscribe(base+'+',{qos:1});send();onState()});
+  ['reconnect','offline','close','error'].forEach(ev=>c.on(ev,onState));
+  c.on('message',(t,buf)=>{if(t!==myTopic)onMsg(url,t,buf.toString())});
+  return{c,send}}
+/* Il tabellone si collega a tutti i server insieme; ogni telefono usa il primo che risponde e passa al successivo se cade. */
+function joinMqtt(code,name,onPeers,onNet){
+  const base='tombola-napoletana-v2/'+code.toLowerCase()+'/',myTopic=base+name,peers=new Map();let mine={};const host=name==='h';let links=[];
+  const getMine=()=>mine,emit=()=>{const seen=new Map();for(const [k,v] of peers){const t=k.split('|')[1];seen.set(t,v)}onPeers({peers:[...seen.values()].map(pr=>({presence:pr,sameTab:false}))})};
+  const onMsg=(url,t,txt)=>{const k=url+'|'+t;if(!txt||txt.length>8000)peers.delete(k);else{try{const o=JSON.parse(txt);if(o&&typeof o==='object'&&!Array.isArray(o))peers.set(k,Object.freeze(o))}catch(e){}}emit()};
+  const up=()=>links.some(l=>l.c.connected);
+  const onState=()=>onNet(up()?'on':'wait');
+  if(host)links=BROKERS.map(u=>mqttLink(u,base,myTopic,name,getMine,onMsg,onState));
+  else{let i=0;const tryNext=()=>{links.forEach(l=>{try{l.c.end(true)}catch(e){}});for(const k of [...peers.keys()])peers.delete(k);
+      const u=BROKERS[i%BROKERS.length];i++;const l=mqttLink(u,base,myTopic,name,getMine,onMsg,onState);links=[l];
+      let okT=setTimeout(()=>{if(!l.c.connected)tryNext()},9000);
+      l.c.on('connect',()=>{clearTimeout(okT);setTimeout(()=>{if(!peers.size&&links[0]===l)tryNext()},6000)});
+      l.c.on('offline',()=>{clearTimeout(okT);okT=setTimeout(()=>{if(!l.c.connected&&links[0]===l)tryNext()},8000)})};
+    tryNext()}
+  const keep=setInterval(()=>links.forEach(l=>l.send()),20000);
+  return Promise.resolve({presence(patch){for(const k in patch){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}links.forEach(l=>l.send());return Promise.resolve()},
+    connected:up,
+    leave(){clearInterval(keep);links.forEach(l=>{try{if(!host&&l.c.connected)l.c.publish(myTopic,'',{retain:true,qos:1});l.c.end()}catch(e){}});links=[];return Promise.resolve()}});
 }
 async function joinRoom(code,onPeers,onNet,name){
   if(window.mqtt&&!window.claude){try{return await joinMqtt(code,name,onPeers,onNet)}catch(e){onNet('off');return null}}
@@ -684,19 +702,20 @@ function codesOf(p){return H.cs[p.id]||cardsOf(p.seed,p.k).map(c=>c.code)}
 function setCards(p){p.cards=codesOf(p).map(cardFromCode).filter(Boolean)}
 const exclFor=key=>key==='tombolino'?(H.won.tombola||[]).map(w=>w.card):[];
 
+const secret=()=>{const a='abcdefghijkmnpqrstuvwxyz23456789';const r=new Uint32Array(16);crypto.getRandomValues(r);return [...r].map(x=>a[x%a.length]).join('')};
 function startHost(){
   const st=LS.get('hstate',null);
-  if(st&&st.code){Object.assign(H,{code:st.code,ep:st.ep||1,drawn:st.drawn||[],won:st.won||{},pen:st.pen||{},fc:st.fc||{},gc:st.gc||{},gv:st.gv||{},shame:st.shame||null,cs:st.cs||{},jl:st.jl||{},items:st.items||{},mirror:st.mirror||{}})}else H.code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+  if(st&&st.code&&/^[a-z0-9]{16}$/.test(st.code)){Object.assign(H,{code:st.code,ep:st.ep||1,drawn:st.drawn||[],won:st.won||{},pen:st.pen||{},fc:st.fc||{},gc:st.gc||{},gv:st.gv||{},shame:st.shame||null,cs:st.cs||{},jl:st.jl||{},items:st.items||{},mirror:st.mirror||{}})}else H.code=secret();
   H.on=true;show('host');
-  $('#hCode').textContent=H.code;$('#hCode2').textContent=H.code;
   buildBoard();renderHost();renderQR();
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
   if(!H.room)joinRoom(H.code,hostPeers,hostNet,'h').then(r=>{H.room=r;if(r)publish()});
 }
+function newRoom(){const old=H.room;H.room=null;if(old)old.presence({r:'x'}).catch(()=>{}).finally(()=>old.leave().catch(()=>{}));H.code=secret();H.players.clear();H.qrOpen=true;saveHost();renderQR();renderHost();joinRoom(H.code,hostPeers,hostNet,'h').then(r=>{H.room=r;if(r)publish()});toast('Nuovo QR pronto: fate inquadrare di nuovo')}
 function hostNet(s){const n=$('#hNet');n.className='net '+s;n.querySelector('span').textContent=s==='on'?'Telefoni collegati':s==='wait'?'Collegamento…':'Solo questo schermo'}
-function renderQR(){const box=$('#hQr');box.innerHTML='';const link=(H.rules.link||'').trim();
+function renderQR(){const box=$('#hQr');box.innerHTML='';const link=(H.rules.link||'').trim();$('#qrCard').dataset.room=H.code;
   if(!/^https:\/\//.test(link)||!window.QRCode){box.className='qrbox no';box.textContent='Aggiungi il link in Impostazioni';return}
-  box.className='qrbox';try{new QRCode(box,{text:link.split('#')[0]+'#gioca-'+H.code.toLowerCase(),width:220,height:220,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){box.className='qrbox no';box.textContent='QR non disponibile'}}
+  box.className='qrbox';try{new QRCode(box,{text:link.split('#')[0]+'#gioca-'+H.code,width:220,height:220,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){box.className='qrbox no';box.textContent='QR non disponibile'}}
 function buildBoard(){let h='';for(let b=0;b<6;b++){const rb=Math.floor(b/2),cb=b%2;h+='<div class="blk">';for(let r=0;r<3;r++)for(let c=0;c<5;c++){const n=(rb*3+r)*10+cb*5+c+1;h+=`<div class="cell" id="n${n}" style="--cc:var(--c${n%5+1})">${n}</div>`}h+='</div>'}$('#hBoard').innerHTML=h}
 function railHTML(list,max,size){const r=list.slice(-max).reverse();if(!r.length)return '<span class="none">ancora nessuno</span>';
   return r.map((n,i)=>`<span class="tok" style="--s:${Math.round(size*Math.pow(.92,i))}px;--o:${(1-i*.1).toFixed(2)};--z:${max-i}">${n}</span>`).join('')}
@@ -735,7 +754,7 @@ function renderSuspense(){const s=suspense(),el=$('#hSus');el.hidden=!s;if(s)el.
 
 function publish(){clearTimeout(H.pubT);H.pubT=setTimeout(()=>{saveHost();if(!H.room)return;const R=H.rules,w={};
   for(const k in H.won)w[k]=H.won[k].map(x=>[String(x.n).slice(0,16),x.id]);
-  H.room.presence({r:'h',ep:H.ep,d:H.drawn,w,pr:prizes(),ru:{m:R.mode,one:!!R.one,max:+R.max,freeT:!!R.freeT,pen:!!R.pen},pn:H.pen,f:H.falses.slice(-4),nr:nearList(),gf:H.gf,sh:H.shame?H.shame.map(x=>[x.t,x.n,x.why,x.e]):null,sk:S.skin,q:+R.quota||0,pot:pot(),cs:H.cs,jl:H.jl,it:H.items,mi:Object.keys(H.mirror),tu:H.turn&&H.players.get(H.turn)?[H.turn,H.players.get(H.turn).n]:null,sp:H.spin,mp:H.mp,fx:R.fx!==false,hu:!!R.human}).catch(()=>{})},120)}
+  H.room.presence({r:'h',v:VERSION,ep:H.ep,d:H.drawn,w,pr:prizes(),ru:{m:R.mode,one:!!R.one,max:+R.max,freeT:!!R.freeT,pen:!!R.pen},pn:H.pen,f:H.falses.slice(-4),nr:nearList(),gf:H.gf,sh:H.shame?H.shame.map(x=>[x.t,x.n,x.why,x.e]):null,sk:S.skin,q:+R.quota||0,pot:pot(),cs:H.cs,jl:H.jl,it:H.items,mi:Object.keys(H.mirror),tu:H.turn&&H.players.get(H.turn)?[H.turn,H.players.get(H.turn).n]:null,sp:H.spin,mp:H.mp,fx:R.fx!==false,hu:!!R.human}).catch(()=>{})},120)}
 
 function award(key,list){if(!list.length)return;const dc=H.drawn.length;if(key==='tombola'&&!(H.won.tombola||[]).length)H.snap=snapTops();H.won[key]=(H.won[key]||[]).concat(list.map(x=>({...x,dc})));
   const m=prizeMoney(key);celebrate(key,list.map(x=>x.n),m?money(m/H.won[key].length)+(H.won[key].length>1?' a testa':''):'');
@@ -909,8 +928,8 @@ function field(f){const [k,type,label,a,b,c,d]=f,v=getV(k);
   case 'text':return `<label class="fld"><b>${label}</b><input type="text" data-k="${k}" value="${esc(v)}" placeholder="https://claude.ai/…">${a?`<small>${a}</small>`:''}</label>`;
   case 'voice':{const vs=itVoices().sort((a,b)=>voiceScore(b)-voiceScore(a)),cur=pickVoice();return `<div class="fld"><b>Quale voce</b>${vs.length?`<div class="vrow"><select data-k="vname">${vs.map(v=>`<option value="${esc(v.name)}" ${cur&&cur.name===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button type="button" class="btn" id="vTest">▶ Prova</button></div><small>Le voci dipendono dal dispositivo: le più naturali di solito hanno «Natural», «Enhanced» o «Premium» nel nome.</small>`:'<small>Nessuna voce italiana su questo dispositivo.</small>'}</div>`}
   case 'pct':{const ps=prizes(),sum=ps.reduce((s,k)=>s+(+H.rules.pct[k]||0),0);return `<div class="fld"><b>Ripartizione (%)</b><div class="pct">${ps.map(p=>`<label>${LBL[p]}<input type="number" min="0" max="100" data-k="pct.${p}" value="${+H.rules.pct[p]||0}"></label>`).join('')}</div><small class="${sum===100?'ok':'ko'}">Totale ${sum}%${sum===100?'':' — dovrebbe fare 100'}</small></div>`}}}
-function settings(){openSheet(`<h3>Impostazioni</h3><div class="quick"><button class="btn" id="sFull">⛶ Schermo intero</button><button class="btn" data-go="" id="sExit">Esci</button></div>${SET.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}<details class="adv"><summary>Altre impostazioni</summary>${ADV.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}</details><div class="acts"><button class="btn pri" id="sOk">Fatto</button></div>`,sh=>{
-  sh.querySelector('#sOk').onclick=closeSheet;const vt=sh.querySelector('#vTest');if(vt)vt.onclick=()=>speak('Quarantasette. Il morto.',H.rules.rate);sh.querySelector('#sFull').onclick=()=>{closeSheet();fullscreen()};sh.querySelector('#sExit').addEventListener('click',closeSheet);
+function settings(){openSheet(`<h3>Impostazioni</h3><div class="quick"><button class="btn" id="sFull">⛶ Schermo intero</button><button class="btn" id="sNewQr">🔒 Nuovo QR</button><button class="btn" data-go="" id="sExit">Esci</button></div>${SET.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}<details class="adv"><summary>Altre impostazioni</summary>${ADV.map(([t,fs])=>`<h4>${t}</h4>${fs.map(field).join('')}`).join('')}</details><div class="acts"><button class="btn pri" id="sOk">Fatto</button></div>`,sh=>{
+  sh.querySelector('#sOk').onclick=closeSheet;const vt=sh.querySelector('#vTest');if(vt)vt.onclick=()=>speak('Quarantasette. Il morto.',H.rules.rate);sh.querySelector('#sFull').onclick=()=>{closeSheet();fullscreen()};sh.querySelector('#sNewQr').onclick=async()=>{closeSheet();if(!await ask('Generare un nuovo QR?','Tutti i telefoni collegati escono dalla stanza e devono inquadrare il nuovo QR.','Nuovo QR'))return;newRoom()};sh.querySelector('#sExit').addEventListener('click',closeSheet);
   const setV=(k,v)=>{if(k.startsWith('pct.'))H.rules.pct[k.slice(4)]=v;else if(SKEYS.includes(k)){S[k]=v;LS.set(k,v);applySkin()}else H.rules[k]=v;LS.set('rules',H.rules);if(k==='link')renderQR();renderHost();publish()};
   sh.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;setV(b.dataset.k,v);b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
   sh.oninput=e=>{const t=e.target;if(!t.dataset.k)return;const v=t.type==='checkbox'?t.checked:(t.type==='text'||t.dataset.k==='vname')?t.value:+t.value||0;setV(t.dataset.k,v);
@@ -924,19 +943,18 @@ const P={on:false,id:LS.get('pid',null),n:LS.get('pname',''),e:avOf(LS.get('pemo
 if(!P.id||!/^[A-Z2-9]{6}$/.test(P.id)){P.id=rid(6);LS.set('pid',P.id)}
 if(!P.seed||!/^[A-Z2-9]{5}$/.test(P.seed)){P.seed=rid(5);LS.set('pseed',P.seed)}
 function startPlayer(code){show('play');$('#pJoin').hidden=false;$('#pGame').hidden=true;$('#pBar').hidden=true;
-  $('#pName').value=P.n;$('#pCode').value=(code||LS.get('pcode','')).toUpperCase();
-  const fromQR=!!code;$('#pRoomOk').hidden=!fromQR;$('#pCodeFld').hidden=fromQR;$('#pRoomCode').textContent=String(code).toUpperCase();
+  $('#pName').value=P.n;P.code=code||'';
+  const fromQR=!!code;$('#pRoomOk').hidden=!fromQR;$('#pRoomNo').hidden=fromQR;$('#pJoinBtn').textContent=fromQR?'Prendi le cartelle':'Gioca in libertà';
   $('#pEmos').innerHTML=AVK.map(e=>`<button type="button" data-e="${e}" class="${e===P.e?'on':''}" aria-label="${e}">${e}</button>`).join('');
   $('#pK').innerHTML=[1,2,3,4,5,6].map(k=>`<button type="button" data-k="${k}" class="${k===P.k?'on':''}">${k}</button>`).join('')}
-$('#pRoomChange').onclick=()=>{$('#pRoomOk').hidden=true;$('#pCodeFld').hidden=false;$('#pCode').focus()};
 $('#pEmos').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;P.e=b.dataset.e;$('#pEmos').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
 $('#pK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;P.k=+b.dataset.k;$('#pK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-$('#pJoin').onsubmit=e=>{e.preventDefault();ac();P.n=$('#pName').value.trim().slice(0,16)||'Giocatore';P.code=$('#pCode').value.trim().toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-  LS.set('pname',P.n);LS.set('pemo',P.e);LS.set('pk',P.k);LS.set('pcode',P.code);
+$('#pJoin').onsubmit=e=>{e.preventDefault();ac();P.n=$('#pName').value.trim().slice(0,16)||'Giocatore';
+  LS.set('pname',P.n);LS.set('pemo',P.e);LS.set('pk',P.k);
   enableMotion();P.on=true;$('#pJoin').hidden=true;$('#pGame').hidden=false;$('#pBar').hidden=false;loadMarks();renderPlay();
-  if(P.code.length===4){setPNet('wait');if(P.room)P.room.leave().catch(()=>{});P.room=null;P.h=null;
+  if(/^[a-z0-9]{16}$/.test(P.code)){setPNet('wait');if(P.room)P.room.leave().catch(()=>{});P.room=null;P.h=null;
     joinRoom(P.code,playerPeers,setPNet,'p'+P.id.toLowerCase()).then(r=>{P.room=r;if(r)pubMe();else setPNet('off')})}else setPNet('free')};
-function setPNet(s){const el=$('#pNet');el.textContent=s==='on'?(P.h?'Collegato · '+P.code:'In attesa del tabellone…'):s==='wait'?'Collegamento…':s==='free'?'Gioco libero':'Gioco libero (senza collegamento)'}
+function setPNet(s){const el=$('#pNet');el.textContent=s==='on'?(P.h?'🔒 Collegato':'In attesa del tabellone…'):s==='wait'?'Collegamento…':s==='free'?'Gioco libero':'Gioco libero (senza collegamento)'}
 function pubMe(extra){if(!P.room)return;P.room.presence({r:'p',id:P.id,n:P.n,e:P.e,s:P.seed,k:P.k,...(extra||{})}).catch(()=>{})}
 const myCards=()=>{const cs=P.h&&P.h.cs&&P.h.cs[P.id];return Array.isArray(cs)?cs.map(cardFromCode).filter(Boolean):cardsOf(P.seed,P.k)};
 const myJolly=()=>(P.h&&P.h.jl&&Array.isArray(P.h.jl[P.id])?P.h.jl[P.id].map(Number):[]);
@@ -947,7 +965,8 @@ function hostDrawn(){return P.h?P.h.d:[]}
 function pOpen(){if(!P.h)return null;const w=P.h.w||{};return (P.h.pr||[]).find(k=>!(w[k]&&w[k].length))}
 function pEligible(key){const h=P.h;if(!h)return false;const R=h.ru||{},w=h.w||{};if((w[key]||[]).some(x=>x[1]===P.id))return false;if(R.pen&&h.pn&&h.pn[P.id]===key)return false;
   const big=k=>k==='tombola'||k==='tombolino';if(big(key)&&R.freeT)return true;const lim=R.one?1:+R.max;if(!lim)return true;let n=0;for(const k in w)for(const x of w[k])if(x[1]===P.id&&!(R.freeT&&big(k)))n++;return n<lim}
-function playerPeers(ch){const hp=ch.peers.find(p=>p.presence&&p.presence.r==='h'&&!p.sameTab);
+function playerPeers(ch){if(ch.peers.some(p=>p.presence&&p.presence.r==='x')&&!ch.peers.some(p=>p.presence&&p.presence.r==='h')){if(!P.closedShown){P.closedShown=true;toast('Il tabellone ha cambiato QR: inquadra quello nuovo')}}
+  const hp=ch.peers.find(p=>p.presence&&p.presence.r==='h'&&!p.sameTab);
   if(!hp){if(P.h){P.h=null;renderPlay()}setPNet(P.room&&P.room.connected()?'on':'wait');return}
   if(hp.presence===P.hp)return;P.hp=hp.presence;applyHost(hp.presence)}
 function applyHost(raw){
@@ -956,7 +975,7 @@ function applyHost(raw){
   const h={ep:+raw.ep||1,d,w,pr:Array.isArray(raw.pr)?raw.pr.filter(k=>LV[k]):['ambo','terno','quaterna','cinquina','tombola'],ru:raw.ru||{},pn:raw.pn||{},f:Array.isArray(raw.f)?raw.f:[],
     cs:raw.cs&&typeof raw.cs==='object'?raw.cs:{},jl:raw.jl&&typeof raw.jl==='object'?raw.jl:{},it:raw.it&&typeof raw.it==='object'?raw.it:{},mi:Array.isArray(raw.mi)?raw.mi:[],tu:Array.isArray(raw.tu)?[String(raw.tu[0]),String(raw.tu[1]).slice(0,16)]:null,sp:+raw.sp||0,mp:Array.isArray(raw.mp)?raw.mp:null,fx:raw.fx!==false,hu:!!raw.hu,
     nr:Array.isArray(raw.nr)?raw.nr.filter(x=>Array.isArray(x)).map(x=>[String(x[0]),String(x[1]).slice(0,16)]):[],gf:Array.isArray(raw.gf)?raw.gf:null,sh:Array.isArray(raw.sh)?raw.sh.filter(x=>Array.isArray(x)).map(x=>x.map(y=>String(y).slice(0,40))):null};
-  const first=!P.h,newEp=!P.h||P.h.ep!==h.ep;P.h=h;
+  const first=!P.h,newEp=!P.h||P.h.ep!==h.ep;P.h=h;if(typeof raw.v==='string'&&raw.v>VERSION)showUpdate(raw.v);
   if(SKINS.includes(raw.sk))applySkin(raw.sk);
   if(newEp){loadMarks();P.dLen=first?d.length:0;P.seenW=first?JSON.stringify(w):'{}';P.lastF=first?Math.max(0,...h.f.map(x=>+x[1]||0)):P.lastF;if(!first)toast('Nuova partita!')}
   if(d.length>P.dLen){const n=d[d.length-1];P.just=n;closeSpin();if(myCards().some(c=>c.g.flat().includes(n))){vibrate([60,40,60]);SFX.mark()}
@@ -1045,9 +1064,12 @@ $('#pOpts').onclick=()=>openSheet(`<h3>Opzioni</h3>
 
 /* ================= navigazione ================= */
 function show(v){for(const id of ['home','host','play'])$('#'+id).hidden=id!==v;scrollTo(0,0)}
+function showUpdate(v){const b=$('#updBar');if(!b.hidden)return;b.hidden=false;b.onclick=()=>{const u=location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash;location.replace(u)}}
+async function checkVersion(){if(!/^https?:/.test(location.protocol)||window.claude)return;try{const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});const t=await r.text();const m=/VERSION\s=\s"([^"]+)"/.exec(t);if(m&&m[1]>VERSION)showUpdate(m[1])}catch(e){}}
+setTimeout(checkVersion,4000);setInterval(checkVersion,180000);
 function route(){const h=location.hash.slice(1);
   if(h==='tabellone')return startHost();
-  const m=/^gioca(?:-([a-z]{4}))?$/i.exec(h);if(m){if(!P.on)startPlayer(m[1]||'');else show('play');return}
+  const m=/^gioca(?:-([a-z0-9]{16}))?$/.exec(h);if(m){if(!P.on)startPlayer(m[1]||'');else show('play');return}
   H.on=false;show('home')}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;
   if(v===''){stopAuto();H.on=false;P.on=false;if(P.room){P.room.leave().catch(()=>{});P.room=null;P.h=null}history.replaceState(null,'',location.pathname+location.search);show('home');return}
