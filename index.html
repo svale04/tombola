@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>La tombola di Svale</title>
 <meta name="claude:search" content="La tombola di Svale: tombola napoletana da giocare tra amici: un tabellone da mostrare sulla TV che estrae i numeri con voce e smorfia, e cartelle sul telefono di ogni giocatore, che entra scansionando un QR. Regole della casa configurabili, premi verificati in automatico, montepremi, celebrazioni con coriandoli. Tema natalizio con panno verde, cartelle color carta e fagioli per segnare; anche temi neon e minimal. Simile al bingo o lotto da salotto.">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fff4e0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fff4e0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-512.png"><link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -208,8 +208,9 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .ransom span:nth-child(5){background:var(--c3);color:#fff;font:900 1em/1 var(--disp);transform:rotate(-4deg)}
 [data-skin=notte] .ransom span,[data-skin=notte] .kicker{box-shadow:5px 5px 0 var(--c5)}
 .star{position:relative;justify-self:center;width:min(420px,78vw)}
-.cutout{display:block;width:100%;height:auto;transform:rotate(3deg);filter:drop-shadow(9px 9px 0 var(--k));animation:sway 5s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(-1.5deg) translateY(-6px)}}
+.cutout{display:block;width:100%;height:auto;filter:drop-shadow(9px 9px 0 var(--k));animation:hop 1.8s steps(1,end) infinite}
+/* animazione a 3 scatti: sinistra, centro, destra */
+@keyframes hop{0%{transform:translateX(-12%) rotate(-5deg)}33.33%{transform:translateX(0) rotate(1deg)}66.66%{transform:translateX(12%) rotate(6deg)}100%{transform:translateX(-12%) rotate(-5deg)}}
 .bubble{position:absolute;top:3%;right:-6%;background:#fff;color:#141414;border:3px solid #141414;border-radius:22px;padding:8px 16px;font:900 clamp(1rem,2.6vw,1.4rem) var(--disp);box-shadow:5px 5px 0 #141414;transform:rotate(9deg);animation:bob 2.6s ease-in-out infinite}
 .bubble::after{content:"";position:absolute;left:18px;bottom:-14px;width:22px;height:22px;background:#fff;border-right:3px solid #141414;border-bottom:3px solid #141414;transform:rotate(35deg) skewX(10deg)}
 .ball{position:absolute;width:clamp(50px,9vw,68px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:3px solid #141414;font:800 clamp(1rem,2.4vw,1.3rem) var(--disp);color:#141414;box-shadow:4px 4px 0 #141414;animation:bob 3s ease-in-out infinite}
@@ -238,7 +239,6 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
     </div>
     <div class="star">
       <img class="cutout" src="svale.webp" alt="Svale, il padrone di casa" width="564" height="734">
-      <div class="bubble">Tombolaaa!</div>
       <span class="ball b1">47</span><span class="ball b2">90</span><span class="ball b3">33</span>
     </div>
   </div>
@@ -635,7 +635,8 @@ $('#hNew').onclick=async()=>{if(H.drawn.length&&!await ask('Nuova partita?','I p
   stopAuto();if(H.drawn.length){H.tally=liveTally();H.games++;LS.set('tally',H.tally);LS.set('games',H.games)}
   Object.assign(H,{ep:H.ep+1,drawn:[],won:{},pen:{},falses:[]});renderHost();publish();toast('Nuova partita: i giocatori possono rimescolare le cartelle.')};
 $('#hFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Schermo intero non disponibile qui'))}catch(e){toast('Schermo intero non disponibile qui')}};
-addEventListener('keydown',e=>{if(!H.on||$('#host').hidden||!$('#modal').hidden||e.target.matches('input,select,textarea'))return;if(e.code==='Space'){e.preventDefault();$('#hDraw').click()}});
+addEventListener('keydown',e=>{if(!H.on||$('#host').hidden||!$('#modal').hidden||e.target.matches('input,select,textarea'))return;if(e.code==='Space'){e.preventDefault();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();$('#hDraw').click()}});
+addEventListener('keyup',e=>{if(e.code==='Space'&&H.on&&!$('#host').hidden&&$('#modal').hidden&&!e.target.matches('input,select,textarea'))e.preventDefault()});
 
 function hostPeers(ch){
   const seen=new Set();
