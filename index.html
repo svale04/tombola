@@ -80,8 +80,15 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .row3 .btn{padding:8px 6px;font-size:.9rem}
 .autobar{height:10px;width:100%;border-radius:9px;background:var(--paper2);border:2px solid var(--k);overflow:hidden}.autobar i{display:block;height:100%;width:0;background:var(--c3)}
 .autobar.run i{animation:fill var(--d,8s) linear forwards}@keyframes fill{to{width:100%}}
-.last5{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.last5 .tok{width:44px;height:44px;font-size:1rem;background:var(--paper);box-shadow:3px 3px 0 var(--k)}
-.last5 .tok:first-child{background:var(--c5)}
+/* binario degli ultimi usciti: dal più recente al più vecchio, palline che rimpiccioliscono */
+.rail{width:100%;display:grid;gap:6px}
+.rail .rl{font:800 .72rem var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left}
+.last5{position:relative;display:flex;align-items:center;gap:0;min-height:52px;padding:0 4px}
+.last5::before{content:"";position:absolute;left:10px;right:10px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--k);opacity:.18}
+.last5 .tok{position:relative;flex:none;width:var(--s);height:var(--s);font-size:calc(var(--s)*.4);background:var(--cc,var(--paper));border-width:2.5px;box-shadow:3px 3px 0 var(--k);margin-right:6px;opacity:var(--o);z-index:var(--z)}
+.last5 .tok:first-child{animation:railin .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes railin{from{transform:translateX(-30px) scale(.4);opacity:0}}
+.last5 .none{font-size:.85rem;color:var(--mute);position:relative;background:var(--paper);padding:0 8px}
 .count{color:var(--mute);font-size:.95rem}.count b{color:var(--ink);font:800 1.2rem var(--disp)}
 .sus{width:100%;padding:10px 12px;border-radius:14px;background:var(--c5);color:#141414;border:2.5px solid var(--k);font-weight:800;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.04) rotate(-1deg)}}
@@ -131,7 +138,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .strip .sm{font:800 1.15rem/1.15 var(--disp);color:var(--red)}
 .strip small{color:var(--mute)}
 .strip .flash{animation:pop .7s}
-.strip .l5{display:flex;gap:6px;margin-top:6px}.strip .l5 span{width:30px;height:30px;font-size:.78rem;background:var(--paper);border-width:2px;box-shadow:2px 2px 0 var(--k)}
+.strip .mini5{min-height:40px;margin-top:6px;padding:0}.strip .mini5::before{left:4px;right:4px}.strip .mini5 .tok{width:var(--s);height:var(--s);font-size:calc(var(--s)*.4);border-width:2px;box-shadow:2px 2px 0 var(--k)}
 .near{padding:10px 14px;border-radius:14px;background:var(--c5);color:#141414;border:2.5px solid var(--k);box-shadow:4px 4px 0 var(--k);font:800 1rem var(--disp);margin-bottom:16px;animation:pulse 1s infinite}
 .cards{display:grid;gap:18px}
 .card{background:var(--paper);color:var(--ink);border-radius:20px;padding:8px 8px 10px;border:3px solid var(--k);box-shadow:6px 6px 0 var(--k)}
@@ -244,6 +251,17 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 .ladder.shame li{background:var(--paper2)}
 #pShuffle{display:block;margin:14px auto 0}
 .vrow{display:flex;gap:8px;flex-wrap:wrap}.vrow select{flex:1;min-width:0}
+
+/* QR in basso: grande prima della partita, poi nascosto con bottone per riaprirlo */
+.qrdock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));z-index:35;display:grid;gap:10px;justify-items:center;width:max-content;max-width:calc(100vw - 24px)}
+.qrcard{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--paper);color:var(--ink);border:3px solid var(--k);border-radius:22px;padding:12px 16px 12px 12px;box-shadow:6px 6px 0 var(--k);animation:tin .35s cubic-bezier(.2,1.5,.4,1)}
+.qrcard .qrbox{width:120px;height:120px}
+.qrcard.big .qrbox{width:min(220px,40vw);height:min(220px,40vw)}
+.qrcard.big{padding:16px 22px 16px 16px}
+.qrtxt{display:grid;gap:2px}.qrtxt b{font:800 1.05rem var(--disp)}.qrtxt small{color:var(--mute)}
+.qrcard.big .qrtxt b{font-size:1.4rem}.qrcard.big .code{font-size:clamp(2rem,3.4vw,3rem)}
+.qrbtn{background:var(--gold);color:#141414}
+@media(max-width:720px){.qrcard.big .qrbox{width:150px;height:150px}}
 </style>
 </head>
 <body data-skin="pop">
@@ -284,18 +302,19 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
       <button class="bigbtn" id="hDraw">ESTRAI</button>
       <div class="autobar" id="hAutoBar"><i></i></div>
       <div class="row3"><button class="btn" id="hAuto">▶ Auto</button><button class="btn" id="hUndo">Annulla</button><button class="btn" id="hSay">Ripeti</button></div>
-      <div class="last5" id="hLast"></div>
+      <div class="rail"><span class="rl">Usciti prima</span><div class="last5" id="hLast"></div></div>
       <div class="count" id="hCount"><b>0</b>/90 estratti</div>
     </div>
     <div class="board" id="hBoard"></div>
     <div class="hside side-gap">
-      <div class="panel">
-        <div class="qr"><div class="qrbox" id="hQr"></div><div><small class="empty-note">Codice stanza</small><div class="code" id="hCode2">—</div><small class="empty-note">Scansiona per giocare</small></div></div>
-      </div>
       <div class="panel"><h3>Premi</h3><ul class="ladder" id="hLadder"></ul><p class="empty-note" id="hPot" style="margin:8px 0 0"></p><div id="hShame"></div></div>
       <div class="panel"><h3>Giocatori</h3><ul class="plist" id="hPlayers"></ul><button class="btn small" id="hVerify">Verifica una cartella di carta</button></div>
       <div class="panel"><h3>Classifica della serata</h3><ul class="plist" id="hTally"></ul></div>
     </div>
+  </div>
+  <div class="qrdock" id="qrDock">
+    <div class="qrcard" id="qrCard"><div class="qrbox" id="hQr"></div><div class="qrtxt"><b>Inquadra per giocare</b><small>oppure codice stanza</small><div class="code" id="hCode2">—</div><button class="btn small" id="qrClose" hidden>Nascondi</button></div></div>
+    <button class="btn qrbtn" id="qrBtn" hidden>📱 Fai entrare qualcuno</button>
   </div>
   <div class="bubbles" id="bubbles"></div>
 </section>
@@ -599,21 +618,24 @@ function renderQR(){const box=$('#hQr');box.innerHTML='';const link=(H.rules.lin
   if(!/^https:\/\//.test(link)||!window.QRCode){box.className='qrbox no';box.textContent='Aggiungi il link in Impostazioni';return}
   box.className='qrbox';try{new QRCode(box,{text:link.split('#')[0]+'#gioca-'+H.code.toLowerCase(),width:220,height:220,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){box.className='qrbox no';box.textContent='QR non disponibile'}}
 function buildBoard(){let h='';for(let b=0;b<6;b++){const rb=Math.floor(b/2),cb=b%2;h+='<div class="blk">';for(let r=0;r<3;r++)for(let c=0;c<5;c++){const n=(rb*3+r)*10+cb*5+c+1;h+=`<div class="cell" id="n${n}" style="--cc:var(--c${n%5+1})">${n}</div>`}h+='</div>'}$('#hBoard').innerHTML=h}
+function railHTML(list,max,size){const r=list.slice(-max).reverse();if(!r.length)return '<span class="none">ancora nessuno</span>';
+  return r.map((n,i)=>`<span class="tok" style="--cc:var(--c${n%5+1});--s:${Math.round(size*Math.pow(.92,i))}px;--o:${(1-i*.1).toFixed(2)};--z:${max-i}">${n}</span>`).join('')}
 function renderHost(){
   const D=H.drawn,last=D[D.length-1];
   for(let n=1;n<=90;n++){const el=$('#n'+n);el.classList.toggle('on',D.includes(n));el.classList.toggle('last',n===last)}
   const cur=$('#hCur');cur.textContent=last||'?';cur.classList.toggle('empty',!last);
   const [dl,it]=last?smf(last):['Pronti?','Premi Estrai o la barra spaziatrice'];
   $('#hSmf').innerHTML=`<b>${esc(dl)}</b><small>${esc(it)}</small>`;
-  $('#hLast').innerHTML=D.slice(-5).reverse().map(n=>`<span class="tok">${n}</span>`).join('');
+  $('#hLast').innerHTML=railHTML(D.slice(0,-1),6,44);
   $('#hCount').innerHTML=`<b>${D.length}</b>/90 estratti`;
   const op=openPrize();
   $('#hLadder').innerHTML=prizes().map(k=>{const w=H.won[k]||[],m=prizeMoney(k);
     return `<li class="${k===op?'open':w.length?'done':''}"><b>${LBL[k]}</b><span class="eur">${m?money(m):''}</span><span class="who">${w.length?w.map(x=>esc(x.n)).join(', ')+(w.length>1&&m?' · '+money(m/w.length)+' a testa':''):k===op?'In palio adesso':'—'}</span></li>`}).join('');
   $('#hPot').textContent=pot()?`Montepremi ${money(pot())} · ${totalCards()} cartelle`:'';
   $('#hDraw').disabled=D.length>=90||!op;$('#hDraw').textContent=!op?'PARTITA FINITA':'ESTRAI';
-  renderPlayers();renderTally();renderSuspense();renderShame();
+  renderPlayers();renderTally();renderSuspense();renderShame();renderDock();
 }
+function renderDock(){const lobby=!H.drawn.length;$('#qrCard').hidden=!(lobby||H.qrOpen);$('#qrCard').classList.toggle('big',lobby);$('#qrBtn').hidden=lobby||H.qrOpen;$('#qrClose').hidden=lobby}
 function renderShame(){const el=$('#hShame');if(!H.shame||!H.shame.length){el.innerHTML='';return}
   el.innerHTML=`<h3 style="margin-top:16px">Premi della vergogna</h3><ul class="ladder shame">${H.shame.map(x=>`<li><b>${esc(x.t)}</b><span class="eur">${esc(x.e)}</span><span class="who">${esc(x.n)} · ${esc(x.why)}</span></li>`).join('')}</ul>`}
 function renderPlayers(){const D=new Set(H.drawn),ps=[...H.players.values()];
@@ -661,7 +683,7 @@ async function draw(){
   H.busy=true;ac();resolveTies();const s=suspense();
   const b=$('#hBasket');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
   if(s&&s.big){SFX.drum();await wait(1300)}else{SFX.shake();await wait(RM?0:550)}
-  const n=left[Math.floor(Math.random()*left.length)];H.drawn.push(n);SFX.draw();renderHost();publish();
+  const n=left[Math.floor(Math.random()*left.length)];H.drawn.push(n);H.qrOpen=false;SFX.draw();renderHost();publish();
   const [dl,it]=smf(n);
   if(H.rules.voice)speak(`${n}. ${H.rules.vsm?it:''}`,H.rules.rate);
   overlay(`<div><div class="tok bigtok">${n}</div><div class="cap"><b>${esc(dl)}</b><small>${esc(it)}</small></div></div>`,2600,EGG[n]||'');
@@ -730,6 +752,7 @@ function verifyCard(){
         ${okP&&el?`<button class="bigbtn" id="vAward">Assegna ${LBL[op]} a ${esc(name)}</button>`:''}`;
       const a=out.querySelector('#vAward');if(a)a.onclick=()=>{closeSheet();award(op,[{id,n:name,card:c.code}])}}})}
 $('#hVerify').onclick=verifyCard;
+$('#qrBtn').onclick=()=>{H.qrOpen=true;renderDock()};$('#qrClose').onclick=()=>{H.qrOpen=false;renderDock()};
 
 const SET=[
  ['Gioco',[
@@ -828,7 +851,7 @@ function renderPlay(){if(!P.on)return;
   const pc=$('#pPrize');pc.hidden=!op;if(op)pc.textContent='In palio: '+LBL[op];
   const d=hostDrawn(),last=d[d.length-1];
   if(h){const [dl,it]=last?smf(last):['In attesa…','Il conduttore sta per estrarre'];
-    $('#pStrip').innerHTML=`<div class="tok ${P.just===last?'flash':''}">${last||'?'}</div><div><b class="sm">${esc(dl)}</b><br><small>${esc(it)}</small><div class="l5">${d.slice(-6,-1).reverse().map(n=>`<span class="tok">${n}</span>`).join('')}</div></div>`;P.just=0}
+    $('#pStrip').innerHTML=`<div class="tok ${P.just===last?'flash':''}">${last||'?'}</div><div><b class="sm">${esc(dl)}</b><br><small>${esc(it)}</small><div class="last5 mini5">${d.length>1?railHTML(d.slice(0,-1),5,32):''}</div></div>`;P.just=0}
   else $('#pStrip').innerHTML=`<div class="tok">🫘</div><div><b>Gioco libero</b><br><small>Tocca i numeri per mettere i fagioli. Chiama i premi a voce: il conduttore verifica il codice della cartella.</small></div>`;
   let nearMsg='';
   $('#pCards').innerHTML=cards.map(c=>{const s=stat(c.g,E);const n14=op&&LV[op]===15&&s.tot===14&&pEligible(op);if(n14)nearMsg=`Ti manca 1 ${per(op)}!`;
