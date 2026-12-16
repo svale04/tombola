@@ -413,7 +413,7 @@ details.adv summary::before{content:'▸';margin-right:8px;transition:transform 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-const VERSION = "2026.12.15.2115";
+const VERSION = "2026.12.16.1100";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -434,7 +434,7 @@ const one=t=>{try{return [...new Intl.Segmenter('it',{granularity:'grapheme'}).s
 const isEmoji=t=>typeof t==='string'&&t.length<=16&&one(t).length===1&&/\p{Extended_Pictographic}/u.test(t);
 const avOf=k=>EMO.includes(k)||isEmoji(k)?k:EMO[0];
 const av=(k,cls='')=>`<span class="av emo ${cls}">${avOf(k)}</span>`;
-const REACT=['😱','🔥','😂','🙏','🍀','Dai che esce!'];
+const REACT=['😱','🔥','😂','🙏🏻','🍀','Dai che esce!'];
 
 const SMORFIA=`L'Italia|L'Italia
 'A piccerella|La bambina
@@ -529,7 +529,7 @@ Ll'aneme 'o priatorio|Le anime del purgatorio
 const smf=n=>SMORFIA[n-1]||['',''];
 const EGG={47:'spooky',48:'spooky',62:'spooky',90:'scary'};
 /* per ogni numero: emoji che lo disegna + tipo di animazione (grow, bounce, walk, rain, float, spin, shake, fly, fall, flip) */
-const ANI=`🇮🇹 grow|👧 bounce|🐈 walk|🐖 walk|✋ shake|🙈 shake|🏺 bounce|🙏 float|👶 rain|🫘 rain|🐭 walk|💂 walk|😇 float|🥴 shake|🧒 bounce|🍑 bounce|💥 shake|🩸 rain|😂 spin|🎉 rain|💃 bounce|🤪 spin|🤡 bounce|👮 walk|🎄 grow|👩 bounce|🚽 bounce|🍈 bounce|🍆 bounce|⚽ bounce|🏠 grow|🐍 walk|✝️ float|🗿 grow|🐦 fly|🎶 shake|🧘 float|🥊 shake|😵 shake|😴 float|🔪 spin|☕ grow|🪟 grow|⛓️ shake|🍷 shake|💸 rain|💀 float|👻 float|🥩 bounce|🍞 bounce|🌷 grow|🤱 grow|👴 walk|🎩 spin|🎵 rain|🤕 fall|🐪 walk|🎁 shake|🧔 grow|😩 shake|🏹 fly|⚰️ float|👰 float|🤵 walk|😭 rain|👵 walk|🦑 spin|🍲 grow|🙃 flip|🏢 grow|💩 bounce|🤩 spin|🏥 grow|🦇 fly|🎭 bounce|⛲ grow|🦵 bounce|😍 float|🦹 walk|👄 bounce|💐 rain|🍝 grow|⛈️ rain|⛪ grow|🔥 float|🏪 grow|🐜 rain|🧀 bounce|👵 walk|😱 shake`.split('|').map(x=>{const i=x.lastIndexOf(' ');return[x.slice(0,i),x.slice(i+1)]});
+const ANI=`🇮🇹 grow|👧🏻 bounce|🐈 walk|🐖 walk|✋🏻 shake|🙈 shake|🏺 bounce|🙏🏻 float|👶🏻 rain|🫘 rain|🐭 walk|💂🏻 walk|😇 float|🥴 shake|🧒🏻 bounce|🍑 bounce|💥 shake|🩸 rain|😂 spin|🎉 rain|💃🏻 bounce|🤪 spin|🤡 bounce|👮🏻 walk|🎄 grow|👩🏻 bounce|🚽 bounce|🍈 bounce|🍆 bounce|⚽ bounce|🏠 grow|🐍 walk|✝️ float|🗿 grow|🐦 fly|🎶 shake|🧘🏻 float|🥊 shake|😵 shake|😴 float|🔪 spin|☕ grow|🪟 grow|⛓️ shake|🍷 shake|💸 rain|💀 float|👻 float|🥩 bounce|🍞 bounce|🌷 grow|🤱🏻 grow|👴🏻 walk|🎩 spin|🎵 rain|🤕 fall|🐪 walk|🎁 shake|🧔🏻 grow|😩 shake|🏹 fly|⚰️ float|👰🏻 float|🤵🏻 walk|😭 rain|👵🏻 walk|🦑 spin|🍲 grow|🙃 flip|🏢 grow|💩 bounce|🤩 spin|🏥 grow|🦇 fly|🎭 bounce|⛲ grow|🦵🏻 bounce|😍 float|🦹🏻 walk|👄 bounce|💐 rain|🍝 grow|⛈️ rain|⛪ grow|🔥 float|🏪 grow|🐜 rain|🧀 bounce|👵🏻 walk|😱 shake`.split('|').map(x=>{const i=x.lastIndexOf(' ');return[x.slice(0,i),x.slice(i+1)]});
 const ani=n=>ANI[n-1]||['🎲','bounce'];
 const RAINY={25:'❄️',65:'💧',83:'💧',20:'🎊'};
 /* particelle che attraversano lo schermo (pioggia, camminata, volo) */
