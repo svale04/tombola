@@ -107,6 +107,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .qr{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
 .qrbox{width:132px;height:132px;background:#fff;padding:7px;border-radius:14px;border:3px solid #141414;display:grid;place-items:center;transform:rotate(-2deg)}
 .qrbox img,.qrbox canvas{width:100%!important;height:100%!important}
+.qrbox svg{width:100%!important;height:auto!important}
 .qrbox.no{background:transparent;border:2.5px dashed var(--k);color:var(--mute);font-size:.8rem;text-align:center;padding:10px;transform:none}
 .code{font:900 clamp(1.5rem,2.6vw,2.3rem)/1 var(--disp);letter-spacing:.08em;color:var(--red)}
 .plist{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:300px;overflow:auto}
@@ -539,8 +540,7 @@ body[data-skin=natale]{-webkit-font-smoothing:antialiased;font-family:var(--sans
 [data-skin=natale] .autobar i{background:repeating-linear-gradient(-45deg,#c8283b 0 8px,#f6f1e7 8px 16px)}
 [data-skin=natale] .qrbtn{border-radius:999px}
 [data-skin=natale] .side-l .qrcard{background:rgba(255,255,255,.06);border:1px solid var(--hair);box-shadow:none;border-radius:24px}
-[data-skin=natale] .qrbox{border:0;border-radius:18px;box-shadow:0 14px 26px -14px rgba(0,0,0,.7);position:relative}
-[data-skin=natale] .qrcard.big .qrbox::after{content:"🎀";position:absolute;right:-14px;top:-18px;font-size:42px;transform:rotate(18deg);filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+[data-skin=natale] .qrbox{border:0;border-radius:18px;box-shadow:0 14px 26px -14px rgba(0,0,0,.7);position:relative;transform:none!important}
 [data-skin=natale] .qrbox.no{background:rgba(255,255,255,.06);border:1.5px dashed var(--hair);color:var(--mute)}
 [data-skin=natale] .qrtxt b{font:900 1.05rem var(--disp);font-stretch:125%;text-transform:uppercase}
 [data-skin=natale] .qrcount{color:#7be3b4;filter:none}
@@ -769,7 +769,7 @@ html.lite [data-skin=natale] .cutout{filter:none}
 <script>window.QRCode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
 <script>
 {
-const VERSION = "2026.12.20.1825";
+const VERSION = "2026.12.20.1828";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1110,7 +1110,12 @@ function newRoom(){const old=H.room;H.room=null;if(old)old.presence({r:'x'}).cat
 function hostNet(s){const n=$('#hNet');n.className='net '+s;n.querySelector('span').textContent=s==='on'?'Telefoni collegati':s==='wait'?'Collegamento…':'Solo questo schermo'}
 function renderQR(){const box=$('#hQr');box.innerHTML='';const link=(H.rules.link||'').trim();$('#qrCard').dataset.room=H.code;
   if(!/^https:\/\//.test(link)||!window.QRCode){box.className='qrbox no';box.textContent='Aggiungi il link in Impostazioni';return}
-  box.className='qrbox';try{new QRCode(box,{text:link.split('#')[0]+'#gioca-'+H.code,width:220,height:220,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){box.className='qrbox no';box.textContent='QR non disponibile'}}
+  const url=link.split('#')[0]+'#gioca-'+H.code;box.className='qrbox';
+  /* il QR viene disegnato come SVG semplice: lo mostrano anche i browser vecchi delle TV */
+  try{const tmp=document.createElement('div'),q=new QRCode(tmp,{text:url,width:64,height:64,correctLevel:QRCode.CorrectLevel.M}),m=q._oQRCode,n=m.getModuleCount();let d='';
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m.isDark(r,c))d+='M'+(c+4)+' '+(r+4)+'h1v1h-1z';
+    box.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+8)+' '+(n+8)+'" width="220" height="220" shape-rendering="crispEdges" style="display:block;width:100%;height:auto;background:#fff"><path fill="#111" d="'+d+'"/></svg>'}
+  catch(e){try{box.innerHTML='';new QRCode(box,{text:url,width:220,height:220,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e2){box.className='qrbox no';box.textContent='Apri sul telefono: '+url}}}
 function buildBoard(){let h='';for(let b=0;b<6;b++){const rb=Math.floor(b/2),cb=b%2;h+='<div class="blk">';for(let r=0;r<3;r++)for(let c=0;c<5;c++){const n=(rb*3+r)*10+cb*5+c+1;h+=`<div class="cell" id="n${n}" data-c="${n%3}">${n}</div>`}h+='</div>'}$('#hBoard').innerHTML=h}
 function railHTML(list,max,size){const r=list.slice(-max).reverse();if(!r.length)return '<span class="none">ancora nessuno</span>';
   return r.map((n,i)=>`<span class="tok" style="--s:${Math.round(size*Math.pow(.92,i))}px;--o:${(1-i*.1).toFixed(2)};--z:${max-i}">${n}</span>`).join('')}
