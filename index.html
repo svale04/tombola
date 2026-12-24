@@ -787,7 +787,7 @@ html.lite .pt{display:none}
 <script>window.QRCode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
 <script>
 {
-const VERSION = "2026.12.20.1852";
+const VERSION = "2026.12.24.1947";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1095,8 +1095,8 @@ async function joinRoom(code,onPeers,onNet,name){
 }
 
 /* ================= TABELLONE ================= */
-const DEF={fx:true,items:false,human:false,mode:'auto',one:false,max:0,freeT:true,tombolino:false,tie:'split',pen:true,sec:8,voice:true,vsm:true,rate:1,quota:0,extra:0,pct:{ambo:10,terno:15,quaterna:20,cinquina:25,tombola:30,tombolino:0},link:ART_URL};
-const H={on:false,code:'',ep:1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,lastGufo:{},cs:{},jl:{},items:{},mirror:{},turn:null,spin:0,mp:null,lastUse:{},lastShake:{},rules:{...DEF,...LS.get('rules',{})},players:new Map(),lastClaim:{},lastReact:{},tally:LS.get('tally',{}),games:LS.get('games',0),room:null,auto:false,t:0,busy:false,pubT:0};
+const DEF={fx:true,items:false,human:true,mode:'auto',one:false,max:0,freeT:true,tombolino:false,tie:'split',pen:true,sec:8,voice:true,vsm:true,rate:1,quota:0,extra:0,pct:{ambo:10,terno:15,quaterna:20,cinquina:25,tombola:30,tombolino:0},link:ART_URL};
+const H={on:false,code:'',ep:1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,lastGufo:{},cs:{},jl:{},items:{},mirror:{},turn:null,spin:0,mp:null,lastUse:{},lastShake:{},rules:(()=>{const r={...DEF,...LS.get('rules',{})};if(!LS.get('hu26',false)){r.human=true;LS.set('hu26',true)}return r})(),players:new Map(),lastClaim:{},lastReact:{},tally:LS.get('tally',{}),games:LS.get('games',0),room:null,auto:false,t:0,busy:false,pubT:0};
 H.rules.pct={...DEF.pct,...(H.rules.pct||{})};if(!H.rules.link)H.rules.link=ART_URL;
 if(!window.claude&&/^https:/.test(location.href))H.rules.link=location.href.split('#')[0];
 const prizes=()=>['ambo','terno','quaterna','cinquina','tombola'].concat(H.rules.tombolino?['tombolino']:[]);
@@ -1359,7 +1359,7 @@ function settings(){openSheet(`<h3>Impostazioni</h3><div class="quick"><button c
 $('#hSet').onclick=settings;
 
 /* ================= GIOCATORE ================= */
-const P={on:false,id:LS.get('pid',null),n:LS.get('pname',''),e:avOf(LS.get('pemo',EMO[0])),k:LS.get('pk',2),seed:LS.get('pseed',null),code:'',room:null,h:null,dLen:0,ep:-1,marks:new Set(),manual:LS.get('pmanual',true),help:LS.get('phelp',true),seenW:null,lastF:0,just:0};
+const P={on:false,id:LS.get('pid',null),n:LS.get('pname',''),e:avOf(LS.get('pemo',EMO[0])),k:LS.get('pk',2),seed:LS.get('pseed',null),code:'',room:null,h:null,dLen:0,ep:-1,marks:new Set(),manual:LS.get('pmanual',true),help:LS.get('phint',false),seenW:null,lastF:0,just:0};
 if(!P.id||!/^[A-Z2-9]{6}$/.test(P.id)){P.id=rid(6);LS.set('pid',P.id)}
 if(!P.seed||!/^[A-Z2-9]{5}$/.test(P.seed)){P.seed=rid(5);LS.set('pseed',P.seed)}
 function startPlayer(code){show('play');$('#pJoin').hidden=false;$('#pGame').hidden=true;$('#pBar').hidden=true;
@@ -1479,7 +1479,7 @@ $('#pOpts').onclick=()=>openSheet(`<h3>Opzioni</h3>
   <div class="quick">${P.manual&&P.marks.size?'<button class="btn" id="oClear">Togli i fagioli</button>':''}<button class="btn" id="oHow">Come si gioca</button><button class="btn" data-go="" id="oExit">Esci dal gioco</button></div>
   <div class="acts"><button class="btn pri" id="oOk">Fatto</button></div>`,sh=>{
   const oc=sh.querySelector('#oClear');if(oc)oc.onclick=()=>{closeSheet();clearMarks()};sh.querySelector('#oExit').addEventListener('click',closeSheet);
-  sh.onchange=e=>{const t=e.target;if(t.id==='oMan'){P.manual=t.checked;LS.set('pmanual',P.manual)}if(t.id==='oHelp'){P.help=t.checked;LS.set('phelp',P.help)}if(t.id==='oSnd'){S.sound=t.checked;LS.set('sound',S.sound)}if(t.id==='oVib'){S.vib=t.checked;LS.set('vib',S.vib)}if(t.id==='oHc'){S.hc=t.checked;LS.set('hc',S.hc);applySkin(document.body.dataset.skin)}renderPlay()};
+  sh.onchange=e=>{const t=e.target;if(t.id==='oMan'){P.manual=t.checked;LS.set('pmanual',P.manual)}if(t.id==='oHelp'){P.help=t.checked;LS.set('phint',P.help)}if(t.id==='oSnd'){S.sound=t.checked;LS.set('sound',S.sound)}if(t.id==='oVib'){S.vib=t.checked;LS.set('vib',S.vib)}if(t.id==='oHc'){S.hc=t.checked;LS.set('hc',S.hc);applySkin(document.body.dataset.skin)}renderPlay()};
   sh.querySelector('#oZ').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;S.z=+b.dataset.v;LS.set('z',S.z);applySkin(document.body.dataset.skin);sh.querySelectorAll('#oZ button').forEach(x=>x.classList.toggle('on',x===b))};
   sh.querySelector('#oOk').onclick=closeSheet;sh.querySelector('#oHow').onclick=howTo});
 
