@@ -148,7 +148,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .card header span:first-child{background:var(--cardc,var(--c3));color:#141414;border:2px solid #141414;border-radius:8px;padding:1px 8px}
 .card.near14{box-shadow:6px 6px 0 var(--c5);border-color:var(--c5);animation:pulse 1s infinite}
 .crow{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;padding:2px;border-radius:12px}
-.crow.near{background:color-mix(in srgb,var(--c5) 45%,transparent)}
+.crow.near{background:none}
 .c{aspect-ratio:1/1.08;display:grid;place-items:center;border-radius:10px;background:var(--paper2);font:700 clamp(16px,4.8vw,24px)/1 var(--sans);position:relative;color:var(--ink);border:2px solid color-mix(in srgb,var(--k) 18%,transparent)}
 .c.e{background:transparent;border-style:dashed;border-color:color-mix(in srgb,var(--k) 14%,transparent)}
 .c.m{color:var(--ink)}
@@ -599,7 +599,7 @@ body[data-skin=natale]{-webkit-font-smoothing:antialiased;font-family:var(--sans
 [data-skin=natale] .c.hint{animation:blinkx .9s infinite}@keyframes blinkx{50%{background:#f2d896}}
 [data-skin=natale] .c.just{box-shadow:0 0 0 3px #e6c27a}
 [data-skin=natale] .card.near14{box-shadow:0 0 0 3px #e6c27a,0 0 30px rgba(242,216,150,.5),var(--sh)}
-[data-skin=natale] .crow.near{background:rgba(230,194,122,.35)}
+
 [data-skin=natale] .pbar{background:linear-gradient(transparent,#4a0714 35%)}
 [data-skin=natale] .reacts button{background:rgba(255,255,255,.1);color:var(--on);border:1px solid var(--hair);box-shadow:none;border-radius:999px}
 [data-skin=natale] .turnbox{background:var(--goldg);color:var(--choc);border:0}[data-skin=natale] .turnbox small{color:#5a3d12}
@@ -787,7 +787,7 @@ html.lite .pt{display:none}
 <script>window.QRCode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
 <script>
 {
-const VERSION = "2026.12.25.1742";
+const VERSION = "2026.12.25.1757";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -994,7 +994,7 @@ function voiceScore(v){let n=0;if(/natural|neural|online/i.test(v.name))n+=6;if(
 function pickVoice(){const vs=itVoices(),want=(typeof H!=='undefined'&&H.rules&&H.rules.vname)||'';return vs.find(v=>v.name===want)||vs.sort((a,b)=>voiceScore(b)-voiceScore(a))[0]||null}
 try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 /* voce registrata (ElevenLabs, voce Grady): numero + smorfia. Funziona anche sulle TV senza voce italiana */
-const VOX_BASE='https://d8j0ntlcm91z4.cloudfront.net/user_38T67v85UzdCrnaoOkV4jfqXosi/hf_',VOX=["20261224_184909_c0219d93-9777-47db-9cbb-4ddccb56e0b9","20261224_184909_5da1ab93-e3e7-4141-95fd-e450f95a11e4","20261224_184909_c850a768-7a26-43c0-ba61-a0f9478d1c9c","20261224_184909_c927ab2a-b660-4e7d-8ce3-e6c07b5aee8f","20261224_184909_4b285df3-1cfa-46fa-a3b2-1201b48ae6f6","20261224_185001_7c13385d-85a3-4ba5-a3f8-1565e8d2696a","20261224_184909_d4b56e05-aa62-40ec-831c-f291929517fe","20261224_184909_24709478-0d84-4de5-8668-96939dc1a9ee","20261224_185000_2086adf2-e4bc-4102-b311-16834f945bbd","20261224_184909_12761c61-5f32-4539-9481-e9bbdb9d69f5","20261224_184909_e1e875d4-9370-4f83-930b-65868628181d","20261224_184909_01f5fe58-0620-4cba-b51b-66837c6a70de","20261224_184912_6eff077e-316c-4a46-aa52-1be9fc4c9656","20261224_185001_ff90c13d-bac8-401d-8f43-6aa53a7396f5","20261224_184912_f855a571-32e4-40be-80a7-964305e58d4a","20261224_184912_42c6606f-47f2-4eba-9deb-9274478f0ccc","20261224_184912_36b05fa9-690f-42ae-bca5-a241e71cf31f","20261224_185001_15eb61f8-b042-48e9-8b6c-8e774d808364","20261224_184912_498477b4-2611-4fc3-b303-57526683bf1d","20261224_184912_c7576303-cc3d-4cc4-a65b-2adbd3383495","20261224_184912_6c3e2637-14ab-4a86-9773-5667034a5b7e","20261224_185000_3c135994-c0eb-40ab-b9d6-8f6f0fc3f683","20261224_184912_b10a89fd-7a26-417d-9b2d-bba13fc8040b","20261224_184912_3aede8bd-a879-4d44-9bff-0a5092496403","20261224_184916_8d647006-acdf-459c-a6fa-4130abf16523","20261224_184917_606c9e28-a27e-445d-8b3d-a041df952365","20261224_184917_110ce50e-5024-4dfe-9a74-65d3af5705ef","20261224_184916_f7a45ca0-8a02-4dcf-83e0-5da0743a79c0","20261224_184917_6325169a-b765-43a2-ab52-639fb676f64a","20261224_184917_28aeb0ac-3323-4f82-b3df-2b326552f8db","20261224_184916_8ae18c4b-b3f0-4684-b3d5-213d5590d787","20261224_185000_f454ff3d-6bbe-4da7-9a24-3ac610ba74ca","20261224_184916_c2ca7fef-f257-40ec-bfae-7a695f597c99","20261224_185015_b44c13b1-cc59-46d8-ba54-e05cab696353","20261224_184916_c35811bd-be6c-4a01-9c6d-41dac7b70249","20261224_185015_2cb02367-f1c9-4f1f-aeaf-2788eb20c63c","20261224_184919_85c572bf-12d4-409b-a4d7-6e84a301d333","20261224_184919_59e7dca0-33e8-4745-a146-e05df0f23273","20261224_184919_7846c086-2b89-49b4-8dbe-287b7bba48ba","20261224_184919_75b342ea-9f1f-4166-8344-ece95aa866d0","20261224_184919_2d9d69ef-b793-4c3c-b213-f70b6060b8e4","20261224_184919_aa23887d-6542-4718-9249-5ba160648ecc","20261224_184919_296ca868-8a0d-41a2-b13d-8be9cfbf2155","20261224_184919_84b32db0-1da7-41f4-ac0f-6cf326a3006b","20261224_184919_d4926fc6-2c69-49cc-bd0f-ed2a3203aa6b","20261224_184919_959a2f2a-ba30-48a9-ab47-506eee8e6a1c","20261224_185015_7bddea26-ddb3-4c0d-8175-9ad16bc1408f","20261224_184920_5257de0c-ec9e-40a6-8ac1-9f99c7754389","20261224_184923_89b55709-9f39-4059-9f30-146a9296ac9b","20261224_184923_0f74e1a0-cd7d-444b-9ac5-9a2fb65242fd","20261224_184923_669ed08b-b818-417a-b99c-47d9c5d26bdf","20261224_185015_bae31a61-caa5-4773-b2c0-65ee1923adc0","20261224_184922_6c9a7977-9e8d-4338-973b-e18d11b6f958","20261224_184923_452f481a-ef4f-48a4-86fe-e4748973b9ac","20261224_184923_3d6c4dde-bd14-4f49-a3c5-82787bf79785","20261224_184923_9d878a9f-d23b-4866-95cb-ac6013a797e5","20261224_184924_25c4fc6b-d538-4f1e-8d87-bbad239a9742","20261224_184923_39e5f813-6160-4875-bab0-594b6de7134f","20261224_184923_6f4023e5-ba3a-40c3-b9a7-74bb5529cee7","20261224_184923_338ca184-63ea-49e9-acc5-9c8687d3f2d2","20261224_184926_8caa48fd-a5c7-41d3-9649-108e7dafdf4e","20261224_184926_bc73bcfe-a799-45f3-a1dd-3ec5e9f6f19d","20261224_184926_fd2d01c9-2d83-4919-ba35-62594c1803bd","20261224_184929_bbca3429-1a0d-4024-ad1b-e27b443ff60d","20261224_184926_f6f9009e-1b5c-4404-b55e-555b735bb815","20261224_184927_8dbb776e-36ca-4743-b413-5127e341dea4","20261224_184929_b5a91884-5515-4c0f-8877-e3b4763be82a","20261224_184926_69927e53-7fb7-4cc6-ad58-00ed88a7aef0","20261224_184926_eb15edf1-7dca-4a96-9309-2f99808861fe","20261224_184927_4c9f9e41-bf5b-451c-a6da-e8776a455725","20261224_184926_d173b951-e629-4769-9d53-c919d9fc7def","20261224_184926_6d733edc-207b-4af4-a23b-8cf3bbb45326","20261224_184932_9641387d-c057-428c-b8db-3b8b02dccb94","20261224_184931_4063d58b-1a55-411f-bd8c-32c337a0d507","20261224_184931_5c14c28e-bef1-4566-946e-64eaa06511af","20261224_184932_106bafb6-2cfc-49d6-b798-c82f31ced229","20261224_184931_cb2dd144-fd47-4701-b381-cbba2c646e4b","20261224_185015_912a1c32-a6fc-4896-8d8f-c70153eb2e7c","20261224_184931_5db97a40-5736-4227-bf8d-31c2ffd1ca4d","20261224_185015_c206a44f-1be7-453b-b304-bab8a1d71d9b","20261224_184931_5e27ef2c-4d8a-4608-bb7e-8f6cfdafa987","20261224_184931_c72ab0aa-8470-49ff-a318-01aa01fdf32c","20261224_184932_959e57fa-2cbe-4caa-9d69-f55d9777b844","20261224_184931_7e32c8f5-9195-4c3e-9b94-4bf0142c3788","20261224_184935_11b8a147-4755-4738-971b-ddba4bf34e8a","20261224_184934_374edc87-fec9-489f-8de0-5efb26ee5ff6","20261224_184935_73c2f4f7-a1d3-42de-a49b-20475bc77b4d","20261224_184934_a2b29b6f-e7f1-4feb-94cd-d514c9075558","20261224_184940_f29f953e-6701-43b9-9276-4ec8346f994f","20261224_184936_a9845495-c7b6-4f54-8eb4-ae2b519e7661"];
+const VOX_BASE='https://d8j0ntlcm91z4.cloudfront.net/user_38T67v85UzdCrnaoOkV4jfqXosi/hf_',VOX=["20261224_184909_c0219d93-9777-47db-9cbb-4ddccb56e0b9","20261224_184909_5da1ab93-e3e7-4141-95fd-e450f95a11e4","20261224_184909_c850a768-7a26-43c0-ba61-a0f9478d1c9c","20261224_184909_c927ab2a-b660-4e7d-8ce3-e6c07b5aee8f","20261224_184909_4b285df3-1cfa-46fa-a3b2-1201b48ae6f6","20261224_185001_7c13385d-85a3-4ba5-a3f8-1565e8d2696a","20261224_184909_d4b56e05-aa62-40ec-831c-f291929517fe","20261224_184909_24709478-0d84-4de5-8668-96939dc1a9ee","20261224_185000_2086adf2-e4bc-4102-b311-16834f945bbd","20261224_184909_12761c61-5f32-4539-9481-e9bbdb9d69f5","20261225_165702_b7b71f89-6ab3-4b70-a3c2-147f9ee2787b","20261225_165702_c1448fc8-2905-4b64-84f3-337fa7e60bc7","20261225_165703_a018b0e0-79cb-4177-8029-e53fbaab8439","20261225_165703_d593c4c7-5c96-43c4-bf84-658a7228043e","20261225_165702_f5d354bd-5d40-494e-957a-cdcf0fa821c3","20261225_165702_f5c4609c-7da5-4559-84e4-cf83f90eb3a3","20261225_165714_30a0f467-d33c-4eab-b7dc-803477fe22cf","20261225_165714_f0563e1b-fa3b-4188-b3ab-47196d9ab818","20261225_165715_38bae266-3f6e-4e69-ac5b-6434987300fc","20261224_184912_c7576303-cc3d-4cc4-a65b-2adbd3383495","20261224_184912_6c3e2637-14ab-4a86-9773-5667034a5b7e","20261224_185000_3c135994-c0eb-40ab-b9d6-8f6f0fc3f683","20261224_184912_b10a89fd-7a26-417d-9b2d-bba13fc8040b","20261224_184912_3aede8bd-a879-4d44-9bff-0a5092496403","20261224_184916_8d647006-acdf-459c-a6fa-4130abf16523","20261224_184917_606c9e28-a27e-445d-8b3d-a041df952365","20261224_184917_110ce50e-5024-4dfe-9a74-65d3af5705ef","20261224_184916_f7a45ca0-8a02-4dcf-83e0-5da0743a79c0","20261224_184917_6325169a-b765-43a2-ab52-639fb676f64a","20261224_184917_28aeb0ac-3323-4f82-b3df-2b326552f8db","20261224_184916_8ae18c4b-b3f0-4684-b3d5-213d5590d787","20261224_185000_f454ff3d-6bbe-4da7-9a24-3ac610ba74ca","20261224_184916_c2ca7fef-f257-40ec-bfae-7a695f597c99","20261224_185015_b44c13b1-cc59-46d8-ba54-e05cab696353","20261224_184916_c35811bd-be6c-4a01-9c6d-41dac7b70249","20261224_185015_2cb02367-f1c9-4f1f-aeaf-2788eb20c63c","20261224_184919_85c572bf-12d4-409b-a4d7-6e84a301d333","20261224_184919_59e7dca0-33e8-4745-a146-e05df0f23273","20261224_184919_7846c086-2b89-49b4-8dbe-287b7bba48ba","20261224_184919_75b342ea-9f1f-4166-8344-ece95aa866d0","20261224_184919_2d9d69ef-b793-4c3c-b213-f70b6060b8e4","20261224_184919_aa23887d-6542-4718-9249-5ba160648ecc","20261224_184919_296ca868-8a0d-41a2-b13d-8be9cfbf2155","20261224_184919_84b32db0-1da7-41f4-ac0f-6cf326a3006b","20261224_184919_d4926fc6-2c69-49cc-bd0f-ed2a3203aa6b","20261224_184919_959a2f2a-ba30-48a9-ab47-506eee8e6a1c","20261224_185015_7bddea26-ddb3-4c0d-8175-9ad16bc1408f","20261224_184920_5257de0c-ec9e-40a6-8ac1-9f99c7754389","20261224_184923_89b55709-9f39-4059-9f30-146a9296ac9b","20261224_184923_0f74e1a0-cd7d-444b-9ac5-9a2fb65242fd","20261224_184923_669ed08b-b818-417a-b99c-47d9c5d26bdf","20261224_185015_bae31a61-caa5-4773-b2c0-65ee1923adc0","20261224_184922_6c9a7977-9e8d-4338-973b-e18d11b6f958","20261224_184923_452f481a-ef4f-48a4-86fe-e4748973b9ac","20261224_184923_3d6c4dde-bd14-4f49-a3c5-82787bf79785","20261224_184923_9d878a9f-d23b-4866-95cb-ac6013a797e5","20261224_184924_25c4fc6b-d538-4f1e-8d87-bbad239a9742","20261224_184923_39e5f813-6160-4875-bab0-594b6de7134f","20261224_184923_6f4023e5-ba3a-40c3-b9a7-74bb5529cee7","20261224_184923_338ca184-63ea-49e9-acc5-9c8687d3f2d2","20261224_184926_8caa48fd-a5c7-41d3-9649-108e7dafdf4e","20261224_184926_bc73bcfe-a799-45f3-a1dd-3ec5e9f6f19d","20261224_184926_fd2d01c9-2d83-4919-ba35-62594c1803bd","20261224_184929_bbca3429-1a0d-4024-ad1b-e27b443ff60d","20261224_184926_f6f9009e-1b5c-4404-b55e-555b735bb815","20261224_184927_8dbb776e-36ca-4743-b413-5127e341dea4","20261224_184929_b5a91884-5515-4c0f-8877-e3b4763be82a","20261224_184926_69927e53-7fb7-4cc6-ad58-00ed88a7aef0","20261224_184926_eb15edf1-7dca-4a96-9309-2f99808861fe","20261224_184927_4c9f9e41-bf5b-451c-a6da-e8776a455725","20261224_184926_d173b951-e629-4769-9d53-c919d9fc7def","20261224_184926_6d733edc-207b-4af4-a23b-8cf3bbb45326","20261224_184932_9641387d-c057-428c-b8db-3b8b02dccb94","20261224_184931_4063d58b-1a55-411f-bd8c-32c337a0d507","20261224_184931_5c14c28e-bef1-4566-946e-64eaa06511af","20261224_184932_106bafb6-2cfc-49d6-b798-c82f31ced229","20261224_184931_cb2dd144-fd47-4701-b381-cbba2c646e4b","20261224_185015_912a1c32-a6fc-4896-8d8f-c70153eb2e7c","20261224_184931_5db97a40-5736-4227-bf8d-31c2ffd1ca4d","20261224_185015_c206a44f-1be7-453b-b304-bab8a1d71d9b","20261224_184931_5e27ef2c-4d8a-4608-bb7e-8f6cfdafa987","20261224_184931_c72ab0aa-8470-49ff-a318-01aa01fdf32c","20261224_184932_959e57fa-2cbe-4caa-9d69-f55d9777b844","20261224_184931_7e32c8f5-9195-4c3e-9b94-4bf0142c3788","20261224_184935_11b8a147-4755-4738-971b-ddba4bf34e8a","20261224_184934_374edc87-fec9-489f-8de0-5efb26ee5ff6","20261224_184935_73c2f4f7-a1d3-42de-a49b-20475bc77b4d","20261224_184934_a2b29b6f-e7f1-4feb-94cd-d514c9075558","20261224_184940_f29f953e-6701-43b9-9276-4ec8346f994f","20261224_184936_a9845495-c7b6-4f54-8eb4-ae2b519e7661"];
 const voxCache={};function voxEl(n){if(!voxCache[n]){const a=new Audio();a.preload='auto';a.src=VOX_BASE+VOX[n-1]+'.mp3';voxCache[n]=a}return voxCache[n]}
 function voxPreload(){let i=1;const next=()=>{if(i>90)return;voxEl(i++);setTimeout(next,250)};next()}
 function sayNum(n,fallback){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
@@ -1107,8 +1107,8 @@ async function joinRoom(code,onPeers,onNet,name){
 }
 
 /* ================= TABELLONE ================= */
-const DEF={fx:true,items:false,human:true,mode:'auto',one:false,max:0,freeT:true,tombolino:false,tie:'split',pen:true,sec:8,voice:true,vsm:true,rate:1,quota:0,extra:0,pct:{ambo:10,terno:15,quaterna:20,cinquina:25,tombola:30,tombolino:0},link:ART_URL};
-const H={on:false,code:'',ep:1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,lastGufo:{},cs:{},jl:{},items:{},mirror:{},turn:null,spin:0,mp:null,lastUse:{},lastShake:{},rules:(()=>{const r={...DEF,...LS.get('rules',{})};if(!LS.get('hu26',false)){r.human=true;LS.set('hu26',true)}return r})(),players:new Map(),lastClaim:{},lastReact:{},tally:LS.get('tally',{}),games:LS.get('games',0),room:null,auto:false,t:0,busy:false,pubT:0};
+const DEF={fx:true,items:false,human:true,mode:'chiamata',one:false,max:0,freeT:true,tombolino:false,tie:'split',pen:true,sec:8,voice:true,vsm:true,rate:1,quota:0,extra:0,pct:{ambo:10,terno:15,quaterna:20,cinquina:25,tombola:30,tombolino:0},link:ART_URL};
+const H={on:false,code:'',ep:1,drawn:[],won:{},pen:{},falses:[],fc:{},gc:{},gv:{},gf:null,shame:null,lastGufo:{},cs:{},jl:{},items:{},mirror:{},turn:null,spin:0,mp:null,lastUse:{},lastShake:{},rules:(()=>{const r={...DEF,...LS.get('rules',{})};if(!LS.get('hu26',false)){r.human=true;LS.set('hu26',true)}if(!LS.get('mode26',false)){r.mode='chiamata';LS.set('mode26',true)}return r})(),players:new Map(),lastClaim:{},lastReact:{},tally:LS.get('tally',{}),games:LS.get('games',0),room:null,auto:false,t:0,busy:false,pubT:0};
 H.rules.pct={...DEF.pct,...(H.rules.pct||{})};if(!H.rules.link)H.rules.link=ART_URL;
 if(!window.claude&&/^https:/.test(location.href))H.rules.link=location.href.split('#')[0];
 const prizes=()=>['ambo','terno','quaterna','cinquina','tombola'].concat(H.rules.tombolino?['tombolino']:[]);
@@ -1123,6 +1123,8 @@ function eligible(id,key){const R=H.rules;if((H.won[key]||[]).some(w=>w.id===id)
   let n=0;for(const k in H.won)for(const w of H.won[k])if(w.id===id&&!(R.freeT&&big(k)))n++;return n<lim}
 /* numeri validi per un giocatore: estratti + eventuali jolly */
 const pD=id=>new Set([...H.drawn,...(H.jl[id]||[])]);
+/* numeri che contano per i premi: con il segno a mano solo quelli segnati (e usciti) */
+const pM=id=>{const D=pD(id),p=H.players.get(id);if(!p||!p.mk)return D;const o=new Set();for(const n of p.mk)if(D.has(n))o.add(n);for(const n of (H.jl[id]||[]))o.add(n);return o};
 function codesOf(p){return H.cs[p.id]||cardsOf(p.seed,p.k).map(c=>c.code)}
 function setCards(p){p.cards=codesOf(p).map(cardFromCode).filter(Boolean)}
 const exclFor=key=>key==='tombolino'?(H.won.tombola||[]).map(w=>w.card):[];
@@ -1174,10 +1176,10 @@ function liveTally(){const t=JSON.parse(JSON.stringify(H.tally));for(const k in 
 function renderTally(){const t=Object.entries(liveTally()).sort((a,b)=>b[1].p-a[1].p||b[1].eur-a[1].eur);
   $('#hTally').innerHTML=t.length?t.map(([n,v],i)=>`<li><span class="em">${i===0?'👑':i+1}</span><span>${esc(n)}<small>${v.p} premi${v.eur?' · '+money(v.eur):''}</small></span><span></span></li>`).join('')+`<li class="empty-note">${H.games} partite concluse</li>`:'<li class="empty-note">Ancora nessun premio stasera.</li>'}
 function suspense(){const op=openPrize();if(!op)return null;let tomb=null,near=[];
-  for(const p of H.players.values()){if(!p.online)continue;const D=pD(p.id);for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))tomb=tomb||p.n;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op)&&!near.includes(p.n))near.push(p.n)}}
+  for(const p of H.players.values()){if(!p.online)continue;const D=pM(p.id);for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))tomb=tomb||p.n;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op)&&!near.includes(p.n))near.push(p.n)}}
   if(tomb)return{big:true,t:`${tomb} è a UN numero dalla tombola!`};if(near.length)return{t:near.length===1?`${near[0]} è a uno ${dal(op)}`:`${near.length} giocatori a uno ${dal(op)}`};return null}
 function nearList(){const op=openPrize();if(!op)return[];const out=[];
-  for(const p of H.players.values()){if(!p.online)continue;const D=pD(p.id);let near=false;for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))near=true;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op))near=true}
+  for(const p of H.players.values()){if(!p.online)continue;const D=pM(p.id);let near=false;for(const c of p.cards){const s=stat(c.g,D);if(s.tot===14&&(eligible(p.id,'tombola')||eligible(p.id,'tombolino')))near=true;if(LV[op]<15&&s.best===LV[op]-1&&eligible(p.id,op))near=true}
     if(near)out.push([p.id,p.n])}return out.slice(0,6)}
 function renderSuspense(){const s=suspense(),el=$('#hSus');el.hidden=!s;if(s)el.textContent=(s.big?'⚠️ ':'')+s.t;$('.lights').classList.toggle('fast',!!(s&&s.big));
   const tp=H.rules.human&&H.turn&&H.players.get(H.turn),te=$('#hTurn');te.hidden=!tp;if(tp)te.textContent=`🧺 Tocca a ${tp.n}: agita il telefono!`}
@@ -1202,7 +1204,7 @@ function shameAwards(){const ps=[...H.players.values()];if(!ps.length){H.shame=n
   overlay(`<div class="cele shamebox"><div class="k">Premi della vergogna</div><div class="shlist">${out.map(x=>`<div class="sh"><span class="she">${x.e}</span><b>${esc(x.t)}</b><span>${esc(x.n)}</span><small>${esc(x.why)}</small></div>`).join('')}</div></div>`,9000);SFX.sad()}
 function autoCheck(){if(H.rules.mode!=='auto')return;
   for(let g=0;g<6;g++){const key=openPrize();if(!key)return;const ex=exclFor(key),list=[];
-    for(const p of H.players.values()){if(!eligible(p.id,key))continue;const card=achieves(p.cards,key,pD(p.id),ex);if(card)list.push({id:p.id,n:p.n,card})}
+    for(const p of H.players.values()){if(!eligible(p.id,key))continue;const card=achieves(p.cards,key,pM(p.id),ex);if(card)list.push({id:p.id,n:p.n,card})}
     if(!list.length)return;award(key,list)}}
 function resolveTies(){if(H.rules.tie!=='spareggio')return;for(const k in H.won){const w=H.won[k];if(w.length>1&&w[0].dc===H.drawn.length){const pick=w[Math.floor(Math.random()*w.length)];H.won[k]=[pick];
   overlay(`<div class="cele"><div class="k">Spareggio</div><div class="who">${LBL[k]} a ${esc(pick.n)}</div><div class="sub">tra ${w.map(x=>esc(x.n)).join(', ')}</div></div>`,3500,'gold');SFX.win()}}}
@@ -1246,9 +1248,9 @@ function useItem(pl,u){const k=H.items[pl.id];if(!k||u.i!==k||!openPrize())retur
     (H.jl[pl.id]=H.jl[pl.id]||[]).push(n);overlay(`<div class="cele"><div class="k">🃏 Jolly!</div><div class="who">${esc(pl.n)} si segna il ${n}</div></div>`,2800)}
   delete H.items[pl.id];SFX.item();autoCheck();renderHost();publish()}
 /* panariello umano: a turno un giocatore estrae agitando il telefono */
-/* ogni 3-6 estrazioni, a sorpresa, un giocatore a caso deve estrarre agitando il telefono (mai con l'estrazione automatica) */
+/* ogni 3-6 estrazioni, a sorpresa, un giocatore a caso deve estrarre agitando il telefono (anche con Auto) */
 function humanTick(){const had=H.turn;H.turn=null;
-  if(!H.rules.human||H.auto||!openPrize()){if(had){renderHost();publish()}return}
+  if(!H.rules.human||!openPrize()){if(had){renderHost();publish()}return}
   if(H.nextHuman==null)H.nextHuman=H.drawn.length+2+Math.floor(Math.random()*3);
   if(H.drawn.length<H.nextHuman){if(had){renderHost();publish()}return}
   const on=[...H.players.values()].filter(p=>p.online&&p.id!==H.lastHuman);const pick=on.length?on[Math.floor(Math.random()*on.length)]:[...H.players.values()].find(p=>p.online);
@@ -1257,10 +1259,12 @@ function humanTick(){const had=H.turn;H.turn=null;
   overlay(`<div class="cele"><div class="k">🧺 Estrae…</div><div class="who whoav">${av(pick.e)}<span>${esc(pick.n)}!</span></div><div class="sub">agita il telefono per tirare fuori il prossimo numero</div></div>`,3600,'gold');
   renderHost();publish()}
 function stopAuto(){H.auto=false;clearTimeout(H.t);$('#hAuto').textContent='▶ Auto';$('#hAutoBar').classList.remove('run')}
-async function autoLoop(){if(!H.auto)return;await draw();await ovQ;if(!H.auto||!openPrize())return stopAuto();
-  const bar=$('#hAutoBar');bar.style.setProperty('--d',H.rules.sec+'s');bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');H.t=setTimeout(autoLoop,H.rules.sec*1000)}
+async function autoLoop(){if(!H.auto)return;await draw();await ovQ;if(!H.auto||!openPrize())return stopAuto();autoNext()}
+/* con Auto acceso, se tocca a qualcuno agitare il telefono si aspetta lui (al massimo 30 s) */
+function autoNext(){clearTimeout(H.t);const bar=$('#hAutoBar');if(H.turn){bar.classList.remove('run');H.t=setTimeout(()=>{if(H.auto&&H.turn){H.turn=null;autoLoop()}},30000);return}
+  bar.style.setProperty('--d',H.rules.sec+'s');bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');H.t=setTimeout(autoLoop,H.rules.sec*1000)}
 $('#hDraw').onclick=()=>{if(H.auto)stopAuto();draw()};
-$('#hAuto').onclick=()=>{if(H.auto)return stopAuto();H.auto=true;if(H.turn){H.turn=null;renderHost();publish()}$('#hAuto').textContent='⏸ Pausa';autoLoop()};
+$('#hAuto').onclick=()=>{if(H.auto)return stopAuto();H.auto=true;$('#hAuto').textContent='⏸ Pausa';if(H.turn)autoNext();else autoLoop()};
 $('#hSay').onclick=()=>{const n=H.drawn[H.drawn.length-1];if(n)sayNum(n,`${n}. ${smf(n)[1]}`)};
 $('#hUndo').onclick=async()=>{if(!H.drawn.length)return;stopAuto();if(!await ask('Annullare l\'ultima estrazione?',`Il ${H.drawn[H.drawn.length-1]} torna nel panariello. Gli eventuali premi vinti con questo numero vengono tolti.`,'Annulla estrazione'))return;
   H.drawn.pop();const dc=H.drawn.length;for(const k in H.won){H.won[k]=H.won[k].filter(w=>w.dc<=dc);if(!H.won[k].length)delete H.won[k]}if(openPrize())H.shame=null;if(!(H.won.tombola||[]).length)H.snap=null;renderHost();publish()};
@@ -1278,14 +1282,14 @@ function hostPeers(ch){
     if(!id||!/^[A-Z2-9]{5}$/.test(seed))continue;seen.add(id);
     let pl=H.players.get(id);const fresh=!pl;
     if(!pl||pl.seed!==seed||pl.k!==k){if(pl&&pl.seed!==seed)delete H.cs[id];pl={...(pl||{}),id,seed,k};setCards(pl);H.players.set(id,pl)}
-    pl.n=String(pr.n||'Giocatore').slice(0,16);pl.e=avOf(pr.e);pl.online=true;
+    pl.n=String(pr.n||'Giocatore').slice(0,16);pl.e=avOf(pr.e);pl.online=true;pl.mk=Array.isArray(pr.mk)?pr.mk.map(Number).filter(n=>n>=1&&n<=90):null;
     const c=pr.c&&typeof pr.c==='object'?pr.c:null,x=pr.x&&typeof pr.x==='object'?pr.x:null,g=pr.g&&typeof pr.g==='object'?pr.g:null,u=pr.u&&typeof pr.u==='object'?pr.u:null,sh=+pr.sh||0;
     if(fresh){H.lastClaim[id]=c?c.t:0;H.lastReact[id]=x?x.t:0;H.lastGufo[id]=g?g.t:0;H.lastUse[id]=u?u.t:0;H.lastShake[id]=sh;toast(`${pl.n} è entrato in gioco`);SFX.pop()}
     else{if(c&&c.t!==H.lastClaim[id]){H.lastClaim[id]=c.t;claim(pl,c.p)}
       if(x&&x.t!==H.lastReact[id]){H.lastReact[id]=x.t;bubble(pl,x.e)}
       if(g&&g.t!==H.lastGufo[id]){H.lastGufo[id]=g.t;gufo(pl,String(g.v))}
       if(u&&u.t!==H.lastUse[id]){H.lastUse[id]=u.t;useItem(pl,u)}
-      if(sh&&sh!==H.lastShake[id]){H.lastShake[id]=sh;if(H.rules.human&&H.turn===id&&!H.busy&&!H.auto)draw()}}
+      if(sh&&sh!==H.lastShake[id]){H.lastShake[id]=sh;if(H.rules.human&&H.turn===id&&!H.busy){if(H.auto){clearTimeout(H.t);draw().then(()=>ovQ).then(()=>{if(!H.auto||!openPrize())return stopAuto();autoNext()})}else draw()}}}
   }
   for(const p of H.players.values())if(!seen.has(p.id))p.online=false;
   renderHost();publish();
@@ -1299,7 +1303,7 @@ function falseCall(pl,key,why){H.falses.push([pl.id,Date.now(),why]);H.falses=H.
   if(why==='false'){H.fc[pl.id]=(H.fc[pl.id]||0)+1;if(H.rules.pen)H.pen[pl.id]=key;SFX.buzz();overlay(`<div class="cele bad"><div class="k">Chiamata falsa!</div><div class="who">${esc(pl.n)}</div><div class="sub">${H.rules.pen?'Salta '+il(key):'Niente '+LBL[key].toLowerCase()+' per ora'}</div></div>`,2800)}
   else toast(why==='late'?`${pl.n}: troppo tardi ${per(key)}`:`${pl.n} non può vincere ${il(key)} (regole della casa)`);
   renderHost();publish()}
-function claim(pl,key){if(!LV[key]||!prizes().includes(key))return;const op=openPrize(),D=pD(pl.id);
+function claim(pl,key){if(!LV[key]||!prizes().includes(key))return;const op=openPrize(),D=pM(pl.id);
   const tieOpen=H.won[key]&&H.won[key].length&&H.won[key][0].dc===H.drawn.length;
   if(key!==op&&!tieOpen)return falseCall(pl,key,H.won[key]&&H.won[key].length?'late':'false');
   if((H.won[key]||[]).some(w=>w.id===pl.id))return;
@@ -1330,7 +1334,7 @@ const SET=[
   ['one','tog','Un premio a testa','Chi vince un premio non può vincerne altri (la tombola resta aperta a tutti)'],
   ['tombolino','tog','Si gioca anche il tombolino'],
   ['items','tog','Imprevisti alla Mario Kart','Chi è indietro riceve ogni tanto un oggetto: 🔄 scambio, 🪞 specchio, 🃏 jolly'],
-  ['human','tog','Panariello umano','Ogni tanto, a sorpresa, un giocatore deve estrarre agitando il telefono (non con l\'estrazione automatica)']]],
+  ['human','tog','Panariello umano','Ogni tanto, a sorpresa, un giocatore deve estrarre agitando il telefono (anche con Auto: si aspetta lui)']]],
  ['Aspetto e suoni',[
   ['hl','seg','Disposizione del tabellone',[['classico','Classico'],['palco','Palco'],['gigante','Tabellone gigante']]],
   ['skin','seg','Tema',[['pop','Pop'],['notte','Notte'],['natale','Natale']]],
@@ -1388,7 +1392,7 @@ $('#pJoin').onsubmit=e=>{e.preventDefault();ac();P.n=$('#pName').value.trim().sl
   if(/^[a-z0-9]{16}$/.test(P.code)){setPNet('wait');if(P.room)P.room.leave().catch(()=>{});P.room=null;P.h=null;
     joinRoom(P.code,playerPeers,setPNet,'p'+P.id.toLowerCase()).then(r=>{P.room=r;if(r)pubMe();else setPNet('off')})}else setPNet('free')};
 function setPNet(s){const el=$('#pNet');el.textContent=s==='on'?(P.h?'🔒 Collegato':'In attesa del tabellone…'):s==='wait'?'Collegamento…':s==='free'?'Gioco libero':'Gioco libero (senza collegamento)'}
-function pubMe(extra){if(!P.room)return;P.room.presence({r:'p',id:P.id,n:P.n,e:P.e,s:P.seed,k:P.k,...(extra||{})}).catch(()=>{})}
+function pubMe(extra){if(!P.room)return;if(extra)P.lastEx=extra;P.room.presence({r:'p',id:P.id,n:P.n,e:P.e,s:P.seed,k:P.k,...(P.manual?{mk:[...P.marks].slice(0,90)}:{}),...(extra||P.lastEx||{})}).catch(()=>{})}
 const myCards=()=>{const cs=P.h&&P.h.cs&&P.h.cs[P.id];return Array.isArray(cs)?cs.map(cardFromCode).filter(Boolean):cardsOf(P.seed,P.k)};
 const myJolly=()=>(P.h&&P.h.jl&&Array.isArray(P.h.jl[P.id])?P.h.jl[P.id].map(Number):[]);
 const marksKey=()=>'marks.'+P.seed+'.'+(P.h?P.h.ep:'free');
@@ -1471,7 +1475,7 @@ function renderPlay(){if(!P.on)return;
 $('#pCards').onclick=e=>{const b=e.target.closest('.c[data-n]');if(!b)return;
   if(P.jollyMode){const n=+b.dataset.n;if(hostDrawn().includes(n)||myJolly().includes(n)){toast('Scegli un numero non ancora uscito');return}P.jollyMode=false;pubMe({u:{i:'jolly',n,t:Date.now()}});toast(`🃏 Jolly sul ${n}!`);renderPlay();return}
   if(P.h&&!P.manual){toast('I numeri si segnano da soli. Per segnarli a mano vai in Opzioni.');return}
-  const n=+b.dataset.n;if(P.marks.has(n))P.marks.delete(n);else{P.marks.add(n);SFX.mark();vibrate(20)}saveMarks();renderPlay()};
+  const n=+b.dataset.n;if(P.marks.has(n))P.marks.delete(n);else{P.marks.add(n);SFX.mark();vibrate(20)}saveMarks();renderPlay();pubMe()};
 $('#pClaim').onclick=()=>{const op=pOpen();if(!op)return;ac();pubMe({c:{p:op,t:Date.now()}});$('#pClaim').disabled=true;$('#pClaim').textContent='Verifica in corso…';setTimeout(renderPlay,2500)};
 $('#pReacts').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;pubMe({x:{e:b.dataset.x,t:Date.now()}});b.animate&&b.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],250)};
 $('#pGufa').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;P.gT=Date.now();pubMe({g:{v:b.dataset.g,t:Date.now()}});SFX.hoot();toast(`Hai gufato ${b.textContent} 🦉`);renderPlay();setTimeout(renderPlay,5100)};
