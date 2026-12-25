@@ -787,7 +787,7 @@ html.lite .pt{display:none}
 <script>window.QRCode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
 <script>
 {
-const VERSION = "2026.12.25.1757";
+const VERSION = "2026.12.25.1804";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1299,7 +1299,7 @@ function gufo(by,vid){let v=H.players.get(vid);if(!v||v.id===by.id||!openPrize()
   H.gc[by.id]=(H.gc[by.id]||0)+1;H.gv[v.id]=(H.gv[v.id]||0)+1;H.gf=[v.id,by.n,Date.now()];SFX.hoot();
   const o=document.createElement('div');o.className='owlpop';o.innerHTML=`<span>🦉</span><b></b>`;o.querySelector('b').textContent=`${by.n} gufa ${v.n}!`;o.style.left=(10+Math.random()*55)+'%';$('#bubbles').append(o);setTimeout(()=>o.remove(),3600);renderHost();publish()}
 function bubble(pl,e){if(!REACT.includes(e))return;const b=document.createElement('div');b.className='bub';b.innerHTML=av(pl.e)+'<span></span>';b.lastElementChild.textContent=`${pl.n}: ${e}`;b.style.left=(8+Math.random()*70)+'%';$('#bubbles').append(b);setTimeout(()=>b.remove(),3300)}
-function falseCall(pl,key,why){H.falses.push([pl.id,Date.now(),why]);H.falses=H.falses.slice(-6);
+function falseCall(pl,key,why){if(why==='false')return;/* niente chiamata falsa: un reclamo sbagliato viene semplicemente ignorato */H.falses.push([pl.id,Date.now(),why]);H.falses=H.falses.slice(-6);
   if(why==='false'){H.fc[pl.id]=(H.fc[pl.id]||0)+1;if(H.rules.pen)H.pen[pl.id]=key;SFX.buzz();overlay(`<div class="cele bad"><div class="k">Chiamata falsa!</div><div class="who">${esc(pl.n)}</div><div class="sub">${H.rules.pen?'Salta '+il(key):'Niente '+LBL[key].toLowerCase()+' per ora'}</div></div>`,2800)}
   else toast(why==='late'?`${pl.n}: troppo tardi ${per(key)}`:`${pl.n} non può vincere ${il(key)} (regole della casa)`);
   renderHost();publish()}
@@ -1344,8 +1344,7 @@ const ADV=[
  ['Regole',[
   ['max','sel','Massimo premi per giocatore',[[0,'Nessun limite'],[1,'1'],[2,'2'],[3,'3'],[4,'4']]],
   ['freeT','tog','La tombola è aperta a tutti','Il limite di premi non vale per tombola e tombolino'],
-  ['tie','seg','Pari merito',[['split','Si divide'],['spareggio','Spareggio a sorte']]],
-  ['pen','tog','Penalità per chiamata falsa','Chi chiama a vuoto salta quel premio']]],
+  ['tie','seg','Pari merito',[['split','Si divide'],['spareggio','Spareggio a sorte']]]]],
  ['Estrazione',[
   ['sec','range','Estrazione automatica ogni',3,20,'s',1],['vsm','tog','La voce dice anche la smorfia'],['rate','range','Velocità della voce',.7,1.4,'×',.1]]],
  ['Soldi',[['quota','num','Quota per cartella (€)'],['extra','num','Cartelle di chi gioca su carta'],['pct','pct']]],
@@ -1464,7 +1463,9 @@ function renderPlay(){if(!P.on)return;
   const myTurn=!!(h&&h.hu&&h.tu&&h.tu[0]===P.id&&op),tb=$('#pTurn');tb.hidden=!myTurn;
   if(myTurn&&!P.turnShown){P.turnShown=true;vibrate([200,100,200]);SFX.item()}if(!myTurn)P.turnShown=false;
   const others=h&&h.hu&&h.tu&&h.tu[0]!==P.id&&op;$('#pTurnOther').hidden=!others;if(others)$('#pTurnOther').textContent=`🧺 Tocca a ${h.tu[1]} estrarre!`;
-  const cl=$('#pClaim'),mode=h&&h.ru&&h.ru.m;cl.hidden=!(h&&mode==='chiamata'&&op);
+  /* il bottone del premio compare solo quando i numeri segnati (e usciti) lo fanno davvero */
+  const J0=myJolly(),EV=new Set([...E].filter(n=>D.has(n)||J0.includes(n)));
+  const cl=$('#pClaim'),mode=h&&h.ru&&h.ru.m;cl.hidden=!(h&&mode==='chiamata'&&op&&pEligible(op)&&achieves(cards,op,EV,[]));
   if(!cl.hidden){const el=pEligible(op);cl.disabled=!el;cl.textContent=el?LBL[op].toUpperCase()+'!':'Le regole della casa ti escludono '+dal(op)}
   $('#pReacts').innerHTML=h?REACT.map(r=>`<button data-x="${esc(r)}">${esc(r)}</button>`).join(''):'';
   const gv=h?h.nr.filter(x=>x[0]!==P.id):[],gb=$('#pGufa');gb.hidden=!gv.length;
