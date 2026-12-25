@@ -787,7 +787,7 @@ html.lite .pt{display:none}
 <script>window.QRCode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
 <script>
 {
-const VERSION = "2026.12.24.1952";
+const VERSION = "2026.12.25.1733";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1043,9 +1043,13 @@ function ambient(first){clearTimeout(ambient.t);ambient.t=setTimeout(ambient,220
   if(first===true||S.lite===true||!H.on||$('#host').hidden||!isXmas()||H.rules.fx===false||$('#ov').classList.contains('show')||!$('#modal').hidden)return;
   const r=Math.random();if(r<.34)sleigh();else if(r<.6)shootingStar();else if(r<.85)peek();else{gust(6000);toast('❄️ Bufera di neve su Svale!')}}
 let ovQ=Promise.resolve();
-function overlay(html,ms,cls=''){ovQ=ovQ.then(()=>new Promise(res=>{const o=$('#ov');let d=false;o.className='ov show '+cls;o.innerHTML=html;const done=()=>{if(d)return;d=true;o.className='ov';o.innerHTML='';o.onclick=null;res()};o.onclick=done;setTimeout(done,ms)}));return ovQ}
-function celebrate(key,names,sub){const ep=LV[key]===15,xm=isXmas();(ep?SFX.tombola:SFX.win)();if(xm){SFX.bells();setTimeout(()=>confetti(ep?420:170),1000)}else confetti(ep?420:170);if(ep){setTimeout(()=>confetti(300),xm?2300:1300);if(xm)setTimeout(()=>sleigh(true),1400)}
-  overlay(`<div class="cele ${ep?'epic':''} ${xm?'gifted':''}">${xm?`<div class="gift ${ep||Math.random()<.5?'':'green'}"><div class="bx"></div><div class="ld"></div><span class="burst"></span>${ep?'<span class="gpop"><img src="svale.webp" alt=""><svg class="santa" viewBox="0 0 112 76"><use href="#santa"/></svg></span>':''}</div>`:''}${ep&&!xm?'<img class="cele-face" src="svale.webp" alt="">':''}<div class="k">${LBL[key]}!</div><div class="who">${names.map(esc).join(' · ')}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}</div>`,ep?7500:4600,'gold')}
+let ovCur=null,ovWait=0;
+function overlay(html,ms,cls='',onShow){ovWait++;ovQ=ovQ.then(()=>new Promise(res=>{ovWait--;const o=$('#ov');let d=false;o.className='ov show '+cls;o.innerHTML=html;const done=()=>{if(d)return;d=true;ovCur=null;o.className='ov';o.innerHTML='';o.onclick=null;res()};ovCur={done,cls};o.onclick=done;setTimeout(done,ms);if(onShow)try{onShow()}catch(e){}}));return ovQ}
+/* un premio non aspetta la fine del numero: lo chiude dopo un attimo */
+function ovHurry(ms){setTimeout(()=>{const c=ovCur;if(c&&!/gold|bad/.test(c.cls))c.done()},ms)}
+function celebrate(key,names,sub,say){const ep=LV[key]===15,xm=isXmas();
+  const fx=()=>{(ep?SFX.tombola:SFX.win)();if(say)speak(say,H.rules.rate);if(xm){SFX.bells();setTimeout(()=>confetti(ep?420:170),xm&&S.lite?0:1000)}else confetti(ep?420:170);if(ep){setTimeout(()=>confetti(300),xm?2300:1300);if(xm)setTimeout(()=>sleigh(true),1400)}};
+  ovHurry(900);overlay(`<div class="cele ${ep?'epic':''} ${xm?'gifted':''}">${xm?`<div class="gift ${ep||Math.random()<.5?'':'green'}"><div class="bx"></div><div class="ld"></div><span class="burst"></span>${ep?'<span class="gpop"><img src="svale.webp" alt=""><svg class="santa" viewBox="0 0 112 76"><use href="#santa"/></svg></span>':''}</div>`:''}${ep&&!xm?'<img class="cele-face" src="svale.webp" alt="">':''}<div class="k">${LBL[key]}!</div><div class="who">${names.map(esc).join(' · ')}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}</div>`,ep?7500:4600,'gold',fx)}
 
 /* ---------- modali ---------- */
 function openSheet(html,bind){$('#sheet').innerHTML=html;$('#modal').hidden=false;bind&&bind($('#sheet'));const f=$('#sheet').querySelector('input,button');f&&f.focus()}
@@ -1183,8 +1187,8 @@ function publish(){clearTimeout(H.pubT);H.pubT=setTimeout(()=>{saveHost();if(!H.
   H.room.presence({r:'h',v:VERSION,ep:H.ep,d:H.drawn,w,pr:prizes(),ru:{m:R.mode,one:!!R.one,max:+R.max,freeT:!!R.freeT,pen:!!R.pen},pn:H.pen,f:H.falses.slice(-4),nr:nearList(),gf:H.gf,sh:H.shame?H.shame.map(x=>[x.t,x.n,x.why,x.e]):null,sk:S.skin,q:+R.quota||0,pot:pot(),cs:H.cs,jl:H.jl,it:H.items,mi:Object.keys(H.mirror),tu:H.turn&&H.players.get(H.turn)?[H.turn,H.players.get(H.turn).n]:null,sp:H.spin,mp:H.mp,fx:R.fx!==false,hu:!!R.human}).catch(()=>{})},120)}
 
 function award(key,list){if(!list.length)return;const dc=H.drawn.length;if(key==='tombola'&&!(H.won.tombola||[]).length)H.snap=snapTops();H.won[key]=(H.won[key]||[]).concat(list.map(x=>({...x,dc})));
-  const m=prizeMoney(key);celebrate(key,list.map(x=>x.n),m?money(m/H.won[key].length)+(H.won[key].length>1?' a testa':''):'');
-  speak(`${LBL[key]} per ${list.map(x=>x.n).join(' e ')}!`,H.rules.rate);renderHost();publish();
+  const m=prizeMoney(key);celebrate(key,list.map(x=>x.n),m?money(m/H.won[key].length)+(H.won[key].length>1?' a testa':''):'',`${LBL[key]} per ${list.map(x=>x.n).join(' e ')}!`);
+  renderHost();publish();
   if(!openPrize()){stopAuto();shameAwards()}}
 function snapTops(){const o={};for(const p of H.players.values()){const D=pD(p.id);o[p.id]=Math.max(0,...p.cards.map(c=>stat(c.g,D).tot))}return o}
 function shameAwards(){const ps=[...H.players.values()];if(!ps.length){H.shame=null;return}
