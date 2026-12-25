@@ -787,7 +787,7 @@ html.lite .pt{display:none}
 <script>window.QRCode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
 <script>
 {
-const VERSION = "2026.12.25.1733";
+const VERSION = "2026.12.25.1742";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1411,7 +1411,7 @@ function applyHost(raw){
   const first=!P.h,newEp=!P.h||P.h.ep!==h.ep;P.h=h;if(typeof raw.v==='string'&&raw.v>VERSION)showUpdate(raw.v);
   if(SKINS.includes(raw.sk))applySkin(raw.sk);
   if(newEp){loadMarks();P.dLen=first?d.length:0;P.seenW=first?JSON.stringify(w):'{}';P.lastF=first?Math.max(0,...h.f.map(x=>+x[1]||0)):P.lastF;if(!first)toast('Nuova partita!')}
-  if(d.length>P.dLen){const n=d[d.length-1];P.just=n;closeSpin();if(myCards().some(c=>c.g.flat().includes(n))){vibrate([60,40,60]);SFX.mark()}
+  if(d.length>P.dLen){const n=d[d.length-1];P.just=n;closeSpin();if((P.help||!P.manual)&&myCards().some(c=>c.g.flat().includes(n))){vibrate([60,40,60]);SFX.mark()}
     if(!first&&h.fx){numberFx(n,false);
       if(n===47){const b=document.createElement('div');b.className='blackout';b.innerHTML='<span>👻</span><b>Il morto…</b>';document.body.append(b);vibrate([300]);setTimeout(()=>b.remove(),3200)}
       if(n===90){vibrate([400,100,400,100,600]);SFX.scream();document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),1300)}}}
@@ -1450,7 +1450,7 @@ function renderPlay(){if(!P.on)return;
   $('#pCards').innerHTML=cards.map(c=>{const s=stat(c.g,E);const n14=op&&LV[op]===15&&s.tot===14&&pEligible(op);if(n14)nearMsg=`Ti manca 1 ${per(op)}!`;
     return `<div class="card ${n14?'near14':''}"><header><span>${esc(c.code)}</span><span>${s.tot}/15</span></header>${c.g.map((r,ri)=>{const near=op&&LV[op]<15&&s.rows[ri]===LV[op]-1&&pEligible(op);if(near&&!nearMsg)nearMsg=`Ti manca 1 ${per(op)}!`;
       return `<div class="crow ${near?'near':''}">${r.map(n=>{if(!n)return '<div class="c e"></div>';const m=E.has(n),hint=P.manual&&P.help&&D.has(n)&&!P.marks.has(n);
-        return `<button class="c ${m?'m':''} ${hint?'hint':''} ${n===last&&D.has(n)?'just':''}" data-n="${n}" style="--r:${(n*37)%60-30}deg" aria-label="${n}${m?' segnato':''}">${n}</button>`}).join('')}</div>`}).join('')}</div>`}).join('');
+        return `<button class="c ${m?'m':''} ${hint?'hint':''} ${n===last&&D.has(n)&&(P.help||!P.manual)?'just':''}" data-n="${n}" style="--r:${(n*37)%60-30}deg" aria-label="${n}${m?' segnato':''}">${n}</button>`}).join('')}</div>`}).join('')}</div>`}).join('');
   if(op&&pEligible(op)&&achieves(cards,op,E,[])){nearMsg=h&&h.ru&&h.ru.m==='chiamata'?`Hai fatto ${LBL[op].toUpperCase()}! Premi il bottone!`:`Hai fatto ${LBL[op].toUpperCase()}!`}
   if(op&&LV[op]===15&&pEligible(op))for(const c of cards){const s=stat(c.g,E);if(s.tot===14){const m=c.g.flat().find(n=>n&&!E.has(n));nearMsg=`Ti manca il ${m} per la ${LBL[op].toLowerCase()}!`}}
   if(op&&pEligible(op)&&achieves(cards,op,E,[])){nearMsg=h&&h.ru&&h.ru.m==='chiamata'?`Hai fatto ${LBL[op].toUpperCase()}! Premi il bottone!`:`Hai fatto ${LBL[op].toUpperCase()}!`}
