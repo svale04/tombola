@@ -593,6 +593,7 @@ body[data-skin=natale]{-webkit-font-smoothing:antialiased;font-family:var(--sans
 [data-skin=natale] .card header span:first-child{background:#1f7a58;color:#fff;border:0;border-radius:999px;padding:2px 10px}
 [data-skin=natale] .card:nth-child(even) header span:first-child{background:#c8283b}
 [data-skin=natale] .c{font:800 clamp(16px,4.8vw,24px)/1 var(--disp);font-stretch:112%;background:#f5ead8;color:#2a0a12;border:0;border-radius:12px}
+.c{padding:0;text-align:center}
 [data-skin=natale] .c.e{background:transparent;border:1.5px dashed rgba(42,10,18,.12)}
 [data-skin=natale] .c.m{color:#fff;z-index:0}
 [data-skin=natale] .c.m::after{top:7%;right:7%;bottom:7%;left:7%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff8a97 0 9%,#c8283b 46%,#7d0f1f);opacity:1;mix-blend-mode:normal;z-index:-1;box-shadow:inset -3px -4px 7px rgba(0,0,0,.3);animation:hang .45s var(--spring)}
@@ -1454,7 +1455,7 @@ function renderPlay(){if(!P.on)return;
   let nearMsg='';
   $('#pCards').innerHTML=cards.map(c=>{const s=stat(c.g,E);const n14=op&&LV[op]===15&&s.tot===14&&pEligible(op);if(n14)nearMsg=`Ti manca 1 ${per(op)}!`;
     return `<div class="card ${n14?'near14':''}"><header><span>${esc(c.code)}</span><span>${s.tot}/15</span></header>${c.g.map((r,ri)=>{const near=op&&LV[op]<15&&s.rows[ri]===LV[op]-1&&pEligible(op);if(near&&!nearMsg)nearMsg=`Ti manca 1 ${per(op)}!`;
-      return `<div class="crow ${near?'near':''}">${r.map(n=>{if(!n)return '<div class="c e"></div>';const m=E.has(n),hint=P.manual&&P.help&&D.has(n)&&!P.marks.has(n);
+      return `<div class="crow">${r.map(n=>{if(!n)return '<div class="c e"></div>';const m=E.has(n),hint=P.manual&&P.help&&D.has(n)&&!P.marks.has(n);
         return `<button class="c ${m?'m':''} ${hint?'hint':''} ${n===last&&D.has(n)&&(P.help||!P.manual)?'just':''}" data-n="${n}" style="--r:${(n*37)%60-30}deg" aria-label="${n}${m?' segnato':''}">${n}</button>`}).join('')}</div>`}).join('')}</div>`}).join('');
   if(op&&LV[op]===15&&pEligible(op))for(const c of cards){const s=stat(c.g,E);if(s.tot===14){const m=c.g.flat().find(n=>n&&!E.has(n));nearMsg=`Ti manca il ${m} per la ${LBL[op].toLowerCase()}!`}}
   if(op&&pEligible(op)&&achieves(cards,op,E,[]))nearMsg=h&&h.ru&&h.ru.m==='chiamata'?'':`Hai fatto ${LBL[op].toUpperCase()}!`;
