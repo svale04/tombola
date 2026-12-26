@@ -788,7 +788,7 @@ html.lite .pt{display:none}
 <script>window.QRCode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
 <script>
 {
-const VERSION = "2026.12.26.1545";
+const VERSION = "2026.12.26.1546";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1218,10 +1218,10 @@ function resolveTies(){if(H.rules.tie!=='spareggio')return;for(const k in H.won)
 
 async function draw(){
   if(H.busy||!openPrize())return;const left=[];for(let n=1;n<=90;n++)if(!H.drawn.includes(n))left.push(n);if(!left.length)return;
-  H.busy=true;ac();resolveTies();const s=suspense();
+  H.busy=true;ac();resolveTies();
   const b=$('#hBasket');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
   const n=left[Math.floor(Math.random()*left.length)];
-  if(s&&s.big){H.spin=Date.now();publish();SFX.drum();await slotSpin(n,left)}else{SFX.shake();await wait(RM?0:550)}
+  SFX.shake();await wait(RM?0:550);
   H.drawn.push(n);H.qrOpen=false;SFX.draw();
   if(n===48){const on=[...H.players.values()].filter(p=>p.online);const pk=on[Math.floor(Math.random()*on.length)];H.mp=pk?[pk.id,Date.now(),Math.floor(Math.random()*MORTO.length),pk.n]:null}
   if(n===90&&H.rules.fx!==false)SFX.scream();
@@ -1233,10 +1233,6 @@ async function draw(){
   if(H.rules.fx!==false)numberFx(n,true);
   autoCheck();giveItem();humanTick();H.busy=false;
 }
-/* estrazione al rallentatore quando qualcuno è a un numero dalla tombola */
-function slotSpin(n,left){ovQ=ovQ.then(()=>new Promise(res=>{const o=$('#ov');o.className='ov show slot';o.innerHTML='<div><div class="tok bigtok" id="slotN">?</div><div class="cap"><b>🎰 Estrazione decisiva…</b><small>qualcuno è a un numero dalla tombola</small></div></div>';
-  const el=$('#slotN');let t=0,dl=45;const step=()=>{if(t>3000||RM){el.textContent=n;el.classList.add('land');setTimeout(()=>{o.className='ov';o.innerHTML='';res()},700);return}
-    el.textContent=left[Math.floor(Math.random()*left.length)];SFX.tick();t+=dl;dl*=1.1;setTimeout(step,dl)};step()}));return ovQ}
 /* imprevisti alla Mario Kart: ogni 7 numeri un oggetto a chi è più indietro */
 const ITEM={swap:{e:'🔄',n:'Scambio',d:'scambia una tua cartella con quella di un altro, a scatola chiusa'},mirror:{e:'🪞',n:'Specchio',d:'la prossima gufata torna a chi te l\'ha fatta'},jolly:{e:'🃏',n:'Jolly',d:'segna un numero a tua scelta su una tua cartella'}};
 function giveItem(){if(!H.rules.items||!openPrize()||H.drawn.length<7||H.drawn.length%7)return;
@@ -1427,14 +1423,13 @@ function applyHost(raw){
   if(SKINS.includes(raw.sk))applySkin(raw.sk);
   if(newEp){loadMarks();P.dLen=first?d.length:0;P.seenW=first?JSON.stringify(w):'{}';P.lastF=first?Math.max(0,...h.f.map(x=>+x[1]||0)):P.lastF;if(!first)toast('Nuova partita!')}
   {const ds=new Set(d),bad=[...P.marks].filter(n=>!ds.has(n));if(bad.length){bad.forEach(n=>P.marks.delete(n));saveMarks();setTimeout(pubMe,0)}}
-  if(d.length>P.dLen){const n=d[d.length-1];P.just=n;closeSpin();if((P.help||!P.manual)&&myCards().some(c=>c.g.flat().includes(n))){vibrate([60,40,60]);SFX.mark()}
+  if(d.length>P.dLen){const n=d[d.length-1];P.just=n;if((P.help||!P.manual)&&myCards().some(c=>c.g.flat().includes(n))){vibrate([60,40,60]);SFX.mark()}
     if(!first&&h.fx){numberFx(n,false);
       if(n===47){const b=document.createElement('div');b.className='blackout';b.innerHTML='<span>👻</span><b>Il morto…</b>';document.body.append(b);vibrate([300]);setTimeout(()=>b.remove(),3200)}
       if(n===90){vibrate([400,100,400,100,600]);SFX.scream();document.body.classList.add('quake');setTimeout(()=>document.body.classList.remove('quake'),1300)}}}
   if(h.mp&&+h.mp[1]>(P.lastMp||0)){P.lastMp=+h.mp[1];if(!first&&h.fx){const me=h.mp[0]===P.id,line=MORTO[+h.mp[2]||0]||MORTO[0];
     if(me){vibrate([100,50,100,50,300]);speak(line,.85);overlay(`<div class="cele spook"><div class="k">👻</div><div class="who">Il morto parla da te…</div><div class="sub">«${esc(line)}»</div></div>`,4200,'spooky')}
     else toast(`👻 Il morto parla dal telefono di ${String(h.mp[3]||'qualcuno').slice(0,16)}!`)}}
-  if(h.sp>(P.lastSp||0)){P.lastSp=h.sp;if(!first)openSpin()}
   P.dLen=d.length;
   const sw=JSON.stringify(w);if(sw!==P.seenW){const old=JSON.parse(P.seenW||'{}');P.seenW=sw;
     for(const k in w){const nw=w[k].filter(x=>!(old[k]||[]).some(o=>o[1]===x[1]));if(!nw.length)continue;
@@ -1444,10 +1439,6 @@ function applyHost(raw){
   const shs=JSON.stringify(h.sh);if(h.sh&&h.sh.length&&shs!==P.lastSh&&!first){overlay(`<div class="cele shamebox"><div class="k">Premi della vergogna</div><div class="shlist">${h.sh.map(x=>`<div class="sh"><span class="she">${esc(x[3])}</span><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('')}</div></div>`,8000)}P.lastSh=shs;
   setPNet('on');renderPlay()}
 function effSet(){const J=myJolly(),D=new Set([...hostDrawn(),...J]);if(!P.h||P.manual)return new Set([...P.marks,...J]);return D}
-/* slot sul telefono mentre il tabellone fa l'estrazione decisiva */
-let spinT=0;function openSpin(){closeSpin();const d=document.createElement('div');d.className='ov show slot';d.id='pSpin';d.innerHTML='<div><div class="tok bigtok" id="pSpinN">?</div><div class="cap"><b>🎰 Estrazione decisiva…</b></div></div>';document.body.append(d);
-  const el=d.querySelector('#pSpinN');let dl=50;const st=()=>{if(!document.getElementById('pSpin'))return;el.textContent=1+Math.floor(Math.random()*90);dl*=1.08;spinT=setTimeout(st,dl)};st();setTimeout(closeSpin,6000)}
-function closeSpin(){clearTimeout(spinT);const d=document.getElementById('pSpin');if(d)d.remove()}
 /* sensore di movimento per il panariello umano */
 let motionOn=false,shakeN=0,shakeT=0,lastShakeSent=0;
 function enableMotion(){if(motionOn)return;const add=()=>{motionOn=true;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0);
