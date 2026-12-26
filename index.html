@@ -870,7 +870,7 @@ html.lite .hpana.mv .psv{animation:panaw .3s ease-in-out infinite alternate!impo
 <script>window.QRCode||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
 <script>
 {
-const VERSION = "2026.12.26.1644";
+const VERSION = "2026.12.26.1714";
 const ART_URL = "https://claude.ai/artifact/UmdmUnQVbeuUeks21Rn33j";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1174,7 +1174,7 @@ function mqttLink(url,base,myTopic,name,getMine,onMsg,onState){
 function joinMqtt(code,name,onPeers,onNet){
   const base='tombola-napoletana-v2/'+code.toLowerCase()+'/',myTopic=base+name,peers=new Map();let mine={};const host=name==='h';let links=[];
   const getMine=()=>mine,emit=()=>{const seen=new Map();for(const [k,v] of peers){const t=k.split('|')[1],o=seen.get(t);if(!o||(+v.ts||0)>=(+o.ts||0))seen.set(t,v)}onPeers({peers:[...seen.values()].map(pr=>({presence:pr,sameTab:false}))})};
-  const raw=new Map(),onMsg=(url,t,txt)=>{const k=url+'|'+t;if(raw.get(k)===txt&&(peers.has(k)||!txt))return;raw.set(k,txt);if(!txt||txt.length>8000)peers.delete(k);else{try{const o=JSON.parse(txt);if(o&&typeof o==='object'&&!Array.isArray(o))peers.set(k,Object.freeze(o))}catch(e){}}emit()};
+  let sentJ='';const raw=new Map(),onMsg=(url,t,txt)=>{const k=url+'|'+t;if(raw.get(k)===txt&&(peers.has(k)||!txt))return;raw.set(k,txt);if(!txt||txt.length>8000)peers.delete(k);else{try{const o=JSON.parse(txt);if(o&&typeof o==='object'&&!Array.isArray(o))peers.set(k,Object.freeze(o))}catch(e){}}emit()};
   const up=()=>links.some(l=>l.c.connected);
   const onState=()=>onNet(up()?'on':'wait');
   if(host)links=BROKERS.map(u=>mqttLink(u,base,myTopic,name,getMine,onMsg,onState));
@@ -1185,7 +1185,7 @@ function joinMqtt(code,name,onPeers,onNet){
       l.c.on('offline',()=>{clearTimeout(okT);okT=setTimeout(()=>{if(!l.c.connected&&links[0]===l)tryNext()},8000)})};
     tryNext()}
   const keep=setInterval(()=>links.forEach(l=>l.send()),20000);
-  return Promise.resolve({presence(patch){const was=JSON.stringify({...mine,ts:0});for(const k in patch){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}if(JSON.stringify({...mine,ts:0})===was)return Promise.resolve();mine.ts=Date.now();links.forEach(l=>l.send());return Promise.resolve()},
+  return Promise.resolve({presence(patch){for(const k in patch){if(patch[k]===null)delete mine[k];else mine[k]=patch[k]}const now=JSON.stringify({...mine,ts:0});if(now===sentJ)return Promise.resolve();sentJ=now;/* testo, non oggetti: l'elenco dei numeri viene modificato sul posto */mine.ts=Date.now();links.forEach(l=>l.send());return Promise.resolve()},
     connected:up,
     leave(){clearInterval(keep);links.forEach(l=>{try{if(!host&&l.c.connected)l.c.publish(myTopic,'',{retain:true,qos:1});l.c.end()}catch(e){}});links=[];return Promise.resolve()}});
 }
